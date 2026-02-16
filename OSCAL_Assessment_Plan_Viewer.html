@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSCAL Assessment Plan Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        .header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .activity-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .activity-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ffa502;
+        }
+
+        .activity-title {
+            font-weight: 700;
+            color: #2d3748;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 OSCAL Assessment Plan Viewer</h1>
+            <p>SPiDER ExD K-RMF 보안평가 계획서</p>
+        </div>
+        <div id="content">
+            <div class="loading">⏳ Assessment Plan을 로딩 중입니다...</div>
+        </div>
+    </div>
+
+    <script>
+        async function loadAssessmentPlan() {
+            try {
+                const response = await fetch('../3_Assessment_Layer/SPiDER_ExD_Assessment_Plan.json');
+                if (!response.ok) throw new Error('파일 로드 실패');
+                const data = await response.json();
+                displayPlan(data);
+            } catch (error) {
+                document.getElementById('content').innerHTML =
+                    '<div class="loading" style="color: #ff4757;">❌ 로딩 오류: ' + error.message + '</div>';
+            }
+        }
+
+        function displayPlan(data) {
+            const plan = data['assessment-plan'];
+            let html = '';
+
+            // 메타데이터
+            html += '<div class="section">';
+            html += '<div class="section-title">📌 평가 계획 정보</div>';
+            html += '<div class="info-grid">';
+            html += `<div class="info-item">
+                <div class="info-label">제목</div>
+                <div class="info-value">${plan.metadata.title}</div>
+            </div>`;
+            html += `<div class="info-item">
+                <div class="info-label">버전</div>
+                <div class="info-value">${plan.metadata.version}</div>
+            </div>`;
+            html += `<div class="info-item">
+                <div class="info-label">최종 수정일</div>
+                <div class="info-value">${plan.metadata['last-modified']}</div>
+            </div>`;
+            html += `<div class="info-item">
+                <div class="info-label">OSCAL 버전</div>
+                <div class="info-value">${plan.metadata['oscal-version']}</div>
+            </div>`;
+            html += '</div></div>';
+
+            // 평가 범위
+            if (plan['reviewed-controls']) {
+                html += '<div class="section">';
+                html += '<div class="section-title">🎯 평가 범위</div>';
+                const totalControls = plan['reviewed-controls'].props.find(p => p.name === 'total-controls')?.value;
+                html += `<div class="info-value">평가 대상: ${totalControls}개 통제항목</div>`;
+                html += '</div>';
+            }
+
+            // 평가 활동
+            if (plan['local-definitions']?.activities) {
+                html += '<div class="section">';
+                html += '<div class="section-title">📅 평가 활동 계획</div>';
+                html += '<div class="activity-list">';
+                plan['local-definitions'].activities.forEach(activity => {
+                    html += `<div class="activity-item">
+                        <div class="activity-title">${activity.title}</div>
+                        <div class="info-value">${activity.description}</div>
+                        ${activity.props ? `<div class="info-value" style="margin-top: 10px;">
+                            ⏰ ${activity.props.find(p => p.name === 'timing')?.value || '일정 미정'}
+                        </div>` : ''}
+                    </div>`;
+                });
+                html += '</div></div>';
+            }
+
+            // 평가 자산
+            if (plan['assessment-subjects']) {
+                html += '<div class="section">';
+                html += '<div class="section-title">💻 평가 대상 시스템</div>';
+                plan['assessment-subjects'].forEach(subject => {
+                    html += `<div class="info-value">• ${subject.description}</div>`;
+                });
+                html += '</div>';
+            }
+
+            document.getElementById('content').innerHTML = html;
+        }
+
+        loadAssessmentPlan();
+    </script>
+</body>
+
+</html>

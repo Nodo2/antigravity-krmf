@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-CCI Framework Viewer - 완전판 (144+ 항목)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        header {
+            max-width: 1600px;
+            margin: 0 auto 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #a0d4ff;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .version-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            border-radius: 20px;
+            color: #00ff88;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .controls {
+            max-width: 1600px;
+            margin: 0 auto 2rem;
+            background: rgba(0, 212, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #00d4ff;
+        }
+
+        .control-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            padding: 0.7rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #00d4ff;
+            border-radius: 4px;
+            color: #e0e0e0;
+            font-size: 0.95rem;
+        }
+
+        .search-box::placeholder {
+            color: #808080;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            border-radius: 4px;
+            color: #00d4ff;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(0, 212, 255, 0.3);
+            border-color: #00ff88;
+            color: #00ff88;
+            transform: translateY(-2px);
+        }
+
+        .stats {
+            max-width: 1600px;
+            margin: 0 auto 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: rgba(0, 212, 255, 0.08);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border: 1px solid #00d4ff;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #a0d4ff;
+        }
+
+        .platforms-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .platform-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #00d4ff;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .platform-section.hidden {
+            display: none;
+        }
+
+        .platform-header {
+            background: rgba(0, 212, 255, 0.15);
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .platform-header:hover {
+            background: rgba(0, 212, 255, 0.25);
+        }
+
+        .platform-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .platform-count {
+            background: rgba(0, 255, 136, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #00ff88;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 1.5rem;
+            padding: 1.5rem;
+        }
+
+        .category-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .category-header {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 0.8rem 1rem;
+            font-weight: bold;
+            color: #00d4ff;
+            font-size: 1rem;
+        }
+
+        .items-list {
+            padding: 0;
+        }
+
+        .item {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.4rem;
+        }
+
+        .item-id {
+            font-weight: bold;
+            color: #ffc864;
+            font-size: 0.9rem;
+        }
+
+        .severity-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .severity-상 {
+            background: rgba(255, 70, 70, 0.3);
+            color: #ff6666;
+            border: 1px solid #ff6666;
+        }
+
+        .severity-중 {
+            background: rgba(255, 200, 100, 0.3);
+            color: #ffc864;
+            border: 1px solid #ffc864;
+        }
+
+        .severity-하 {
+            background: rgba(100, 200, 255, 0.3);
+            color: #64c8ff;
+            border: 1px solid #64c8ff;
+        }
+
+        .item-name {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .upload-section {
+            max-width: 1600px;
+            margin: 0 auto 2rem;
+            background: rgba(0, 212, 255, 0.05);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border: 1px dashed #00d4ff;
+            text-align: center;
+        }
+
+        .upload-btn-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .upload-btn {
+            padding: 0.8rem 2rem;
+            background: rgba(0, 212, 255, 0.2);
+            border: 1px solid #00d4ff;
+            border-radius: 4px;
+            color: #00d4ff;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .upload-btn:hover {
+            background: rgba(0, 212, 255, 0.3);
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        .upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .upload-status {
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: #00ff88;
+        }
+
+        .collapse-btn {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255, 200, 100, 0.2);
+            border: 1px solid #ffc864;
+            border-radius: 4px;
+            color: #ffc864;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .collapse-btn:hover {
+            background: rgba(255, 200, 100, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .item {
+            cursor: pointer;
+        }
+
+        .item.expanded {
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        .item-details {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 3px solid #00d4ff;
+            border-radius: 4px;
+        }
+
+        .item.expanded .item-details {
+            display: block;
+        }
+
+        .detail-section {
+            margin-bottom: 1rem;
+        }
+
+        .detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #00d4ff;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-description {
+            color: #e0e0e0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+
+        .detail-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-list li {
+            padding: 0.3rem 0 0.3rem 1.5rem;
+            position: relative;
+            color: #c0c0c0;
+            font-size: 0.8rem;
+        }
+
+        .detail-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .command-box {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 0.8rem;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            margin-top: 0.5rem;
+        }
+
+        .command-line {
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+            font-size: 0.75rem;
+            padding: 0.2rem 0;
+            line-height: 1.4;
+        }
+
+        .method-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            margin-right: 0.3rem;
+            font-weight: bold;
+        }
+
+        .method-EXAMINE {
+            background: rgba(116, 185, 255, 0.3);
+            color: #74b9ff;
+            border: 1px solid #74b9ff;
+        }
+
+        .method-INTERVIEW {
+            background: rgba(162, 155, 254, 0.3);
+            color: #a29bfe;
+            border: 1px solid #a29bfe;
+        }
+
+        .method-TEST {
+            background: rgba(253, 121, 168, 0.3);
+            color: #fd79a8;
+            border: 1px solid #fd79a8;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🔍 K-CCI Framework Viewer</h1>
+        <p class="subtitle">Korea Control Implementation Index - KISA 주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드</p>
+        <span class="version-badge">v2.0.0 완전판 - 10개 플랫폼 · 144+ 검증 항목</span>
+    </header>
+
+    <div class="upload-section">
+        <div class="upload-btn-wrapper">
+            <button class="upload-btn">📂 K-CCI JSON 파일 업로드</button>
+            <input type="file" id="jsonFile" class="upload-input" accept=".json">
+        </div>
+        <div id="uploadStatus" class="upload-status"></div>
+    </div>
+
+    <div class="controls">
+        <div class="control-row">
+            <input type="text" id="searchBox" class="search-box" placeholder="🔍 항목 검색 (항목코드, 이름, 설명 등...)">
+            <button class="collapse-btn" onclick="collapseAll()">모두 접기</button>
+            <button class="collapse-btn" onclick="expandAll()">모두 펼치기</button>
+        </div>
+        <div class="control-row">
+            <label style="color: #00d4ff; font-weight: bold; margin-right: 0.5rem;">플랫폼 필터:</label>
+            <div id="platformFilters" class="filter-group"></div>
+        </div>
+        <div class="control-row">
+            <label style="color: #00d4ff; font-weight: bold; margin-right: 0.5rem;">중요도 필터:</label>
+            <div class="filter-group">
+                <button class="filter-btn severity-filter" data-severity="상">상 (Critical)</button>
+                <button class="filter-btn severity-filter" data-severity="중">중 (Medium)</button>
+                <button class="filter-btn severity-filter" data-severity="하">하 (Low)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value" id="totalPlatforms">0</div>
+            <div class="stat-label">총 플랫폼</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="totalCategories">0</div>
+            <div class="stat-label">총 카테고리</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="totalItems">0</div>
+            <div class="stat-label">총 검증 항목</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="visibleItems">0</div>
+            <div class="stat-label">표시 항목</div>
+        </div>
+    </div>
+
+    <div id="platformsContainer" class="platforms-container"></div>
+
+    <script>
+        let kcciData = null;
+        let activeFilters = {
+            platforms: new Set(),
+            severity: new Set()
+        };
+
+        // JSON 파일 업로드 처리
+        document.getElementById('jsonFile').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                try {
+                    const data = JSON.parse(event.target.result);
+                    loadKCCIData(data);
+                    document.getElementById('uploadStatus').textContent = '✅ 업로드 성공!';
+                    setTimeout(() => {
+                        document.getElementById('uploadStatus').textContent = '';
+                    }, 3000);
+                } catch (error) {
+                    document.getElementById('uploadStatus').textContent = '❌ JSON 파싱 오류: ' + error.message;
+                    document.getElementById('uploadStatus').style.color = '#ff6666';
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        // K-CCI 데이터 로드 (자동 + 수동 업로드 모두 지원)
+        function loadKCCIData(data) {
+            // 새로운 JSON 포맷 지원 (kcci-categories)
+            if (data && data['k-cci-framework']) {
+                kcciData = convertToViewerFormat(data['k-cci-framework']);
+            } else if (data && data['kcci-platforms']) {
+                // 기존 포맷
+                kcciData = data;
+            } else if (Array.isArray(data)) {
+                kcciData = { 'kcci-platforms': data };
+            } else {
+                kcciData = data;
+            }
+
+            renderPlatformFilters();
+            renderPlatforms();
+            updateStats();
+        }
+
+        // 새 JSON 포맷을 뷰어 포맷으로 변환
+        function convertToViewerFormat(framework) {
+            // Severity 매핑: English -> Korean
+            const severityMap = {
+                'Critical': '상',
+                'High': '상',
+                'Medium': '중',
+                'Low': '하'
+            };
+
+            // kcci-categories를 kcci-platforms 형식으로 변환
+            const platforms = framework['kcci-categories'].map(category => {
+                return {
+                    platform_id: category.category_id,
+                    platform_name: category.category_name,
+                    categories: [{
+                        category_name: category.category_name,
+                        items: category.items.map(item => ({
+                            item_id: item.item_id,
+                            item_name: item.item_name,
+                            description: item.description,
+                            severity: severityMap[item.severity] || '중',
+                            check_items: item.check_items || [],
+                            verification_commands: item.verification_commands || [],
+                            assessment_method: ['EXAMINE', 'TEST'] // 기본값
+                        }))
+                    }]
+                };
+            });
+
+            return {
+                'kcci-platforms': platforms,
+                title: framework.title || 'K-CCI Framework',
+                version: framework.version || '1.0.0'
+            };
+        }
+
+        // 플랫폼 필터 버튼 생성
+        function renderPlatformFilters() {
+            const container = document.getElementById('platformFilters');
+            container.innerHTML = '';
+
+            if (!kcciData || !kcciData['kcci-platforms']) return;
+
+            kcciData['kcci-platforms'].forEach(platform => {
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn platform-filter';
+                btn.textContent = platform.platform_id;
+                btn.dataset.platform = platform.platform_id;
+                btn.addEventListener('click', function () {
+                    toggleFilter('platforms', platform.platform_id);
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        // 플랫폼 렌더링
+        function renderPlatforms() {
+            const container = document.getElementById('platformsContainer');
+            container.innerHTML = '';
+
+            if (!kcciData || !kcciData['kcci-platforms']) return;
+
+            kcciData['kcci-platforms'].forEach(platform => {
+                const platformDiv = createPlatformElement(platform);
+                container.appendChild(platformDiv);
+            });
+
+            applyFilters();
+        }
+
+        // 플랫폼 엘리먼트 생성
+        function createPlatformElement(platform) {
+            const section = document.createElement('div');
+            section.className = 'platform-section';
+            section.dataset.platform = platform.platform_id;
+
+            const itemCount = platform.categories.reduce((sum, cat) => sum + cat.items.length, 0);
+
+            const header = document.createElement('div');
+            header.className = 'platform-header';
+            header.innerHTML = `
+                <span class="platform-title">${platform.platform_name}</span>
+                <span class="platform-count">${itemCount}개 항목</span>
+            `;
+            header.onclick = function () {
+                const grid = section.querySelector('.categories-grid');
+                if (grid.style.display === 'none') {
+                    grid.style.display = 'grid';
+                } else {
+                    grid.style.display = 'none';
+                }
+            };
+
+            const categoriesGrid = document.createElement('div');
+            categoriesGrid.className = 'categories-grid';
+
+            platform.categories.forEach(category => {
+                const categoryCard = createCategoryElement(category);
+                categoriesGrid.appendChild(categoryCard);
+            });
+
+            section.appendChild(header);
+            section.appendChild(categoriesGrid);
+
+            return section;
+        }
+
+        // 카테고리 엘리먼트 생성
+        function createCategoryElement(category) {
+            const card = document.createElement('div');
+            card.className = 'category-card';
+
+            const header = document.createElement('div');
+            header.className = 'category-header';
+            header.textContent = `${category.category_name} (${category.items.length})`;
+
+            const itemsList = document.createElement('div');
+            itemsList.className = 'items-list';
+
+            category.items.forEach(item => {
+                const itemDiv = createItemElement(item);
+                itemsList.appendChild(itemDiv);
+            });
+
+            card.appendChild(header);
+            card.appendChild(itemsList);
+
+            return card;
+        }
+
+        // 항목 엘리먼트 생성
+        function createItemElement(item) {
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.dataset.severity = item.severity || '중';
+            div.dataset.searchtext = `${item.item_id} ${item.item_name} ${item.description || ''}`.toLowerCase();
+
+            // 기본 정보
+            let html = `
+                <div class="item-header">
+                    <span class="item-id">${item.item_id}</span>
+                    <span class="severity-badge severity-${item.severity || '중'}">${item.severity || '중'}</span>
+                </div>
+                <div class="item-name">${item.item_name}</div>
+            `;
+
+            // 상세 정보가 있는 경우 추가
+            if (item.description || item.check_items || item.verification_commands) {
+                html += `<div class="item-details">`;
+
+                // 평가 방법론 배지
+                if (item.assessment_method && item.assessment_method.length > 0) {
+                    html += `<div class="detail-section">`;
+                    item.assessment_method.forEach(method => {
+                        html += `<span class="method-badge method-${method}">${method}</span>`;
+                    });
+                    html += `</div>`;
+                }
+
+                // 설명
+                if (item.description) {
+                    html += `
+                        <div class="detail-section">
+                            <div class="detail-label">📋 점검 목적</div>
+                            <div class="detail-description">${item.description}</div>
+                        </div>
+                    `;
+                }
+
+                // 점검 항목
+                if (item.check_items && item.check_items.length > 0) {
+                    html += `
+                        <div class="detail-section">
+                            <div class="detail-label">✅ 점검 기준</div>
+                            <ul class="detail-list">
+                                ${item.check_items.map(ci => `<li>${ci}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+
+                // 검증 명령어
+                if (item.verification_commands && item.verification_commands.length > 0) {
+                    html += `
+                        <div class="detail-section">
+                            <div class="detail-label">💻 검증 명령어</div>
+                            <div class="command-box">
+                                ${item.verification_commands.map(cmd =>
+                        `<div class="command-line">$ ${cmd}</div>`
+                    ).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                html += `</div>`;
+            }
+
+            div.innerHTML = html;
+
+            // 클릭 이벤트 추가 (상세 정보가 있는 경우만)
+            if (item.description || item.check_items || item.verification_commands) {
+                div.addEventListener('click', function () {
+                    this.classList.toggle('expanded');
+                });
+            }
+
+            return div;
+        }
+
+        // 필터 토글
+        function toggleFilter(type, value) {
+            if (activeFilters[type].has(value)) {
+                activeFilters[type].delete(value);
+            } else {
+                activeFilters[type].add(value);
+            }
+
+            // 필터 버튼 활성화 상태 업데이트
+            document.querySelectorAll(`.${type === 'platforms' ? 'platform' : 'severity'}-filter`).forEach(btn => {
+                const val = btn.dataset[type === 'platforms' ? 'platform' : 'severity'];
+                if (activeFilters[type].has(val)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            applyFilters();
+        }
+
+        // 필터 적용
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            let visibleCount = 0;
+
+            document.querySelectorAll('.platform-section').forEach(platformSection => {
+                const platformId = platformSection.dataset.platform;
+                let platformVisible = false;
+
+                // 플랫폼 필터 체크
+                if (activeFilters.platforms.size > 0 && !activeFilters.platforms.has(platformId)) {
+                    platformSection.classList.add('hidden');
+                    return;
+                } else {
+                    platformSection.classList.remove('hidden');
+                }
+
+                // 항목별 필터 적용
+                platformSection.querySelectorAll('.item').forEach(item => {
+                    let visible = true;
+
+                    // 검색어 필터
+                    if (searchTerm && !item.dataset.searchtext.includes(searchTerm)) {
+                        visible = false;
+                    }
+
+                    // 중요도 필터
+                    if (activeFilters.severity.size > 0 && !activeFilters.severity.has(item.dataset.severity)) {
+                        visible = false;
+                    }
+
+                    if (visible) {
+                        item.style.display = 'block';
+                        platformVisible = true;
+                        visibleCount++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // 플랫폼 섹션 표시 여부
+                if (!platformVisible && searchTerm) {
+                    platformSection.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('visibleItems').textContent = visibleCount;
+        }
+
+        // 통계 업데이트
+        function updateStats() {
+            if (!kcciData || !kcciData['kcci-platforms']) return;
+
+            const platforms = kcciData['kcci-platforms'];
+            const totalCategories = platforms.reduce((sum, p) => sum + p.categories.length, 0);
+            const totalItems = platforms.reduce((sum, p) =>
+                sum + p.categories.reduce((catSum, cat) => catSum + cat.items.length, 0), 0);
+
+            document.getElementById('totalPlatforms').textContent = platforms.length;
+            document.getElementById('totalCategories').textContent = totalCategories;
+            document.getElementById('totalItems').textContent = totalItems;
+            document.getElementById('visibleItems').textContent = totalItems;
+        }
+
+        // 검색 기능
+        document.getElementById('searchBox').addEventListener('input', applyFilters);
+
+        // 중요도 필터 이벤트
+        document.querySelectorAll('.severity-filter').forEach(btn => {
+            btn.addEventListener('click', function () {
+                toggleFilter('severity', this.dataset.severity);
+            });
+        });
+
+        // 모두 접기/펼치기
+        function collapseAll() {
+            document.querySelectorAll('.item.expanded').forEach(item => {
+                item.classList.remove('expanded');
+            });
+        }
+
+        function expandAll() {
+            document.querySelectorAll('.item').forEach(item => {
+                if (item.querySelector('.item-details')) {
+                    item.classList.add('expanded');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
+document.getElementById('totalCategories').textContent = totalCategories;
+document.getElementById('totalItems').textContent = totalItems;
+document.getElementById('visibleItems').textContent = totalItems;
+}
+
+// 검색 이벤트
+document.getElementById('searchBox').addEventListener('input', applyFilters);
+
+// 중요도 필터 버튼 이벤트
+document.querySelectorAll('.severity-filter').forEach(btn => {
+btn.addEventListener('click', function() {
+toggleFilter('severity', this.dataset.severity);
+});
+});
+
+// 모두 접기/펼치기
+function collapseAll() {
+document.querySelectorAll('.categories-grid').forEach(grid => {
+grid.style.display = 'none';
+});
+}
+
+function expandAll() {
+document.querySelectorAll('.categories-grid').forEach(grid => {
+grid.style.display = 'grid';
+});
+}
+
+// 페이지 로드 시 기본 데이터 자동 로드
+window.addEventListener('load', function() {
+fetch('K-CCI_Framework.json')
+.then(response => response.json())
+.then(data => {
+loadKCCIData(data);
+})
+.catch(error => {
+console.log('K-CCI_Framework.json 파일을 찾을 수 없습니다. 수동 업로드를 사용하세요.');
+});
+});
+</script>
+</body>
+
+</html>

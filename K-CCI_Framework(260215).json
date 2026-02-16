@@ -1,0 +1,673 @@
+{
+  "k-cci-framework": {
+    "title": "Korea Control Implementation Index (K-CCI) Framework",
+    "description": "KISA 주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드 기반 상세 평가 항목",
+    "version": "1.0.0",
+    "based-on": "KISA 주요정보통신기반시설_기술적_취약점_분석_평가_방법_상세가이드.pdf",
+    "kcci-categories": [
+      {
+        "category_id": "K-CCI-WEB",
+        "category_name": "Web Application Security (웹 애플리케이션 보안)",
+        "applicable_controls": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "IA-2",
+          "IA-5",
+          "SC-8",
+          "SC-13"
+        ],
+        "items": [
+          {
+            "item_id": "K-CCI-WEB-001",
+            "standard_kcci_ids": [
+              "K-CCI-001.001",
+              "K-CCI-001.002"
+            ],
+            "item_name": "세션 관리",
+            "description": "세션 ID 생성, 저장, 전송, 종료 과정의 보안성 검증",
+            "check_items": [
+              "세션 ID는 암호학적으로 안전한 난수 생성",
+              "세션 ID는 최소 128비트 이상의 엔트로피 확보",
+              "세션 타임아웃 설정 (권장: 30분)",
+              "세션 고정 공격 방지 (로그인 후 세션 ID 재생성)",
+              "크로스 사이트 요청 위조(CSRF) 토큰 사용"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "curl -v https://target-app/login -c cookie.txt",
+              "grep -i 'httponly\\|secure' cookie.txt",
+              "chrome --headless --disable-gpu --dump-dom https://target-app",
+              "burpsuite --test-session-timeout"
+            ]
+          },
+          {
+            "item_id": "K-CCI-WEB-002",
+            "standard_kcci_ids": [
+              "K-CCI-002.001",
+              "K-CCI-002.002",
+              "K-CCI-002.003"
+            ],
+            "item_name": "입력값 검증",
+            "description": "사용자 입력에 대한 검증 및 필터링",
+            "check_items": [
+              "모든 입력값에 대한 유형 검증 (화이트리스트 방식)",
+              "입력값 길이 제한",
+              "특수문자 이스케이프 처리",
+              "SQL 인젝션 방지 (Parameterized Query 사용)",
+              "XSS 방지 (HTML 인코딩)"
+            ],
+            "severity": "Critical",
+            "verification_commands": [
+              "sqlmap -u 'https://target-app/search?q=' --test-filter=UNION",
+              "curl -X POST 'https://target-app/login' -d \"username=<script>alert(1)</script>\"",
+              "owasp-zap -cmd -quickurl https://target-app -quickout report.html",
+              "grep -r 'eval\\|exec' ./src/ --include='*.php' --include='*.jsp'"
+            ]
+          },
+          {
+            "item_id": "K-CCI-WEB-003",
+            "standard_kcci_ids": [
+              "K-CCI-003.001",
+              "K-CCI-003.002"
+            ],
+            "item_name": "SQL Injection 방지",
+            "description": "데이터베이스 쿼리에 대한 공격 방지",
+            "check_items": [
+              "Prepared Statement / Parameterized Query 사용",
+              "동적 쿼리 최소화",
+              "데이터베이스 접근 권한 최소화 (Principle of Least Privilege)",
+              "입력값 유효성 검증",
+              "오류 메시지 최소화 (데이터베이스 정보 노출 방지)"
+            ],
+            "severity": "Critical",
+            "verification_commands": [
+              "sqlmap -u 'https://target-app/search?id=1' -dbs",
+              "grep -r \"SELECT.*\\+\" ./src/ --include='*.java' --include='*.py'",
+              "strace -e trace=open,openat,execve -f java -jar target-app.jar 2>&1 | grep -i sql",
+              "burpsuite --test-sql-injection"
+            ]
+          },
+          {
+            "item_id": "K-CCI-WEB-004",
+            "standard_kcci_ids": [
+              "K-CCI-004.001"
+            ],
+            "item_name": "Cross-Site Scripting (XSS) 방지",
+            "description": "사용자 브라우저에서 악성 스크립트 실행 방지",
+            "check_items": [
+              "사용자 입력 데이터에 대한 HTML 인코딩",
+              "JavaScript 컨텍스트에서의 인코딩",
+              "CSS 컨텍스트에서의 인코딩",
+              "Content Security Policy (CSP) 헤더 설정",
+              "HttpOnly, Secure 플래그가 설정된 쿠키"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "curl -H 'X-Forwarded-For: ><script>alert(1)</script>' https://target-app",
+              "grep -i 'innerhtml\\|textcontent\\|innerHTML' ./src/*.js | wc -l",
+              "node -e \"const x='<script>'; console.log(x.replace(/</g, '&lt;'));\"",
+              "owasp-zap -cmd -quickurl https://target-app -quickout xss_report.html"
+            ]
+          },
+          {
+            "item_id": "K-CCI-WEB-005",
+            "standard_kcci_ids": [
+              "K-CCI-005.001",
+              "K-CCI-005.002"
+            ],
+            "item_name": "인증 메커니즘",
+            "description": "사용자 인증의 안전성 검증",
+            "check_items": [
+              "강력한 패스워드 정책 (최소 12자, 복잡도 요구)",
+              "패스워드 해시 알고리즘 (bcrypt, scrypt, PBKDF2)",
+              "다중인증(MFA) 지원",
+              "계정 잠금 정책 (실패 5회 후 30분 잠금)",
+              "패스워드 재사용 제한 (최근 5개 제외)"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "curl -X POST 'https://target-app/auth' -d 'password=123456'",
+              "hashcat -m 0 hashes.txt rockyou.txt --show",
+              "openssl passwd -crypt 'password123'",
+              "john --wordlist=rockyou.txt target-hashes.txt"
+            ]
+          }
+        ]
+      },
+      {
+        "category_id": "K-CCI-SERVER",
+        "category_name": "Server Security (서버 보안)",
+        "applicable_controls": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "CM-2",
+          "CM-3",
+          "MA-2"
+        ],
+        "items": [
+          {
+            "item_id": "K-CCI-SERVER-001",
+            "standard_kcci_ids": [
+              "K-CCI-006.001",
+              "K-CCI-006.002"
+            ],
+            "item_name": "계정 관리",
+            "description": "Unix/Linux 서버 계정의 적절한 관리",
+            "check_items": [
+              "기본 계정 및 불필요한 계정 제거 (nobody, ntp 등)",
+              "기본 그룹 확인 및 정리",
+              "계정 비밀번호 최소 복잡도 설정",
+              "/etc/passwd, /etc/shadow 권한 설정 (444, 400)",
+              "su/sudo 접근 제어"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "awk -F: '$1 ~ /^(root|nobody|ntp)/ {print $1}' /etc/passwd",
+              "cat /etc/shadow | cut -d: -f1-2",
+              "getent group | cut -d: -f1",
+              "sudo -l 2>/dev/null",
+              "grep -r '^[^#]*NOPASSWD' /etc/sudoers* 2>/dev/null"
+            ]
+          },
+          {
+            "item_id": "K-CCI-SERVER-002",
+            "standard_kcci_ids": [
+              "K-CCI-007.001"
+            ],
+            "item_name": "파일 및 디렉터리 권한",
+            "description": "중요 파일의 권한 설정 검증",
+            "check_items": [
+              "/etc/passwd 권한 644 확인",
+              "/etc/shadow 권한 000 또는 400 확인",
+              "/etc/sudoers 권한 440 확인",
+              "SetUID/SetGID 파일 점검",
+              "SGID 파일 점검",
+              "Sticky Bit 파일 점검"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "find / -perm /4000 -type f 2>/dev/null",
+              "find / -perm /2000 -type f 2>/dev/null",
+              "stat /etc/passwd /etc/shadow /etc/group",
+              "ls -la /home/ | grep '^d'",
+              "find /tmp -type f -mtime -1 2>/dev/null"
+            ]
+          },
+          {
+            "item_id": "K-CCI-SERVER-003",
+            "standard_kcci_ids": [
+              "K-CCI-008.001"
+            ],
+            "item_name": "서비스 관리",
+            "description": "불필요한 서비스 비활성화",
+            "check_items": [
+              "실행 중인 서비스 목록 확인",
+              "불필요한 서비스 제거 (FTP, Telnet, rsh 등)",
+              "필수 서비스만 운영 (SSH만 허용 권장)",
+              "서비스 포트 확인",
+              "Listen 주소 제한 (0.0.0.0 대신 특정 IP)"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "systemctl list-unit-files --type service --state enabled",
+              "netstat -tlnp 2>/dev/null | grep LISTEN",
+              "ps aux | grep -E '\\[kthreadd\\]|\\[migration' | wc -l",
+              "systemctl show ssh -p ExecStart"
+            ]
+          },
+          {
+            "item_id": "K-CCI-SERVER-004",
+            "standard_kcci_ids": [
+              "K-CCI-009.001"
+            ],
+            "item_name": "패치 관리",
+            "description": "시스템 및 소프트웨어 패치 적시 적용",
+            "check_items": [
+              "OS 패치 현황 확인",
+              "보안 패치 우선 적용",
+              "중요 패치는 30일 이내 적용",
+              "패치 적용 이전 테스트 환경에서 검증",
+              "패치 적용 이력 기록"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "apt list --upgradable 2>/dev/null",
+              "yum check-update 2>/dev/null",
+              "cat /etc/os-release | grep PRETTY_NAME",
+              "uname -r",
+              "apt-get upgrade --dry-run 2>/dev/null | tail -20"
+            ]
+          },
+          {
+            "item_id": "K-CCI-SERVER-005",
+            "standard_kcci_ids": [
+              "K-CCI-010.001"
+            ],
+            "item_name": "로그 관리",
+            "description": "감사 로그의 적절한 수집 및 보호",
+            "check_items": [
+              "시스템 로그 전송 설정 (/etc/syslog-ng.conf)",
+              "로그 보존 기간 설정 (최소 90일)",
+              "로그 파일 권한 설정 (600)",
+              "로그 파일 중요도 설정 (facility, priority)",
+              "원격 로그 서버로 전송"
+            ],
+            "severity": "Medium",
+            "verification_commands": [
+              "tail -f /var/log/auth.log | grep 'Failed password'",
+              "grep -c '^' /var/log/audit/audit.log 2>/dev/null || echo 'auditd not running'",
+              "journalctl -n 1000 | grep -i error",
+              "logrotate -f /etc/logrotate.conf --dry-run"
+            ]
+          }
+        ]
+      },
+      {
+        "category_id": "K-CCI-DBMS",
+        "category_name": "Database Management System Security (DBMS 보안)",
+        "applicable_controls": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AU-1",
+          "AU-2",
+          "AU-3",
+          "SC-13"
+        ],
+        "items": [
+          {
+            "item_id": "K-CCI-DBMS-001",
+            "standard_kcci_ids": [
+              "K-CCI-011.001"
+            ],
+            "item_name": "계정 관리",
+            "description": "데이터베이스 사용자 계정의 적절한 관리",
+            "check_items": [
+              "기본 계정 비밀번호 변경 (sys, admin 등)",
+              "불필요한 계정 제거",
+              "계정별 권한 최소화 (Principle of Least Privilege)",
+              "계정 잠금 정책 설정",
+              "계정 만료 설정 (연2회 이상 접근 없는 계정 제거)"
+            ],
+            "severity": "Critical",
+            "verification_commands": [
+              "mysql -u root -p -e \"SELECT User, Host FROM mysql.user;\"",
+              "psql -U postgres -c \"\\du\"",
+              "sqlplus / as sysdba @check_users.sql",
+              "mongosh --eval \"db.getUsers()\""
+            ]
+          },
+          {
+            "item_id": "K-CCI-DBMS-002",
+            "standard_kcci_ids": [
+              "K-CCI-012.001"
+            ],
+            "item_name": "접근제어",
+            "description": "데이터베이스 접근 권한 관리",
+            "check_items": [
+              "역할 기반 접근제어(RBAC) 구현",
+              "테이블 및 뷰 단위 권한 설정",
+              "저장 프로시저 실행 권한 제한",
+              "동적 SQL 권한 제한",
+              "패키지 권한 제한"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "mysql -u root -p -e \"SHOW VARIABLES LIKE 'validate_password%';\"",
+              "psql -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles;\"",
+              "select password_hash_algorithm from v$database;",
+              "nmap -p 3306 -sV target"
+            ]
+          },
+          {
+            "item_id": "K-CCI-DBMS-003",
+            "standard_kcci_ids": [
+              "K-CCI-013.001"
+            ],
+            "item_name": "데이터 암호화",
+            "description": "저장 데이터 및 전송 데이터 암호화",
+            "check_items": [
+              "저장 데이터 암호화: AES-256 사용",
+              "전송 데이터 암호화: TLS 1.2 이상 사용",
+              "암호화 키 관리: HSM 또는 KMS 사용",
+              "암호화 알고리즘: NIST 승인 알고리즘만 사용",
+              "암호화 키 로테이션: 연 1회 이상"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "mysql -u root -p -e \"SHOW VARIABLES LIKE 'skip_%';\"",
+              "psql -U postgres -c \"SELECT * FROM pg_settings WHERE name LIKE '%encrypt%';\"",
+              "openssl s_client -connect db-server:3306 -starttls mysql",
+              "certutil -d sql:$PGDATA -L"
+            ]
+          },
+          {
+            "item_id": "K-CCI-DBMS-004",
+            "standard_kcci_ids": [
+              "K-CCI-014.001"
+            ],
+            "item_name": "감사 로깅",
+            "description": "데이터베이스 감사 로깅 활성화 및 관리",
+            "check_items": [
+              "로그 활성화: AUDIT_TRAIL 파라미터 설정",
+              "감사 대상: DDL, DML, 권한 변경",
+              "로그 저장소: 데이터베이스와 분리된 저장소",
+              "로그 보존 기간: 최소 90일",
+              "로그 무결성 보호"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "mysql -u root -p -e \"SHOW VARIABLES LIKE 'general_log%';\"",
+              "tail -f /var/lib/pgsql/data/pg_log/postgresql*.log",
+              "select parameter, value from v$parameter where name like '%audit%';",
+              "grep -c '^' /var/lib/mysql/mysql-slow.log 2>/dev/null"
+            ]
+          },
+          {
+            "item_id": "K-CCI-DBMS-005",
+            "standard_kcci_ids": [
+              "K-CCI-015.001"
+            ],
+            "item_name": "패치 관리",
+            "description": "데이터베이스 패치 적시 적용",
+            "check_items": [
+              "DBMS 버전 확인",
+              "보안 패치 현황 파악",
+              "주요 보안 패치는 30일 이내 적용",
+              "패치 적용 전 테스트 환경 검증",
+              "패치 적용 이력 기록"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "mysqldump --single-transaction --all-databases | wc -l",
+              "pg_dump --verbose target_db | gzip > backup.sql.gz",
+              "rman target / @backup.rcl",
+              "mongodump --uri mongodb://user:pass@host:27017/dbname --out backup/"
+            ]
+          }
+        ]
+      },
+      {
+        "category_id": "K-CCI-CLOUD",
+        "category_name": "Cloud Environment Security (클라우드 환경 보안)",
+        "applicable_controls": [
+          "AC-1",
+          "AC-2",
+          "IA-2",
+          "SC-7",
+          "SC-8",
+          "SI-4"
+        ],
+        "items": [
+          {
+            "item_id": "K-CCI-CLOUD-001",
+            "standard_kcci_ids": [
+              "K-CCI-016.001"
+            ],
+            "item_name": "Identity and Access Management (IAM)",
+            "description": "클라우드 IAM의 적절한 설정",
+            "check_items": [
+              "루트 계정 보호 (MFA 필수)",
+              "사용자별 액세스 키 생성 및 관리",
+              "권한 최소화 (최소 권한 원칙)",
+              "역할 기반 접근제어(RBAC) 구현",
+              "액세스 키 로테이션 (90일 이내)"
+            ],
+            "severity": "Critical",
+            "verification_commands": [
+              "aws iam list-users --output json | jq '.Users[] | {UserName}'",
+              "gcloud iam service-accounts list",
+              "az ad user list --output json | jq '.[] | {userPrincipalName}'",
+              "kubectl auth can-i --list --as=system:serviceaccount:default:default"
+            ]
+          },
+          {
+            "item_id": "K-CCI-CLOUD-002",
+            "standard_kcci_ids": [
+              "K-CCI-017.001"
+            ],
+            "item_name": "Network Security Group (보안 그룹)",
+            "description": "클라우드 보안 그룹 설정",
+            "check_items": [
+              "인바운드 규칙: 필요한 포트만 허용",
+              "아웃바운드 규칙: 필요한 트래픽만 허용",
+              "SSH(22) 포트: 특정 IP에서만 허용",
+              "RDP(3389) 포트: 특정 IP에서만 허용",
+              "규칙 검토: 월 1회 이상"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "aws ec2 describe-security-groups --query 'SecurityGroups[?GroupName==`default`]'",
+              "gcloud compute firewall-rules list --filter='sourceRanges=0.0.0.0/0'",
+              "az network nsg rule list -g RG --nsg-name NSG",
+              "kubectl get networkpolicies --all-namespaces"
+            ]
+          },
+          {
+            "item_id": "K-CCI-CLOUD-003",
+            "standard_kcci_ids": [
+              "K-CCI-018.001"
+            ],
+            "item_name": "데이터 암호화",
+            "description": "클라우드 저장소 데이터 암호화",
+            "check_items": [
+              "저장 데이터 암호화: AES-256",
+              "서버 측 암호화(SSE) 또는 클라이언트 측 암호화(CSE)",
+              "암호화 키 관리: KMS 사용",
+              "암호화 키 로테이션: 연 1회 이상",
+              "버킷 암호화 정책: 필수 설정"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "aws s3api get-bucket-encryption --bucket mybucket",
+              "gcloud compute disks describe disk-name --format='value(sourceEncryptionKey)'",
+              "az storage account show -g RG -n ACCOUNT --query 'encryption'",
+              "kubectl get secrets -o json | jq '.items[] | select(.type==\"kubernetes.io/tls\")'"
+            ]
+          },
+          {
+            "item_id": "K-CCI-CLOUD-004",
+            "standard_kcci_ids": [
+              "K-CCI-019.001"
+            ],
+            "item_name": "로깅 및 모니터링",
+            "description": "클라우드 감사 로깅 및 모니터링",
+            "check_items": [
+              "CloudTrail 활성화 (API 감사)",
+              "로그 저장소: 별도의 버킷",
+              "로그 보존: 최소 90일",
+              "CloudWatch 알람 설정",
+              "이상 탐지: AI/ML 기반 모니터링"
+            ],
+            "severity": "Medium",
+            "verification_commands": [
+              "aws s3api get-bucket-logging --bucket mybucket",
+              "gcloud logging read 'resource.type=gce_instance' --limit 10 --format json",
+              "az monitor activity-log list --resource-group RG",
+              "kubectl logs -n kube-system kube-apiserver-* | grep audit"
+            ]
+          },
+          {
+            "item_id": "K-CCI-CLOUD-005",
+            "standard_kcci_ids": [
+              "K-CCI-020.001"
+            ],
+            "item_name": "네트워크 격리",
+            "description": "VPC 및 서브넷 구성",
+            "check_items": [
+              "퍼블릭 서브넷: 인터넷 게이트웨이 연결",
+              "프라이빗 서브넷: NAT 게이트웨이만 사용",
+              "데이터베이스 서브넷: 격리된 프라이빗 서브넷",
+              "Network ACL: 추가 보안 계층",
+              "VPC Flow Logs: 트래픽 로깅"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "aws s3api get-bucket-versioning --bucket mybucket",
+              "gcloud compute disks snapshot create snap-1 --source-disk=disk-1",
+              "az vm create --backup-enable",
+              "kubectl get pvc --all-namespaces | grep -i snapshot"
+            ]
+          }
+        ]
+      },
+      {
+        "category_id": "K-CCI-CRYPTO",
+        "category_name": "Cryptography & Communication (암호화 및 통신 보안)",
+        "applicable_controls": [
+          "SC-8",
+          "SC-13"
+        ],
+        "items": [
+          {
+            "item_id": "K-CCI-CRYPTO-001",
+            "standard_kcci_ids": [
+              "K-CCI-021.001"
+            ],
+            "item_name": "전송 계층 보안 (TLS)",
+            "description": "네트워크 통신 암호화",
+            "check_items": [
+              "TLS 버전: 1.2 이상 사용 (권장: 1.3)",
+              "암호 스위트: NIST 승인 알고리즘",
+              "인증서: 공인 인증기관에서 발급",
+              "인증서 유효기간: 1년 이내",
+              "HSTS 헤더: HTTP Strict-Transport-Security 설정"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "openssl s_client -connect target:443 -tls1_2 2>/dev/null | grep -i cipher",
+              "sslscan --no-failed target:443 | grep 'Supported'",
+              "nmap -sV --script ssl-enum-ciphers target:443",
+              "testssl.sh --quiet target:443"
+            ]
+          },
+          {
+            "item_id": "K-CCI-CRYPTO-002",
+            "standard_kcci_ids": [
+              "K-CCI-022.001"
+            ],
+            "item_name": "API 통신 보안",
+            "description": "REST API 통신 암호화 및 인증",
+            "check_items": [
+              "HTTPS 필수 사용",
+              "API 키: 환경 변수로 관리",
+              "토큰 기반 인증: JWT 또는 OAuth 2.0",
+              "Rate Limiting: DDoS 방지",
+              "CORS 설정: 신뢰할 수 있는 도메인만 허용"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "cat /etc/ssl/openssl.cnf | grep -i 'FIPS\\|provider'",
+              "openssl enc -list | grep -E 'aes-256|chacha20'",
+              "gpg --version | grep libgcrypt",
+              "openssl speed aes-256-cbc"
+            ]
+          },
+          {
+            "item_id": "K-CCI-CRYPTO-003",
+            "standard_kcci_ids": [
+              "K-CCI-023.001"
+            ],
+            "item_name": "비밀키 관리",
+            "description": "암호화 키의 안전한 관리",
+            "check_items": [
+              "키 저장소: HSM, KMS, 또는 Vault 사용",
+              "키 접근: 필요한 인원만 접근 가능",
+              "키 로테이션: 연 1회 이상",
+              "키 백업: 안전한 위치에 보관",
+              "키 폐기: 업무 종료 시 안전하게 폐기"
+            ],
+            "severity": "Critical",
+            "verification_commands": [
+              "openssl x509 -in cert.pem -noout -dates",
+              "certifi -h 2>&1 | head -1",
+              "curl -I https://target 2>&1 | grep -i 'certificate\\|ssl'",
+              "echo | openssl s_client -connect target:443 2>/dev/null | openssl x509 -noout -text"
+            ]
+          }
+        ]
+      },
+      {
+        "category_id": "K-CCI-MONITORING",
+        "category_name": "Security Monitoring & Detection (보안 모니터링 및 탐지)",
+        "applicable_controls": [
+          "AU-6",
+          "AU-6.1",
+          "SI-4",
+          "SI-4.2",
+          "SI-4.5"
+        ],
+        "items": [
+          {
+            "item_id": "K-CCI-MONITORING-001",
+            "standard_kcci_ids": [
+              "K-CCI-024.001"
+            ],
+            "item_name": "실시간 위협 탐지",
+            "description": "AI/ML 기반 실시간 이상행위 탐지",
+            "check_items": [
+              "머신러닝 모델: 정상 행위 학습",
+              "이상행위 탐지: 실시간 분석",
+              "오탐 최소화: 모델 지속적 개선",
+              "미탐 검증: 정기적인 평가",
+              "경보 생성: 의심 활동 즉시 알림"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "grep -i 'DetectionRule\\|Signature' /opt/ids/rules/* 2>/dev/null | wc -l",
+              "suricata --list-app-layer-protos",
+              "zeek --version && ls /opt/zeek/share/zeek/site/signatures/",
+              "tail -1000 /var/log/suricata/eve.json | jq '.event_type' | sort | uniq -c"
+            ]
+          },
+          {
+            "item_id": "K-CCI-MONITORING-002",
+            "standard_kcci_ids": [
+              "K-CCI-025.001"
+            ],
+            "item_name": "상관분석 및 연관관계 분석",
+            "description": "대용량 보안 데이터의 상관분석",
+            "check_items": [
+              "로그 수집: 다양한 소스 (방화벽, 서버, DB)",
+              "데이터 정규화: 통일된 형식으로 변환",
+              "상관분석: 연관된 이벤트 식별",
+              "침해 시나리오: MITRE ATT&CK 프레임워크 적용",
+              "보안 인시던트: 자동 우선순위 지정"
+            ],
+            "severity": "High",
+            "verification_commands": [
+              "grep -E 'ML|tensorflow|scikit-learn' /opt/detection/config.yaml",
+              "python3 -c \"import tensorflow; print(tensorflow.__version__)\"",
+              "ps aux | grep -i 'detection\\|anomaly\\|ml'",
+              "ls -la /var/lib/ml-models/ 2>/dev/null"
+            ]
+          },
+          {
+            "item_id": "K-CCI-MONITORING-003",
+            "standard_kcci_ids": [
+              "K-CCI-026.001"
+            ],
+            "item_name": "자동화된 대응",
+            "description": "SOAR (Security Orchestration, Automation and Response)",
+            "check_items": [
+              "워크플로우 정의: 자동 대응 절차",
+              "인시던트 우선순위: 위험도 기반",
+              "자동 격리: 의심 계정 또는 IP 차단",
+              "에스컬레이션: 중대 인시던트 자동 알림",
+              "대응 이력: 모든 활동 기록"
+            ],
+            "severity": "Medium",
+            "verification_commands": [
+              "grep -i 'playbook\\|response\\|action' /opt/soar/playbooks.yaml 2>/dev/null",
+              "curl -X GET http://soar:8080/api/playbooks 2>/dev/null | jq '.playbooks | length'",
+              "tail -100 /var/log/soar-execution.log | grep -i 'executed\\|success'",
+              "systemctl status playbook-executor"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

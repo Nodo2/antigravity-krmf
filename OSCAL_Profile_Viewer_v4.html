@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSCAL Profile Viewer - K-RMF Ready v4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 30px 40px;
+            border-bottom: 4px solid #60a5fa;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .upload-section {
+            padding: 40px;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .upload-area {
+            border: 3px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #2563eb;
+            background: #dbeafe;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .error {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            color: #991b1b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card .value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 10px 0;
+        }
+
+        .info-card .label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .chart-container {
+            margin: 30px 0;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bar-label {
+            min-width: 80px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .bar-container {
+            flex: 1;
+            background: #f1f5f9;
+            border-radius: 8px;
+            height: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 8px;
+            transition: width 1s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .controls-section {
+            margin-top: 40px;
+        }
+
+        .controls-header {
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-box {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+
+        .controls-list {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            padding: 20px;
+        }
+
+        .control-family {
+            margin-bottom: 30px;
+        }
+
+        .family-header {
+            background: #3b82f6;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .family-header:hover {
+            background: #2563eb;
+            transform: translateX(5px);
+        }
+
+        .control-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .control-item {
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            color: #1e40af;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .control-item:hover {
+            background: #dbeafe;
+            border-color: #3b82f6;
+            transform: scale(1.05);
+        }
+
+        .control-item.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .control-detail {
+            display: none;
+            background: white;
+            border: 3px solid #3b82f6;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 15px 0;
+            animation: slideDown 0.3s ease-out;
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+            width: 100%;
+            /* 전체 너비 사용 */
+        }
+
+        .control-detail.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .detail-header {
+            background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .detail-header h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .detail-header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .detail-section h4 {
+            color: #1e293b;
+            margin-bottom: 12px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-section .content {
+            color: #475569;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .params-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .param-item {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .param-label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .param-values {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .baseline-badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0 4px 4px 0;
+        }
+
+        .close-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            float: right;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #dc2626;
+        }
+
+        .related-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .related-control-btn {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .related-control-btn:hover {
+            background: #475569;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span>🛡️</span>
+                OSCAL Profile Viewer v4
+            </h1>
+            <p>K-RMF Ready 확인 제도 - Profile & Catalog 통합 뷰어 (개선된 UI)</p>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-grid">
+                <div class="upload-area" id="profileUpload">
+                    <div class="upload-icon">📄</div>
+                    <h3>Profile JSON</h3>
+                    <p style="color: #64748b; font-size: 14px; margin: 10px 0;">선택된 통제항목 목록</p>
+                    <input type="file" id="profileInput" class="file-input" accept=".json">
+                    <button class="btn" onclick="document.getElementById('profileInput').click()">
+                        Profile 선택
+                    </button>
+                </div>
+
+                <div class="upload-area" id="catalogUpload">
+                    <div class="upload-icon">📚</div>
+                    <h3>Catalog JSON</h3>
+                    <p style="color: #64748b; font-size: 14px; margin: 10px 0;">통제항목 상세 내용</p>
+                    <input type="file" id="catalogInput" class="file-input" accept=".json">
+                    <button class="btn" onclick="document.getElementById('catalogInput').click()">
+                        Catalog 선택
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content hidden" id="content">
+            <div id="errorDiv"></div>
+
+            <div class="info-grid fade-in">
+                <div class="info-card">
+                    <h3>📊 총 통제항목</h3>
+                    <div class="value" id="totalControls">0</div>
+                    <div class="label">Selected Controls</div>
+                </div>
+                <div class="info-card">
+                    <h3>🏢 통제항목 패밀리</h3>
+                    <div class="value" id="totalFamilies">0</div>
+                    <div class="label">Control Families</div>
+                </div>
+                <div class="info-card">
+                    <h3>📚 Catalog 참조</h3>
+                    <div class="value" id="catalogRefs">0</div>
+                    <div class="label">Catalog References</div>
+                </div>
+            </div>
+
+            <div class="chart-container fade-in">
+                <h2 style="margin-bottom: 20px;">📈 패밀리별 통제항목 분포</h2>
+                <div class="bar-chart" id="barChart"></div>
+            </div>
+
+            <div class="controls-section fade-in">
+                <div class="controls-header">
+                    <h2>🎯 선택된 통제항목 (클릭하여 상세보기)</h2>
+                    <span id="controlCount">0개</span>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="통제항목 검색... (예: ac-1, audit, 접근통제)">
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="controls-list">
+                    <div id="controlsByFamily"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let profileData = null;
+        let catalogData = null;
+        let allControls = [];
+        let catalogControlsMap = {};
+        let currentOpenControl = null;
+
+        const profileInput = document.getElementById('profileInput');
+        const catalogInput = document.getElementById('catalogInput');
+
+        profileInput.addEventListener('change', (e) => loadFile(e.target.files[0], 'profile'));
+        catalogInput.addEventListener('change', (e) => loadFile(e.target.files[0], 'catalog'));
+
+        function loadFile(file, type) {
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (type === 'profile') {
+                        profileData = data;
+                    } else {
+                        catalogData = data;
+                        buildCatalogMap(data);
+                    }
+
+                    if (profileData && catalogData) {
+                        displayContent();
+                    }
+                } catch (error) {
+                    showError('JSON 파싱 오류: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function buildCatalogMap(catalog) {
+            catalogControlsMap = {};
+
+            function processControls(controls) {
+                for (const ctrl of controls) {
+                    // 원본 ID 저장 (예: ac-1.1)
+                    catalogControlsMap[ctrl.id] = ctrl;
+
+                    // 하이픈 형식으로도 저장 (예: ac-1-1)
+                    // 점(.)을 하이픈(-)으로 변환
+                    const hyphenId = ctrl.id.replace(/\./g, '-');
+                    if (hyphenId !== ctrl.id) {
+                        catalogControlsMap[hyphenId] = ctrl;
+                    }
+
+                    if (ctrl.controls) {
+                        processControls(ctrl.controls);
+                    }
+                }
+            }
+
+            if (catalog.catalog && catalog.catalog.groups) {
+                for (const group of catalog.catalog.groups) {
+                    if (group.controls) {
+                        processControls(group.controls);
+                    }
+                }
+            }
+        }
+
+        function sortControlIds(controlIds) {
+            return controlIds.sort((a, b) => {
+                const partsA = a.split('-').map((p, i) => i === 0 ? p : parseInt(p) || 0);
+                const partsB = b.split('-').map((p, i) => i === 0 ? p : parseInt(p) || 0);
+
+                if (partsA[0] !== partsB[0]) {
+                    return partsA[0].localeCompare(partsB[0]);
+                }
+
+                for (let i = 1; i < Math.max(partsA.length, partsB.length); i++) {
+                    const numA = partsA[i] || 0;
+                    const numB = partsB[i] || 0;
+                    if (numA !== numB) {
+                        return numA - numB;
+                    }
+                }
+
+                return 0;
+            });
+        }
+
+        function displayContent() {
+            const profile = profileData.profile;
+
+            allControls = [];
+            if (profile.imports) {
+                for (const imp of profile.imports) {
+                    if (imp['include-controls']) {
+                        for (const inc of imp['include-controls']) {
+                            if (inc['with-ids']) {
+                                allControls = allControls.concat(inc['with-ids']);
+                            }
+                        }
+                    }
+                }
+            }
+
+            allControls = sortControlIds([...new Set(allControls)]);
+
+            const families = new Set(allControls.map(c => c.split('-')[0]));
+            document.getElementById('totalControls').textContent = allControls.length;
+            document.getElementById('totalFamilies').textContent = families.size;
+            document.getElementById('catalogRefs').textContent = profile.imports ? profile.imports.length : 0;
+            document.getElementById('controlCount').textContent = allControls.length + '개';
+
+            displayBarChart(allControls);
+            displayControlsByFamily(allControls);
+
+            document.getElementById('content').classList.remove('hidden');
+            setupSearch();
+        }
+
+        function displayBarChart(controls) {
+            const controlsByFamily = {};
+            controls.forEach(controlId => {
+                const family = controlId.split('-')[0].toUpperCase();
+                controlsByFamily[family] = (controlsByFamily[family] || 0) + 1;
+            });
+
+            const maxCount = Math.max(...Object.values(controlsByFamily));
+            const chartHtml = Object.keys(controlsByFamily).sort().map(family => {
+                const count = controlsByFamily[family];
+                const percentage = (count / maxCount * 100).toFixed(1);
+                return `
+                    <div class="bar-item">
+                        <div class="bar-label">${family}</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: ${percentage}%">${count}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('barChart').innerHTML = chartHtml;
+        }
+
+        function displayControlsByFamily(controls) {
+            const controlsByFamily = {};
+            controls.forEach(controlId => {
+                const family = controlId.split('-')[0].toUpperCase();
+                if (!controlsByFamily[family]) {
+                    controlsByFamily[family] = [];
+                }
+                controlsByFamily[family].push(controlId);
+            });
+
+            const familyNames = {
+                'AC': '접근통제', 'AT': '보안인식 교육훈련', 'AU': '감사 및 책임',
+                'CM': '형상관리', 'CP': '비상계획', 'CR': '암호관리',
+                'IA': '식별 및 인증', 'IR': '사고대응', 'MA': '유지보수',
+                'MP': '매체보호', 'PA': '보안계획 및 평가', 'PE': '시설보호',
+                'PS': '인원보안', 'SA': '시스템획득', 'SC': '시스템통신보호',
+                'SI': '시스템정보무결성', 'SM': '공급망관리'
+            };
+
+            const html = Object.keys(controlsByFamily).sort().map(family => {
+                const familyControls = controlsByFamily[family];
+                return `
+                    <div class="control-family">
+                        <div class="family-header" onclick="toggleFamily('${family}')">
+                            <span>${family}: ${familyNames[family] || family}</span>
+                            <span>${familyControls.length}개</span>
+                        </div>
+                        <div class="family-content" id="family-${family}">
+                            <div class="control-items" id="items-${family}">
+                                ${familyControls.map(ctrl => `
+                                    <div class="control-item" onclick="toggleControlDetail('${ctrl}')" id="btn-${ctrl}">
+                                        ${ctrl.toUpperCase()}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('controlsByFamily').innerHTML = html;
+        }
+
+        function toggleFamily(family) {
+            const element = document.getElementById(`family-${family}`);
+            element.style.display = element.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function toggleControlDetail(controlId) {
+            const btnDiv = document.getElementById(`btn-${controlId}`);
+            const family = controlId.split('-')[0].toUpperCase();
+            const itemsContainer = document.getElementById(`items-${family}`);
+
+            // 기존 상세 박스 찾기
+            let detailDiv = document.getElementById(`detail-${controlId}`);
+
+            // 이전에 열린 다른 컨트롤이 있으면 닫기
+            if (currentOpenControl && currentOpenControl !== controlId) {
+                const prevDetail = document.getElementById(`detail-${currentOpenControl}`);
+                const prevBtn = document.getElementById(`btn-${currentOpenControl}`);
+                if (prevDetail) {
+                    prevDetail.remove();
+                }
+                if (prevBtn) prevBtn.classList.remove('active');
+            }
+
+            // 현재 컨트롤 토글
+            if (detailDiv) {
+                // 이미 열려있으면 닫기
+                detailDiv.remove();
+                btnDiv.classList.remove('active');
+                currentOpenControl = null;
+            } else {
+                // 새로 열기: 클릭한 버튼이 있는 행의 끝을 찾아서 그 다음에 삽입
+                const allButtons = Array.from(itemsContainer.querySelectorAll('.control-item'));
+                const btnIndex = allButtons.indexOf(btnDiv);
+
+                // 그리드의 컬럼 수 계산 (컨테이너 너비 기준)
+                const containerWidth = itemsContainer.offsetWidth;
+                const btnWidth = btnDiv.offsetWidth;
+                const gap = 10; // CSS gap 값
+                const columnsCount = Math.floor((containerWidth + gap) / (btnWidth + gap));
+
+                // 현재 버튼이 속한 행의 마지막 버튼 인덱스 계산
+                const currentRow = Math.floor(btnIndex / columnsCount);
+                const lastBtnInRow = Math.min((currentRow + 1) * columnsCount - 1, allButtons.length - 1);
+                const insertAfter = allButtons[lastBtnInRow];
+
+                // 상세 박스 생성
+                detailDiv = document.createElement('div');
+                detailDiv.className = 'control-detail show';
+                detailDiv.id = `detail-${controlId}`;
+                detailDiv.style.gridColumn = '1 / -1'; // 전체 너비 차지
+
+                // 내용 로드
+                loadControlDetail(controlId, detailDiv);
+
+                // 행의 마지막 버튼 다음에 삽입
+                insertAfter.after(detailDiv);
+
+                btnDiv.classList.add('active');
+                currentOpenControl = controlId;
+
+                // 부드럽게 스크롤
+                setTimeout(() => {
+                    detailDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        function loadControlDetail(controlId, container) {
+            const control = catalogControlsMap[controlId];
+            if (!control) {
+                container.innerHTML = `<div class="error">통제항목 ${controlId.toUpperCase()}의 상세 정보를 찾을 수 없습니다.</div>`;
+                return;
+            }
+
+            let html = `
+                <button class="close-btn" onclick="toggleControlDetail('${controlId}')">닫기 ✕</button>
+                <div class="detail-header">
+                    <h3>${controlId.toUpperCase()}</h3>
+                    <div class="subtitle">${control.title || 'N/A'}</div>
+                </div>
+            `;
+
+            if (control.params && control.params.length > 0) {
+                html += `<div class="detail-section"><h4>⚙️ 매개변수</h4><div class="params-list">
+                    ${control.params.map(p => `<div class="param-item"><div class="param-label">${p.label || p.id}</div>
+                    <div class="param-values">${p.select ? p.select.choice.map(c => `<div>• ${c}</div>`).join('') : 'N/A'}</div></div>`).join('')}
+                </div></div>`;
+            }
+
+            if (control.props) {
+                const baselines = control.props.filter(p => p.name === 'baseline-impact');
+                if (baselines.length > 0) {
+                    html += `<div class="detail-section"><h4>📊 기준선</h4><div class="content">
+                        ${baselines.map(b => `<span class="baseline-badge">${b.class}: ${b.value}</span>`).join('')}
+                    </div></div>`;
+                }
+            }
+
+            if (control.parts) {
+                for (const part of control.parts) {
+                    const icons = {
+                        'statement': '📝 통제 요구사항', 'guidance': '💡 Discussion',
+                        'assessment-objective': '🎯 Assessment Objective',
+                        'assessment-method': '🔍 Assessment Method'
+                    };
+                    if (icons[part.name]) {
+                        html += `<div class="detail-section"><h4>${icons[part.name]}</h4>
+                                <div class="content">${part.prose || extractPartText(part)}</div></div>`;
+                    }
+                }
+            }
+
+            if (control.links) {
+                const related = control.links.filter(l => l.rel === 'related');
+                if (related.length > 0) {
+                    html += `<div class="detail-section"><h4>🔗 관련 통제항목</h4><div class="related-controls">
+                        ${related.map(l => `<button class="related-control-btn" onclick="scrollToControl('${l.href.replace('#', '')}')">${l.href.replace('#', '').toUpperCase()}</button>`).join('')}
+                    </div></div>`;
+                }
+            }
+
+            container.innerHTML = html;
+        }
+
+        function extractPartText(part) {
+            if (part.prose) return part.prose;
+            if (part.parts) {
+                return part.parts.map(p => {
+                    let text = p.name ? `<strong>${p.name}:</strong> ` : '';
+                    text += extractPartText(p);
+                    return `<div style="margin-bottom: 10px;">${text}</div>`;
+                }).join('');
+            }
+            return 'N/A';
+        }
+
+        function scrollToControl(controlId) {
+            const btn = document.getElementById(`btn-${controlId}`);
+            if (btn) {
+                btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => toggleControlDetail(controlId), 500);
+            }
+        }
+
+        function setupSearch() {
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                document.querySelectorAll('.control-family').forEach(familyDiv => {
+                    const items = familyDiv.querySelectorAll('.control-item');
+                    let visibleCount = 0;
+                    items.forEach(btn => {
+                        if (btn.textContent.toLowerCase().includes(query)) {
+                            btn.style.display = 'block';
+                            visibleCount++;
+                        } else {
+                            btn.style.display = 'none';
+                        }
+                    });
+                    familyDiv.style.display = visibleCount > 0 ? 'block' : 'none';
+                });
+            });
+        }
+
+        function showError(message) {
+            document.getElementById('errorDiv').innerHTML = `<div class="error"><strong>오류:</strong> ${message}</div>`;
+        }
+    </script>
+</body>
+
+</html>

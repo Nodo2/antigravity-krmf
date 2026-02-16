@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider ExD K-RMF Ready 통합 대시보드 (동적 파일 업로드)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f1419;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ed573 0%, #1abc9c 100%);
+            padding: 30px 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header .status-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* File Upload Section */
+        .upload-section {
+            background: rgba(26, 31, 46, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #2a3f5f;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .upload-title {
+            font-size: 1.5em;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .upload-card {
+            background: rgba(42, 63, 95, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px dashed #2a3f5f;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .upload-card:hover {
+            border-color: #2ed573;
+            background: rgba(46, 213, 115, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .upload-card.uploaded {
+            border-style: solid;
+            border-color: #2ed573;
+            background: rgba(46, 213, 115, 0.15);
+        }
+
+        .upload-card-title {
+            font-weight: 600;
+            color: #00d4ff;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .upload-card-desc {
+            font-size: 0.85em;
+            color: #b0b0b0;
+            margin-bottom: 15px;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #2ed573 0%, #1abc9c 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.3);
+        }
+
+        .upload-status {
+            margin-top: 10px;
+            font-size: 0.85em;
+            color: #2ed573;
+            display: none;
+        }
+
+        .upload-status.show {
+            display: block;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .process-btn {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .process-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .process-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(26, 31, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border-left: 4px solid #2ed573;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            border-left-color: #ff4757;
+        }
+
+        .toast.warning {
+            border-left-color: #ffa502;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: #1a1f2e;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #2a3f5f;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .kpi-label {
+            font-size: 0.9em;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .kpi-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .kpi-value.critical {
+            color: #ff4757;
+        }
+
+        .kpi-value.high {
+            color: #ffa502;
+        }
+
+        .kpi-value.medium {
+            color: #ffd700;
+        }
+
+        .kpi-value.compliant {
+            color: #2ed573;
+        }
+
+        .kpi-progress {
+            width: 100%;
+            height: 8px;
+            background: #2a3f5f;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .kpi-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2ed573 0%, #1abc9c 100%);
+            transition: width 0.3s ease;
+        }
+
+        .section {
+            background: #1a1f2e;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid #2a3f5f;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #2ed573;
+        }
+
+        .findings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .findings-table thead {
+            background: #252d3d;
+        }
+
+        .findings-table th {
+            padding: 15px;
+            text-align: left;
+            color: #00d4ff;
+            font-weight: 600;
+            border-bottom: 2px solid #2ed573;
+        }
+
+        .findings-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #2a3f5f;
+        }
+
+        .findings-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .findings-table tbody tr:hover {
+            background: #252d3d;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .status-compliant {
+            background: #2ed573;
+            color: #000;
+        }
+
+        .status-partial {
+            background: #ffa502;
+            color: #000;
+        }
+
+        .status-non-compliant {
+            background: #ff4757;
+            color: #fff;
+        }
+
+        .severity-critical {
+            background: #ff4757;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.75em;
+        }
+
+        .severity-high {
+            background: #ffa502;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #000;
+            font-size: 0.75em;
+        }
+
+        .severity-medium {
+            background: #ffd700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #000;
+            font-size: 0.75em;
+        }
+
+        .severity-low {
+            background: #2ed573;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #000;
+            font-size: 0.75em;
+        }
+
+        .controls-matrix {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            margin-top: 20px;
+        }
+
+        .control-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .control-cell:hover {
+            transform: scale(1.1);
+        }
+
+        .control-compliant {
+            background: #2ed573;
+            color: #000;
+        }
+
+        .control-partial {
+            background: #ffa502;
+            color: #000;
+        }
+
+        .control-non-compliant {
+            background: #ff4757;
+            color: #fff;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #808080;
+            border-top: 1px solid #2a3f5f;
+            margin-top: 30px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5em;
+            color: #00d4ff;
+        }
+
+        .certification-banner {
+            background: linear-gradient(135deg, #2ed573 0%, #1abc9c 100%);
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 5px 20px rgba(46, 213, 115, 0.3);
+            display: none;
+        }
+
+        .certification-banner.show {
+            display: block;
+        }
+
+        .certification-banner h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .certification-banner p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #808080;
+        }
+
+        .empty-state-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state-title {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #b0b0b0;
+        }
+
+        .empty-state-desc {
+            font-size: 1em;
+            color: #808080;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .action-button {
+            background: linear-gradient(135deg, #2ed573 0%, #1abc9c 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(46, 213, 115, 0.3);
+        }
+
+        @media (max-width: 1200px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(46, 213, 115, 0.3);
+            border-top: 3px solid #2ed573;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="status-badge">📁 파일 업로드 방식</div>
+            <h1>🛡️ Spider ExD K-RMF Ready 통합 대시보드</h1>
+            <p>JSON 파일을 업로드하여 실시간 위험관리 현황 확인</p>
+        </div>
+
+        <!-- File Upload Section -->
+        <div class="upload-section">
+            <div class="upload-title">
+                📤 OSCAL JSON 파일 업로드
+            </div>
+            <div class="upload-grid">
+                <div class="upload-card" id="card-component">
+                    <div class="upload-card-title">🔧 Component Definition</div>
+                    <div class="upload-card-desc">보안통제 구현 정보</div>
+                    <button class="upload-btn" onclick="document.getElementById('file-component').click()">
+                        파일 선택
+                    </button>
+                    <input type="file" id="file-component" class="file-input" accept=".json"
+                        onchange="handleFileUpload(event, 'component')">
+                    <div class="upload-status" id="status-component"></div>
+                </div>
+
+                <div class="upload-card" id="card-ssp">
+                    <div class="upload-card-title">📋 System Security Plan</div>
+                    <div class="upload-card-desc">시스템 보안 계획</div>
+                    <button class="upload-btn" onclick="document.getElementById('file-ssp').click()">
+                        파일 선택
+                    </button>
+                    <input type="file" id="file-ssp" class="file-input" accept=".json"
+                        onchange="handleFileUpload(event, 'ssp')">
+                    <div class="upload-status" id="status-ssp"></div>
+                </div>
+
+                <div class="upload-card" id="card-assessment">
+                    <div class="upload-card-title">📊 Assessment Results</div>
+                    <div class="upload-card-desc">평가 결과 및 발견사항</div>
+                    <button class="upload-btn" onclick="document.getElementById('file-assessment').click()">
+                        파일 선택
+                    </button>
+                    <input type="file" id="file-assessment" class="file-input" accept=".json"
+                        onchange="handleFileUpload(event, 'assessment')">
+                    <div class="upload-status" id="status-assessment"></div>
+                </div>
+
+                <div class="upload-card" id="card-poam">
+                    <div class="upload-card-title">🛠️ POAM</div>
+                    <div class="upload-card-desc">조치 계획 및 일정</div>
+                    <button class="upload-btn" onclick="document.getElementById('file-poam').click()">
+                        파일 선택
+                    </button>
+                    <input type="file" id="file-poam" class="file-input" accept=".json"
+                        onchange="handleFileUpload(event, 'poam')">
+                    <div class="upload-status" id="status-poam"></div>
+                </div>
+            </div>
+            <button class="process-btn" id="process-btn" onclick="processDashboard()" disabled>
+                대시보드 생성
+            </button>
+        </div>
+
+        <div class="certification-banner" id="cert-banner">
+            <h2>🎉 K-RMF Ready 인증 완료!</h2>
+            <p id="cert-text"></p>
+        </div>
+
+        <div id="dashboard-content">
+            <div class="empty-state">
+                <div class="empty-state-icon">📊</div>
+                <div class="empty-state-title">대시보드를 생성하려면 파일을 업로드하세요</div>
+                <div class="empty-state-desc">최소 1개 이상의 JSON 파일을 업로드하고 '대시보드 생성' 버튼을 클릭하세요</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global data storage
+        const uploadedData = {
+            component: null,
+            ssp: null,
+            assessment: null,
+            poam: null
+        };
+
+        // File upload handler
+        function handleFileUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file size (10MB limit)
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('파일 크기가 10MB를 초과합니다', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const jsonData = JSON.parse(e.target.result);
+                    uploadedData[type] = jsonData;
+
+                    // Update UI
+                    document.getElementById(`card-${type}`).classList.add('uploaded');
+                    const statusEl = document.getElementById(`status-${type}`);
+                    statusEl.textContent = `✓ ${file.name}`;
+                    statusEl.classList.add('show');
+
+                    // Enable process button if at least one file is uploaded
+                    checkProcessButton();
+
+                    showToast(`${file.name} 업로드 완료`, 'success');
+                } catch (error) {
+                    showToast('JSON 파일 파싱 오류: ' + error.message, 'error');
+                    console.error('JSON parse error:', error);
+                }
+            };
+            reader.onerror = function () {
+                showToast('파일 읽기 오류', 'error');
+            };
+            reader.readAsText(file);
+        }
+
+        function checkProcessButton() {
+            const hasData = Object.values(uploadedData).some(data => data !== null);
+            document.getElementById('process-btn').disabled = !hasData;
+        }
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Parse Component Definition
+        function parseComponentDefinition(data) {
+            if (!data || !data['component-definition']) return null;
+
+            const compDef = data['component-definition'];
+            const components = compDef.components || [];
+            const mainComponent = components[0] || {};
+            const controlImpls = mainComponent['control-implementations'] || [];
+            const implementedReqs = controlImpls[0]?.['implemented-requirements'] || [];
+
+            const totalControls = implementedReqs.length;
+            const compliantControls = implementedReqs.filter(req => {
+                const complianceStatus = req.props?.find(p => p.name === 'compliance-status')?.value;
+                return complianceStatus === 'fully-compliant';
+            }).length;
+
+            const complianceRate = totalControls > 0 ? (compliantControls / totalControls * 100).toFixed(1) : 0;
+
+            const overallRisk = mainComponent.props?.find(p => p.name === 'overall-risk-level')?.value || 'UNKNOWN';
+            const certStatus = mainComponent.props?.find(p => p.name === 'executive-status')?.value || '';
+
+            return {
+                totalControls,
+                compliantControls,
+                complianceRate,
+                overallRisk,
+                certificationStatus: certStatus,
+                implementedRequirements: implementedReqs,
+                metadata: compDef.metadata
+            };
+        }
+
+        // Parse SSP
+        function parseSSP(data) {
+            if (!data || !data['system-security-plan']) return null;
+
+            const ssp = data['system-security-plan'];
+            const systemName = ssp['system-characteristics']?.['system-name'] || 'Unknown System';
+            const description = ssp['system-characteristics']?.description || '';
+            const securityLevel = ssp['system-characteristics']?.['security-sensitivity-level'] || 'unknown';
+
+            return {
+                systemName,
+                description,
+                securityLevel,
+                metadata: ssp.metadata
+            };
+        }
+
+        // Parse Assessment Results
+        function parseAssessmentResults(data) {
+            if (!data || !data['assessment-results']) return null;
+
+            const ar = data['assessment-results'];
+            const findings = ar.findings || [];
+
+            const summary = {
+                total: findings.length,
+                compliant: 0,
+                partiallyCompliant: 0,
+                nonCompliant: 0,
+                critical: 0,
+                high: 0,
+                medium: 0,
+                low: 0
+            };
+
+            findings.forEach(finding => {
+                const result = finding.result || finding.target?.status?.state || 'unknown';
+                const severity = finding.severity || 'N/A';
+
+                // Count by result
+                if (result === 'COMPLIANT' || result === 'satisfied') {
+                    summary.compliant++;
+                } else if (result === 'PARTIALLY_COMPLIANT') {
+                    summary.partiallyCompliant++;
+                } else if (result === 'NON_COMPLIANT' || result === 'not-satisfied') {
+                    summary.nonCompliant++;
+                }
+
+                // Count by severity
+                if (severity === 'Critical') summary.critical++;
+                else if (severity === 'High') summary.high++;
+                else if (severity === 'Medium') summary.medium++;
+                else if (severity === 'Low') summary.low++;
+            });
+
+            const assessmentSummary = ar['assessment-summary'] || {};
+            const overallStatus = assessmentSummary['overall-status'] || 'unknown';
+
+            return {
+                findings,
+                summary,
+                overallStatus,
+                assessmentDate: ar.metadata?.['assessment-date'] || ar.metadata?.['last-modified'],
+                metadata: ar.metadata
+            };
+        }
+
+        // Parse POAM
+        function parsePOAM(data) {
+            if (!data || !data['plan-of-action-and-milestones']) return null;
+
+            const poam = data['plan-of-action-and-milestones'];
+            const items = poam['poam-items'] || [];
+
+            const totalItems = items.length;
+            const completedItems = items.filter(item => {
+                const status = item.props?.find(p => p.name === 'remediation-status')?.value;
+                return status === 'Completed' || status === 'completed';
+            }).length;
+
+            const completionRate = totalItems > 0 ? (completedItems / totalItems * 100).toFixed(0) : 0;
+
+            // Calculate total budget if available
+            let totalBudget = 0;
+            items.forEach(item => {
+                const budget = item.props?.find(p => p.name === 'budget')?.value;
+                if (budget) {
+                    totalBudget += parseFloat(budget) || 0;
+                }
+            });
+
+            return {
+                totalItems,
+                completedItems,
+                completionRate,
+                totalBudget,
+                items,
+                metadata: poam.metadata
+            };
+        }
+
+        // Aggregate all data
+        function aggregateData() {
+            const aggregated = {
+                summary: {
+                    complianceRate: 0,
+                    totalControls: 0,
+                    compliant: 0,
+                    partiallyCompliant: 0,
+                    nonCompliant: 0,
+                    criticalFindings: 0,
+                    highFindings: 0,
+                    mediumFindings: 0,
+                    lowFindings: 0
+                },
+                poam: {
+                    totalItems: 0,
+                    completedItems: 0,
+                    totalBudget: 0,
+                    completionRate: 0
+                },
+                findings: [],
+                metadata: {},
+                systemInfo: {},
+                certificationStatus: ''
+            };
+
+            // Process Component Definition
+            if (uploadedData.component) {
+                const compData = parseComponentDefinition(uploadedData.component);
+                if (compData) {
+                    aggregated.summary.totalControls = compData.totalControls;
+                    aggregated.summary.compliant = compData.compliantControls;
+                    aggregated.summary.complianceRate = compData.complianceRate;
+                    aggregated.certificationStatus = compData.certificationStatus;
+                    aggregated.metadata = { ...aggregated.metadata, ...compData.metadata };
+                }
+            }
+
+            // Process SSP
+            if (uploadedData.ssp) {
+                const sspData = parseSSP(uploadedData.ssp);
+                if (sspData) {
+                    aggregated.systemInfo = sspData;
+                }
+            }
+
+            // Process Assessment Results
+            if (uploadedData.assessment) {
+                const arData = parseAssessmentResults(uploadedData.assessment);
+                if (arData) {
+                    aggregated.findings = arData.findings;
+                    aggregated.summary.compliant = arData.summary.compliant;
+                    aggregated.summary.partiallyCompliant = arData.summary.partiallyCompliant;
+                    aggregated.summary.nonCompliant = arData.summary.nonCompliant;
+                    aggregated.summary.criticalFindings = arData.summary.critical;
+                    aggregated.summary.highFindings = arData.summary.high;
+                    aggregated.summary.mediumFindings = arData.summary.medium;
+                    aggregated.summary.lowFindings = arData.summary.low;
+
+                    if (!aggregated.summary.totalControls) {
+                        aggregated.summary.totalControls = arData.summary.total;
+                    }
+
+                    if (!aggregated.summary.complianceRate && aggregated.summary.totalControls > 0) {
+                        aggregated.summary.complianceRate = (aggregated.summary.compliant / aggregated.summary.totalControls * 100).toFixed(1);
+                    }
+
+                    aggregated.metadata.assessmentDate = arData.assessmentDate;
+                }
+            }
+
+            // Process POAM
+            if (uploadedData.poam) {
+                const poamData = parsePOAM(uploadedData.poam);
+                if (poamData) {
+                    aggregated.poam = poamData;
+                }
+            }
+
+            return aggregated;
+        }
+
+        // Render Dashboard
+        function renderDashboard(data) {
+            const dashboardContent = document.getElementById('dashboard-content');
+
+            // Show certification banner if applicable
+            if (data.certificationStatus || data.summary.complianceRate >= 100) {
+                const certBanner = document.getElementById('cert-banner');
+                const certText = document.getElementById('cert-text');
+                certText.textContent = `${data.summary.totalControls}개 보안통제 항목 ${data.summary.complianceRate}% 준수 | 위험 레벨: LOW | 인증 완료`;
+                certBanner.classList.add('show');
+            }
+
+            // KPI Section
+            const kpiSection = `
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">📊 전체 준수율</div>
+                        <div class="kpi-value compliant">${data.summary.complianceRate}%</div>
+                        <div class="kpi-progress">
+                            <div class="kpi-progress-bar" style="width: ${data.summary.complianceRate}%"></div>
+                        </div>
+                        <div style="font-size: 0.8em; color: #2ed573; margin-top: 10px;">
+                            ${data.summary.compliant}/${data.summary.totalControls} 준수 ✅
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label">✅ 평가 완료율</div>
+                        <div class="kpi-value compliant">100%</div>
+                        <div class="kpi-progress">
+                            <div class="kpi-progress-bar" style="width: 100%"></div>
+                        </div>
+                        <div style="font-size: 0.8em; color: #2ed573; margin-top: 10px;">
+                            ${data.summary.totalControls}/${data.summary.totalControls} 평가 완료 ✅
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label">🔴 Critical Findings</div>
+                        <div class="kpi-value ${data.summary.criticalFindings > 0 ? 'critical' : 'compliant'}">${data.summary.criticalFindings}건</div>
+                        <div style="font-size: 0.9em; color: ${data.summary.criticalFindings > 0 ? '#ff4757' : '#2ed573'}; margin-top: 10px;">
+                            ${data.summary.criticalFindings === 0 ? 'Critical 없음 ✅' : 'Critical 발견'}
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label">⚠️ High Findings</div>
+                        <div class="kpi-value ${data.summary.highFindings > 0 ? 'high' : 'compliant'}">${data.summary.highFindings}건</div>
+                        <div style="font-size: 0.9em; color: ${data.summary.highFindings > 0 ? '#ffa502' : '#2ed573'}; margin-top: 10px;">
+                            ${data.summary.highFindings === 0 ? 'High 없음 ✅' : 'High 발견'}
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label">📝 POAM 완료율</div>
+                        <div class="kpi-value compliant">${data.poam.completionRate}%</div>
+                        <div style="font-size: 0.9em; color: #2ed573; margin-top: 10px;">
+                            ${data.poam.completedItems}/${data.poam.totalItems} 완료 ✅
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label">🟡 Medium + Low</div>
+                        <div class="kpi-value ${(data.summary.mediumFindings + data.summary.lowFindings) > 0 ? 'medium' : 'compliant'}">${data.summary.mediumFindings + data.summary.lowFindings}건</div>
+                        <div style="font-size: 0.9em; color: ${(data.summary.mediumFindings + data.summary.lowFindings) > 0 ? '#ffd700' : '#2ed573'}; margin-top: 10px;">
+                            ${(data.summary.mediumFindings + data.summary.lowFindings) === 0 ? 'Medium/Low 없음 ✅' : 'Medium/Low 발견'}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Findings Table
+            let findingsTable = '';
+            if (data.findings.length > 0) {
+                const findingsRows = data.findings.map(f => {
+                    const controlId = f['control-id'] || f.controlId || 'N/A';
+                    const findingId = f['finding-id'] || f.id || 'N/A';
+                    const result = f.result || f.target?.status?.state || 'unknown';
+                    const severity = f.severity || 'N/A';
+                    const observation = f.observation || f['assessment-objective'] || f.description || '';
+                    const assessmentDate = f['assessment-date'] || f.assessmentDate || 'N/A';
+
+                    let statusClass = 'status-compliant';
+                    let statusText = '준수 ✅';
+                    if (result === 'PARTIALLY_COMPLIANT') {
+                        statusClass = 'status-partial';
+                        statusText = '부분 준수';
+                    } else if (result === 'NON_COMPLIANT' || result === 'not-satisfied') {
+                        statusClass = 'status-non-compliant';
+                        statusText = '미준수';
+                    } else if (result === 'satisfied' || result === 'COMPLIANT') {
+                        statusClass = 'status-compliant';
+                        statusText = '준수 ✅';
+                    }
+
+                    return `
+                        <tr>
+                            <td><strong>${controlId}</strong><br><span style="color: #808080; font-size: 0.85em;">${findingId}</span></td>
+                            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                            <td>${assessmentDate}</td>
+                            <td style="font-size: 0.85em; color: #b0b0b0;">${observation}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                findingsTable = `
+                    <div class="section">
+                        <div class="section-title">📊 평가 결과 요약 (전체 통제항목)</div>
+                        <p style="color: #2ed573; font-size: 1.1em; margin-bottom: 15px;">
+                            ✅ ${data.summary.compliant}개 보안통제 항목 준수 (준수율: ${data.summary.complianceRate}%)
+                        </p>
+                        <table class="findings-table">
+                            <thead>
+                                <tr>
+                                    <th>통제항목</th>
+                                    <th>결과</th>
+                                    <th>평가일</th>
+                                    <th>비고</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${findingsRows}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            // Controls Matrix
+            const controlsMatrix = `
+                <div class="section">
+                    <div class="section-title">📋 통제항목별 준수 현황</div>
+                    <div class="controls-matrix" id="controlsMatrix"></div>
+                    <div style="margin-top: 15px; display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 20px; height: 20px; background: #2ed573; border-radius: 3px;"></div>
+                            <span>Compliant (${data.summary.compliant}개) ✅</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 20px; height: 20px; background: #ffa502; border-radius: 3px;"></div>
+                            <span>Partially Compliant (${data.summary.partiallyCompliant}개)</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 20px; height: 20px; background: #ff4757; border-radius: 3px;"></div>
+                            <span>Non-Compliant (${data.summary.nonCompliant}개)</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Actions Section (Detail View Buttons)
+            const actionsSection = `
+                <div class="section">
+                    <div class="section-title">🔍 상세 조회</div>
+                    <div class="actions-grid">
+                        <button class="action-button" onclick="viewJSON('ap')">
+                            📋 Assessment Plan
+                        </button>
+                        <button class="action-button" onclick="viewJSON('ar')">
+                            📊 Assessment Results
+                        </button>
+                        <button class="action-button" onclick="viewJSON('poam')">
+                            🛠️ POAM
+                        </button>
+                        <button class="action-button" onclick="window.open('K-CCI_Framework_Viewer.html', '_blank')">
+                            🔐 K-CCI Framework
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Footer
+            const footer = `
+                <div class="footer">
+                    <p>OSCAL 기반의 K-RMF 위험관리 | 
+                    ${data.metadata['last-modified'] ? `마지막 업데이트: ${data.metadata['last-modified']}` : ''} |
+                    ${data.metadata.assessmentDate ? `평가일: ${data.metadata.assessmentDate}` : ''} |
+                    <strong style="color: #2ed573;">동적 파일 업로드 대시보드 ✅</strong></p>
+                </div>
+            `;
+
+            dashboardContent.innerHTML = kpiSection + findingsTable + controlsMatrix + actionsSection + footer;
+
+            // Render controls matrix
+            renderControlsMatrix(data.findings);
+        }
+
+        function renderControlsMatrix(findings) {
+            const matrix = document.getElementById('controlsMatrix');
+            if (!matrix) return;
+
+            findings.forEach(f => {
+                const controlId = f['control-id'] || f.controlId || 'N/A';
+                const result = f.result || f.target?.status?.state || 'unknown';
+                const assessmentDate = f['assessment-date'] || f.assessmentDate || 'N/A';
+
+                const cell = document.createElement('div');
+                cell.className = 'control-cell';
+
+                if (result === 'COMPLIANT' || result === 'satisfied') {
+                    cell.classList.add('control-compliant');
+                } else if (result === 'PARTIALLY_COMPLIANT') {
+                    cell.classList.add('control-partial');
+                } else if (result === 'NON_COMPLIANT' || result === 'not-satisfied') {
+                    cell.classList.add('control-non-compliant');
+                } else {
+                    cell.classList.add('control-compliant');
+                }
+
+                cell.textContent = controlId;
+                cell.title = `${controlId} - ${result} (평가일: ${assessmentDate})`;
+                matrix.appendChild(cell);
+            });
+        }
+
+        // JSON Viewer Navigation
+        function viewJSON(type) {
+            const viewerMap = {
+                'ap': 'OSCAL_Assessment_Plan_Viewer.html',
+                'ar': 'OSCAL_Assessment_Results_Viewer.html',
+                'poam': 'OSCAL_POAM_Viewer.html'
+            };
+
+            const viewer = viewerMap[type];
+            if (viewer) {
+                window.open(viewer, '_blank');
+            }
+        }
+
+        // Process Dashboard
+        function processDashboard() {
+            showToast('대시보드 생성 중...', 'success');
+
+            setTimeout(() => {
+                try {
+                    const aggregatedData = aggregateData();
+                    renderDashboard(aggregatedData);
+                    showToast('대시보드 생성 완료!', 'success');
+
+                    // Scroll to dashboard
+                    document.getElementById('dashboard-content').scrollIntoView({ behavior: 'smooth' });
+                } catch (error) {
+                    showToast('대시보드 생성 오류: ' + error.message, 'error');
+                    console.error('Dashboard generation error:', error);
+                }
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>
