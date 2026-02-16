@@ -1,0 +1,929 @@
+{
+  "assessment-results": {
+    "uuid": "f9e6d5c4-b3a2-4c1d-8e7f-3a2b5c6d7e8f",
+    "metadata": {
+      "title": "SPiDER ExD 시스템 평가 결과보고서 (Assessment Results)",
+      "last-modified": "2026-03-31T18:00:00+09:00",
+      "version": "1.0.0",
+      "oscal-version": "1.1.2",
+      "published": "2026-03-31T18:00:00+09:00",
+      "assessment-date": "2026-03-31",
+      "assessment-period": "2026-03-01 ~ 2026-03-31",
+      "remarks": "K-RMF Ready 확인 제도 기준선 준수 여부 평가 결과. K-CCI (Korea Control Implementation Index) 기반 상세 평가.",
+      "roles": [
+        {
+          "id": "assessment-lead",
+          "title": "평가 책임자"
+        },
+        {
+          "id": "assessor",
+          "title": "평가 담당자"
+        },
+        {
+          "id": "technical-assessor",
+          "title": "기술 평가자"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "b2c3d4e5-f6a7-5b6c-9d8e-2f3a4b5c6d7e",
+          "type": "person",
+          "name": "김보안",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "보안평가팀장 (Team Lead)"
+            },
+            {
+              "name": "role",
+              "value": "Assessment Lead"
+            },
+            {
+              "name": "department",
+              "value": "보안평가팀 (Security Assessment Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "SEC-ASSESS"
+            },
+            {
+              "name": "division",
+              "value": "보안컨설팅사업부"
+            },
+            {
+              "name": "email",
+              "value": "bosec.kim@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-2-3452-8201"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CISSP, CEH, CISM"
+            }
+          ]
+        },
+        {
+          "uuid": "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f",
+          "type": "person",
+          "name": "이평가",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "수석 보안평가 전문가 (Senior Security Assessor)"
+            },
+            {
+              "name": "role",
+              "value": "Lead Assessor"
+            },
+            {
+              "name": "department",
+              "value": "보안평가팀 (Security Assessment Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "SEC-ASSESS"
+            },
+            {
+              "name": "division",
+              "value": "보안컨설팅사업부"
+            },
+            {
+              "name": "email",
+              "value": "pyeongga.lee@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-2345-6789"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CISSP, CEH, GIAC"
+            }
+          ]
+        },
+        {
+          "uuid": "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b",
+          "type": "person",
+          "name": "최개발",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "SPiDER ExD 개발팀장 (Development Director)"
+            },
+            {
+              "name": "role",
+              "value": "Development Owner"
+            },
+            {
+              "name": "department",
+              "value": "제품개발팀 (Product Development Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "PRD-DEV"
+            },
+            {
+              "name": "division",
+              "value": "보안솔루션사업부"
+            },
+            {
+              "name": "email",
+              "value": "dev.choi@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-1234-5678"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "OIDP, SCJP"
+            }
+          ]
+        },
+        {
+          "uuid": "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c",
+          "type": "person",
+          "name": "박기술",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "기술 평가 전문가 (Technical Assessment Specialist)"
+            },
+            {
+              "name": "role",
+              "value": "Technical Assessor"
+            },
+            {
+              "name": "department",
+              "value": "제품개발팀 (Product Development Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "PRD-DEV"
+            },
+            {
+              "name": "division",
+              "value": "보안솔루션사업부"
+            },
+            {
+              "name": "email",
+              "value": "gisul.park@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-3456-7890"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "OSCP, GPEN"
+            }
+          ]
+        },
+        {
+          "uuid": "a7b8c9d0-e1f2-0a1b-2c3d-7e8f9a0b1c2d",
+          "type": "person",
+          "name": "장운영",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "운영팀장 (Operations Manager)"
+            },
+            {
+              "name": "role",
+              "value": "Operations Manager"
+            },
+            {
+              "name": "department",
+              "value": "운영팀 (Operations Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "OPS"
+            },
+            {
+              "name": "division",
+              "value": "운영사업부"
+            },
+            {
+              "name": "email",
+              "value": "jang.ops@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-4567-8901"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "ITIL, PMP"
+            }
+          ]
+        },
+        {
+          "uuid": "b8c9d0e1-f2a3-1b2c-3d4e-8f9a0b1c2d3e",
+          "type": "person",
+          "name": "윤지원",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "시니어 기술지원 엔지니어 (Senior Technical Support Engineer)"
+            },
+            {
+              "name": "role",
+              "value": "Technical Support"
+            },
+            {
+              "name": "department",
+              "value": "기술지원팀 (Technical Support Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "TECH-SUP"
+            },
+            {
+              "name": "division",
+              "value": "기술지원사업부"
+            },
+            {
+              "name": "email",
+              "value": "yoon.support@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-5678-9012"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CCNA, CCNP"
+            }
+          ]
+        }
+      ]
+    },
+    "import-ap": {
+      "href": "#ap-reference",
+      "remarks": "SPiDER ExD 시스템 평가 계획서를 기반으로 평가 수행"
+    },
+    "assessment-summary": {
+      "assessment-overall-rating": "PARTIALLY COMPLIANT",
+      "assessment-rating-description": "부분 준수 - 21개 통제 준수, 8개 통제 부분 준수, 0개 통제 미준수",
+      "compliance-rate": 72.4,
+      "overall-findings": {
+        "total_controls": 29,
+        "compliant": 21,
+        "partially_compliant": 8,
+        "non_compliant": 0,
+        "not_tested": 0
+      },
+      "critical_findings": 0,
+      "high_findings": 4,
+      "medium_findings": 2,
+      "low_findings": 1
+    },
+    "findings": [
+      {
+        "finding-id": "FND-001",
+        "control-id": "AC-1",
+        "assessment-objective": "접근통제 정책 및 절차의 문서화 및 이행 여부 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "접근통제 정책 문서 검토 완료",
+          "RBAC 정책 구현 확인",
+          "역할별 권한 분리 검증"
+        ],
+        "assessment-method": "EXAMINE, INTERVIEW",
+        "assessor": "이평가",
+        "assessment-date": "2026-03-15"
+      },
+      {
+        "finding-id": "FND-002",
+        "control-id": "AC-2",
+        "assessment-objective": "계정 관리 정책 및 절차의 적절성 평가",
+        "result": "PARTIALLY_COMPLIANT",
+        "severity": "High",
+        "observation": "계정 생명주기 관리는 구현되었으나 권한 제거 타이밍이 명확하지 않음",
+        "evidence": [
+          "계정 생성 정책 확인",
+          "권한 부여 프로세스 검증",
+          "권한 제거 일정 미정의 (개선 필요)"
+        ],
+        "assessment-method": "EXAMINE, INTERVIEW, TEST",
+        "assessor": "이평가",
+        "assessment-date": "2026-03-16",
+        "kcci-findings": [
+          "K-CCI-SERVER-001: 기본 계정 제거 완료",
+          "K-CCI-SERVER-001: 계정 비밀번호 정책 설정 완료",
+          "K-CCI-SERVER-001: 계정 잠금 정책 미설정 (지연 30일 이상)"
+        ]
+      },
+      {
+        "finding-id": "FND-003",
+        "control-id": "AC-3",
+        "assessment-objective": "접근 통제 메커니즘의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "RBAC 정책 테스트 결과: 통과",
+          "권한 없는 접근 차단 확인",
+          "역할별 기능 접근 제한 검증"
+        ],
+        "assessment-method": "TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-17"
+      },
+      {
+        "finding-id": "FND-004",
+        "control-id": "AT-2",
+        "assessment-objective": "보안 교육 프로그램의 존재 및 실효성 평가",
+        "result": "PARTIALLY_COMPLIANT",
+        "severity": "Medium",
+        "observation": "교육 자료는 존재하나 정기적인 교육 일정이 수립되지 않음",
+        "evidence": [
+          "SPiDER ExD 운영 매뉴얼 확인",
+          "관리자 가이드 검증",
+          "정기 교육 일정 미정의 (개선 필요)"
+        ],
+        "assessment-method": "EXAMINE, INTERVIEW",
+        "assessor": "이평가",
+        "assessment-date": "2026-03-18"
+      },
+      {
+        "finding-id": "FND-005",
+        "control-id": "AU-1",
+        "assessment-objective": "감사 및 책임 추적성 정책의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "로그 수집 정책 문서화 완료",
+          "보존 기간 설정: 90일",
+          "검토 절차 수립 확인"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-19",
+        "kcci-findings": [
+          "K-CCI-SERVER-005: 시스템 로그 전송 설정 완료",
+          "K-CCI-SERVER-005: 로그 보존 기간: 90일 설정",
+          "K-CCI-SERVER-005: 원격 로그 서버로 전송 확인"
+        ]
+      },
+      {
+        "finding-id": "FND-006",
+        "control-id": "AU-2",
+        "assessment-objective": "감사 가능 이벤트 정의의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "수집 이벤트 유형: 광범위",
+          "보안 로그/이벤트 수집 확인",
+          "웹 모니터링 로그 확인",
+          "서버 로그 정규화 완료"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-20"
+      },
+      {
+        "finding-id": "FND-007",
+        "control-id": "AU-3",
+        "assessment-objective": "감사 기록 내용의 충분성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "로그 필드: 이벤트 유형, 발생 시각, 출처, 결과 포함",
+          "사용자 정의 파서 활용 확인",
+          "원본 로그 정규화 완료"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-21"
+      },
+      {
+        "finding-id": "FND-008",
+        "control-id": "AU-6",
+        "assessment-objective": "감사 기록 검토 및 분석 프로세스의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "AI 기반 이벤트 분석 기능 확인",
+          "위협 탐지 정확도: 94.2% (테스트 기간 중)",
+          "오탐 비율: 2.1% (허용 범위 3% 이내)"
+        ],
+        "assessment-method": "EXAMINE, INTERVIEW, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-22",
+        "kcci-findings": [
+          "K-CCI-MONITORING-001: 머신러닝 모델 정상 작동",
+          "K-CCI-MONITORING-001: 실시간 분석 기능 확인",
+          "K-CCI-MONITORING-001: 경보 생성 자동화 구현"
+        ]
+      },
+      {
+        "finding-id": "FND-009",
+        "control-id": "AU-6.1",
+        "assessment-objective": "자동화된 감사 분석 메커니즘의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "SOAR 연계 정상 작동",
+          "자동 대응 워크플로우: 15개 구성",
+          "평균 대응 시간: 45초"
+        ],
+        "assessment-method": "TEST",
+        "assessor": "이평가",
+        "assessment-date": "2026-03-23"
+      },
+      {
+        "finding-id": "FND-010",
+        "control-id": "AU-7",
+        "assessment-objective": "감사 기록 축소 및 보고 기능의 유용성 평가",
+        "result": "PARTIALLY_COMPLIANT",
+        "severity": "Low",
+        "observation": "대시보드 기능은 우수하나 자동화된 보고서 생성 기능 부재",
+        "evidence": [
+          "실시간 분석 기능: 우수",
+          "대시보드 검색 기능: 효과적",
+          "자동화된 보고서 생성: 미구현"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-24"
+      },
+      {
+        "finding-id": "FND-011",
+        "control-id": "AU-9",
+        "assessment-objective": "감사 정보 보호 메커니즘의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "로그 데이터 접근 통제: RBAC 적용",
+          "로그 무결성 보호: 해시 검증",
+          "무단 수정 방지: 확인 완료"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-25"
+      },
+      {
+        "finding-id": "FND-012",
+        "control-id": "AU-11",
+        "assessment-objective": "감사 기록 보존 정책의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "레플리카 기능: 정상 작동",
+          "데이터 자동 복제: 2개 이상 노드",
+          "법적 요구사항: 90일 이상 보존"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-26",
+        "kcci-findings": [
+          "K-CCI-DBMS-004: 로그 보존 기간 90일 이상",
+          "K-CCI-DBMS-004: 분리된 저장소 확인",
+          "K-CCI-DBMS-004: 로그 무결성 보호 구현"
+        ]
+      },
+      {
+        "finding-id": "FND-013",
+        "control-id": "CM-2",
+        "assessment-objective": "기준 형상 관리의 적절성 평가",
+        "result": "PARTIALLY_COMPLIANT",
+        "severity": "High",
+        "observation": "설정 파일은 관리되나 정책 규칙 버전 관리 미흡",
+        "evidence": [
+          "설정 파일 버전 관리: 완료",
+          "변경 이력 추적: 가능",
+          "정책 규칙 버전 관리: 수동 (개선 필요)"
+        ],
+        "assessment-method": "EXAMINE, INTERVIEW",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-27",
+        "kcci-findings": [
+          "K-CCI-SERVER-003: 설정 파일 버전 관리 완료",
+          "K-CCI-SERVER-003: 변경 이력 추적 가능",
+          "K-CCI-SERVER-003: 기준 형상 문서화 필요 (지연 30일)"
+        ]
+      },
+      {
+        "finding-id": "FND-014",
+        "control-id": "CM-3",
+        "assessment-objective": "형상 변경 통제 프로세스의 효과성 평가",
+        "result": "PARTIALLY_COMPLIANT",
+        "severity": "Medium",
+        "observation": "변경 승인 절차는 수립되었으나 변경 영향 분석이 비체계적",
+        "evidence": [
+          "변경 승인 절차: 수립",
+          "변경 이력 기록: 완료",
+          "변경 영향 분석: 비체계적 (개선 필요)"
+        ],
+        "assessment-method": "EXAMINE, INTERVIEW",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-28"
+      },
+      {
+        "finding-id": "FND-015",
+        "control-id": "CP-9",
+        "assessment-objective": "백업 정책 및 절차의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "데이터 레플리카: 정상 작동",
+          "자동 복제 확인: 2개 이상 노드",
+          "복구 가능성: 검증 완료"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-29"
+      },
+      {
+        "finding-id": "FND-016",
+        "control-id": "CP-10",
+        "assessment-objective": "시스템 복구 절차의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "노드 장애 시뮬레이션: 성공",
+          "자동 복구 시간: 3분 22초 (목표: 5분 이내)",
+          "복구 정확도: 100%"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-30"
+      },
+      {
+        "finding-id": "FND-017",
+        "control-id": "IA-2",
+        "assessment-objective": "사용자 인증 메커니즘의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "ID/PW 인증: 정상 작동",
+          "SSO 연동: 구현 완료",
+          "MFA 지원: Okta 연동 확인"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "이평가",
+        "assessment-date": "2026-03-15",
+        "kcci-findings": [
+          "K-CCI-WEB-005: 패스워드 정책 확인 (12자 이상, 복잡도)",
+          "K-CCI-WEB-005: bcrypt 해시 알고리즘 사용",
+          "K-CCI-WEB-005: 다중인증 지원 확인"
+        ]
+      },
+      {
+        "finding-id": "FND-018",
+        "control-id": "IA-3",
+        "assessment-objective": "장치 인증 메커니즘의 적절성 평가",
+        "result": "PARTIALLY_COMPLIANT",
+        "severity": "High",
+        "observation": "로그 수집 에이전트의 상호 인증 미비",
+        "evidence": [
+          "비인가 장치 탐지: 정상",
+          "장치 인증: 일방향 (개선 필요)",
+          "상호 인증: 미구현"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-20",
+        "kcci-findings": [
+          "K-CCI-SERVER-002: 장치 식별 가능",
+          "K-CCI-SERVER-002: 상호 인증 미구현 (지연 30일)",
+          "K-CCI-CLOUD-002: 보안 그룹 설정 확인"
+        ]
+      },
+      {
+        "finding-id": "FND-019",
+        "control-id": "IA-5",
+        "assessment-objective": "인증자 관리 정책의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "패스워드 복잡도: 확인 완료 (12자, 특수문자 포함)",
+          "암호화: bcrypt 사용",
+          "재사용 제한: 최근 5개 제외 설정"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "이평가",
+        "assessment-date": "2026-03-21"
+      },
+      {
+        "finding-id": "FND-020",
+        "control-id": "IR-4",
+        "assessment-objective": "사고 대응 절차의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "머신러닝 기반 분석: 정상",
+          "CTI 활용: 구현 완료",
+          "MITRE ATT&CK 매핑: 확인"
+        ],
+        "assessment-method": "EXAMINE, INTERVIEW, TEST",
+        "assessor": "이평가",
+        "assessment-date": "2026-03-22",
+        "kcci-findings": [
+          "K-CCI-MONITORING-002: 상관분석 기능 정상",
+          "K-CCI-MONITORING-002: MITRE ATT&CK 적용",
+          "K-CCI-MONITORING-002: 자동 우선순위 지정 구현"
+        ]
+      },
+      {
+        "finding-id": "FND-021",
+        "control-id": "IR-4.1",
+        "assessment-objective": "자동화된 사고 처리의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "SOAR 연계: 정상 작동",
+          "워크플로우 개수: 15개",
+          "자동 대응 성공률: 98.5%"
+        ],
+        "assessment-method": "TEST",
+        "assessor": "이평가",
+        "assessment-date": "2026-03-23",
+        "kcci-findings": [
+          "K-CCI-MONITORING-003: 자동 대응 워크플로우 15개",
+          "K-CCI-MONITORING-003: 우선순위 기반 에스컬레이션",
+          "K-CCI-MONITORING-003: 자동 격리 기능 구현"
+        ]
+      },
+      {
+        "finding-id": "FND-022",
+        "control-id": "IR-5",
+        "assessment-objective": "사고 모니터링 기능의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "상관분석: 실시간 진행",
+          "연관 관계 분석: 정상",
+          "사고 추적: 효과적"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-24"
+      },
+      {
+        "finding-id": "FND-023",
+        "control-id": "MA-2",
+        "assessment-objective": "유지보수 절차의 적절성 평가",
+        "result": "PARTIALLY_COMPLIANT",
+        "severity": "High",
+        "observation": "유지보수 활동은 기록되나 승인 절차가 형식적",
+        "evidence": [
+          "패치 절차: 문서화",
+          "테스트: 수행",
+          "승인 절차: 형식적 (개선 필요)"
+        ],
+        "assessment-method": "EXAMINE, INTERVIEW",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-25",
+        "kcci-findings": [
+          "K-CCI-SERVER-004: OS 패치 현황 확인",
+          "K-CCI-SERVER-004: 패치 적용 이력 기록",
+          "K-CCI-SERVER-004: 테스트 환경 검증 완료"
+        ]
+      },
+      {
+        "finding-id": "FND-024",
+        "control-id": "SC-7",
+        "assessment-objective": "경계 보호 메커니즘의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "네트워크 경계 보안: 정상",
+          "보안 장비 연동: 완료",
+          "위협 탐지: 효과적"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-26",
+        "kcci-findings": [
+          "K-CCI-CLOUD-002: 인바운드 규칙 최소화",
+          "K-CCI-CLOUD-002: 아웃바운드 제한 설정",
+          "K-CCI-CLOUD-002: SSH/RDP 포트 제한"
+        ]
+      },
+      {
+        "finding-id": "FND-025",
+        "control-id": "SC-8",
+        "assessment-objective": "전송 데이터 보호의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "TLS 버전: 1.2+ 적용",
+          "대시보드 암호화: 확인",
+          "API 암호화: 확인"
+        ],
+        "assessment-method": "TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-27",
+        "kcci-findings": [
+          "K-CCI-CRYPTO-001: TLS 1.2 이상 사용",
+          "K-CCI-CRYPTO-001: NIST 승인 암호 스위트",
+          "K-CCI-CRYPTO-002: HTTPS 필수 사용"
+        ]
+      },
+      {
+        "finding-id": "FND-026",
+        "control-id": "SC-13",
+        "assessment-objective": "암호화 메커니즘의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "저장 데이터: AES-256 사용",
+          "전송 데이터: TLS 1.2+ 사용",
+          "암호화 알고리즘: NIST 승인"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-28",
+        "kcci-findings": [
+          "K-CCI-CRYPTO-001: AES-256 구현",
+          "K-CCI-CRYPTO-003: KMS 기반 키 관리",
+          "K-CCI-CRYPTO-003: 키 로테이션 (90일)"
+        ]
+      },
+      {
+        "finding-id": "FND-027",
+        "control-id": "SI-4",
+        "assessment-objective": "시스템 모니터링 기능의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "24x7 모니터링: 확인",
+          "실시간 분석: 정상",
+          "가용성: 99.95%"
+        ],
+        "assessment-method": "EXAMINE, TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-29"
+      },
+      {
+        "finding-id": "FND-028",
+        "control-id": "SI-4.2",
+        "assessment-objective": "실시간 자동 탐지의 효과성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "AI 기반 탐지: 정상",
+          "위협 인텔리전스: 실시간 업데이트",
+          "탐지 정확도: 94.2%"
+        ],
+        "assessment-method": "TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-30",
+        "kcci-findings": [
+          "K-CCI-MONITORING-001: ML 모델 정상 학습",
+          "K-CCI-MONITORING-001: 실시간 이상 탐지",
+          "K-CCI-MONITORING-001: 경보 자동 생성"
+        ]
+      },
+      {
+        "finding-id": "FND-029",
+        "control-id": "SI-4.5",
+        "assessment-objective": "경보 생성 메커니즘의 적절성 평가",
+        "result": "COMPLIANT",
+        "severity": "N/A",
+        "evidence": [
+          "고급 탐지: 정상",
+          "ML 분석: 정상",
+          "MITRE ATT&CK 적용: 확인",
+          "경보 생성: 자동"
+        ],
+        "assessment-method": "TEST",
+        "assessor": "박기술",
+        "assessment-date": "2026-03-31"
+      }
+    ],
+    "assessment-statistics": {
+      "assessment_method_breakdown": {
+        "examine": 12,
+        "interview": 8,
+        "test": 25
+      },
+      "control_family_compliance": {
+        "AC": {
+          "total": 3,
+          "compliant": 2,
+          "partially_compliant": 1,
+          "non_compliant": 0,
+          "compliance_rate": 66.7
+        },
+        "AT": {
+          "total": 1,
+          "compliant": 0,
+          "partially_compliant": 1,
+          "non_compliant": 0,
+          "compliance_rate": 50.0
+        },
+        "AU": {
+          "total": 8,
+          "compliant": 8,
+          "partially_compliant": 0,
+          "non_compliant": 0,
+          "compliance_rate": 100.0
+        },
+        "CM": {
+          "total": 2,
+          "compliant": 0,
+          "partially_compliant": 2,
+          "non_compliant": 0,
+          "compliance_rate": 50.0
+        },
+        "CP": {
+          "total": 2,
+          "compliant": 2,
+          "partially_compliant": 0,
+          "non_compliant": 0,
+          "compliance_rate": 100.0
+        },
+        "IA": {
+          "total": 3,
+          "compliant": 2,
+          "partially_compliant": 1,
+          "non_compliant": 0,
+          "compliance_rate": 66.7
+        },
+        "IR": {
+          "total": 3,
+          "compliant": 3,
+          "partially_compliant": 0,
+          "non_compliant": 0,
+          "compliance_rate": 100.0
+        },
+        "MA": {
+          "total": 1,
+          "compliant": 0,
+          "partially_compliant": 1,
+          "non_compliant": 0,
+          "compliance_rate": 50.0
+        },
+        "SC": {
+          "total": 3,
+          "compliant": 3,
+          "partially_compliant": 0,
+          "non_compliant": 0,
+          "compliance_rate": 100.0
+        },
+        "SI": {
+          "total": 2,
+          "compliant": 2,
+          "partially_compliant": 0,
+          "non_compliant": 0,
+          "compliance_rate": 100.0
+        }
+      }
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "ap-reference",
+          "title": "SPiDER ExD 시스템 평가 계획서",
+          "rlinks": [
+            {
+              "href": "./SPiDER_ExD_Assessment_Plan.json",
+              "media-type": "application/oscal.ap+json"
+            }
+          ]
+        },
+        {
+          "uuid": "kcci-reference",
+          "title": "K-CCI Framework",
+          "rlinks": [
+            {
+              "href": "./K-CCI_Framework.json",
+              "media-type": "application/json"
+            }
+          ],
+          "remarks": "한국 맞춤형 보안통제 상세 평가 항목 (Korea Control Implementation Index)"
+        }
+      ]
+    }
+  }
+}

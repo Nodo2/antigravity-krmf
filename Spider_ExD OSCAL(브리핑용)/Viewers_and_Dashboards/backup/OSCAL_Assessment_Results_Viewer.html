@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSCAL Assessment Results Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f1419;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ed573 0%, #45b7d1 100%);
+            padding: 30px 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .json-container {
+            background: #1a1f2e;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #2a3f5f;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        pre {
+            background: #0a0e1a;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #00ff88;
+            font-size: 0.9em;
+            line-height: 1.6;
+            border: 1px solid #2ed573;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5em;
+            color: #2ed573;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 OSCAL Assessment Results</h1>
+            <p>SPiDER ExD 시스템 평가 결과보고서</p>
+        </div>
+
+        <div id="loading" class="loading">데이터 로딩 중...</div>
+        <div id="content" style="display: none;">
+            <div class="json-container">
+                <pre id="jsonDisplay"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadAssessmentResults() {
+            try {
+                const response = await fetch('../3_Assessment_Layer/SPiDER_ExD_Assessment_Results.json');
+                const data = await response.json();
+
+                document.getElementById('jsonDisplay').textContent = JSON.stringify(data, null, 2);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+            } catch (error) {
+                document.getElementById('loading').innerHTML =
+                    '<div style="color: #ff4757;">❌ 데이터 로딩 실패: ' + error.message + '</div>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAssessmentResults);
+    </script>
+</body>
+</html>

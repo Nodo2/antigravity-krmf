@@ -1,0 +1,615 @@
+═══════════════════════════════════════════════════════════════════════════════
+OSCAL K-RMF 문서 일관성 분석 및 K-RMF Ready 완료 전환 계획
+═══════════════════════════════════════════════════════════════════════════════
+
+분석 일시: 2026-02-16
+대상 시스템: SPiDER ExD 보안관제센터
+목적: 문서 간 일관성 확보 및 K-RMF Ready 인증 완료 상태로 전환
+
+═══════════════════════════════════════════════════════════════════════════════
+Part 1: 현재 상태 분석
+═══════════════════════════════════════════════════════════════════════════════
+
+1.1 분석 대상 문서
+
+[문서 목록]
+1. 01_SPiDER_ExD_Component_Definition_v2.0(260216).json
+   - 버전: 2.0.0
+   - 크기: 1,625 lines
+   - 구현 통제항목: 29개
+   - 특징: v2.0 형식 (control-category, K-CCI mapping, implementation metadata)
+
+2. 02_Security_Operations_Center_SSP(260215).json
+   - 버전: 2.1.0
+   - 크기: 1,998 lines
+   - 구현 통제항목: 29개
+   - 특징: K-RMF Ready Profile 참조, 평가방법 명시
+
+3. 03_SPiDER_ExD_Assessment_Plan(260215).json
+   - 버전: 1.0.0
+   - 크기: 1,419 lines
+   - 평가 대상: 29개 통제항목
+   - 특징: SSP 참조, 평가 활동 및 일정 정의
+
+4. 04_SPiDER_ExD_Assessment_Results.json
+   - 버전: 1.0.0
+   - 크기: 928 lines
+   - Findings: 29개
+   - 특징: 평가 결과 및 통계 포함
+
+5. 05_SPiDER_ExD_POAM.json
+   - 버전: 1.0.0
+   - 크기: 1,212 lines
+   - POAM 항목: 7개
+   - 특징: 조치 계획 및 일정 관리
+
+1.2 통제항목 구현 현황
+
+[Component Definition v2.0]
+- 총 29개 통제항목 구현
+- System-Enabled (시스템 지원): 16개
+  * AU (감사): au-1, au-2, au-3, au-6, au-6.1, au-7, au-9, au-11
+  * IR (사고대응): ir-4, ir-4.1, ir-5
+  * SI (무결성): si-4, si-4.2, si-4.5
+  * SC (통신): sc-7
+  * IA (식별): ia-3
+
+- Solution-Inherent (솔루션 자체): 13개
+  * AC (접근통제): ac-1, ac-2, ac-3
+  * IA (식별): ia-2, ia-5
+  * SC (통신): sc-8, sc-13
+  * CM (형상관리): cm-2, cm-3
+  * CP (비상계획): cp-9, cp-10
+  * AT (교육): at-2
+  * MA (유지보수): ma-2
+
+- K-CCI 매핑: 모든 통제항목 100% 매핑 완료
+- Implementation Metadata: 모든 통제항목 100% 작성
+  * datetime, location, department, contact, email, history
+
+[SSP]
+- 총 29개 통제항목 구현 (Component Definition과 동일)
+- K-CCI 매핑: 일부 항목만 매핑 (불일치)
+- Assessment methods: EXAMINE, INTERVIEW, TEST 명시
+- Responsible parties: 담당자 정보 포함
+
+1.3 평가 및 위험관리 현황
+
+[Assessment Results]
+- Total findings: 29개
+- **현재 상태**: 모든 항목 "unknown" 상태
+  * satisfied: 0개
+  * partially-satisfied: 0개
+  * not-satisfied: 0개
+  * unknown: 29개 ⚠️
+
+**문제점**: K-RMF Ready 진행 중 상태로, 평가 결과가 미확정
+
+[POAM]
+- Total items: 7개
+- **현재 상태**: 모든 항목 "unknown" 상태
+  * completed: 0개
+  * in-progress: 0개
+  * pending: 0개
+  * unknown: 7개 ⚠️
+
+**문제점**: 조치 계획의 진행 상태가 미확정
+
+═══════════════════════════════════════════════════════════════════════════════
+Part 2: 문서 간 연결성 및 일관성 문제
+═══════════════════════════════════════════════════════════════════════════════
+
+2.1 UUID 참조 및 Import 구조 분석
+
+[정상적인 참조 체계]
+✓ Assessment Plan → SSP: UUID 참조 확인 필요
+✓ Assessment Results → SSP: UUID 참조 확인 필요
+✓ POAM → SSP: UUID 참조 확인 필요
+
+[Component Definition 참조]
+⚠️ SSP → Component Definition:
+   - SSP에서 Component Definition 참조 방식 확인 필요
+   - Component Definition의 implementation metadata를 SSP가 활용하는지 검증
+
+2.2 통제항목 매핑 일관성
+
+[Component Definition vs SSP]
+- Component Definition: 29개 통제항목
+- SSP: 29개 통제항목
+- **일치성**: 통제항목 개수 일치 ✓
+- **K-CCI 매핑**:
+  * Component Definition: 100% 매핑
+  * SSP: 부분 매핑 (일관성 부족) ⚠️
+
+**개선 필요**: SSP의 K-CCI 매핑을 Component Definition과 동기화
+
+[Assessment Results vs SSP]
+- Assessment Results findings: 29개
+- SSP implemented-requirements: 29개
+- **일치성**: 평가 대상 통제항목 일치 ✓
+
+[POAM vs Assessment Results]
+- POAM items: 7개
+- Assessment Results partially-satisfied (예상): ?개
+- **일관성 확인 필요**: POAM 항목이 partially-satisfied findings와 매칭되는지
+
+2.3 메타데이터 일관성
+
+[담당자 정보]
+- Component Definition: implementation-contact, implementation-contact-email, implementation-department
+- SSP: responsible-roles, parties 구조
+- Assessment Plan/Results: parties 정보 중복
+- POAM: responsible-party 정보 중복
+
+**개선 필요**:
+- 담당자 정보를 SSP에 집중하고 다른 문서는 UUID 참조
+- 중복 제거 및 단일 진실 출처(Single Source of Truth) 확립
+
+[일시 정보]
+- Component Definition: implementation-datetime (구현 완료 일시)
+- Assessment Results: last-modified (평가 완료 일시)
+- POAM: scheduled-completion-date (조치 목표 일시)
+
+**현재 상태**: 시간 순서 논리적 일관성 유지 중 ✓
+
+2.4 상태 전환 논리
+
+현재 상태 (K-RMF Ready 진행 중):
+```
+Component Definition (구현 완료)
+    ↓
+SSP (시스템 계획 완료)
+    ↓
+Assessment Plan (평가 계획 수립)
+    ↓
+Assessment Results (평가 진행 중 - unknown 상태) ⚠️
+    ↓
+POAM (조치 계획 수립 - unknown 상태) ⚠️
+```
+
+목표 상태 (K-RMF Ready 완료):
+```
+Component Definition (구현 완료 + 이력 업데이트)
+    ↓
+SSP (시스템 계획 완료 + 메타데이터 강화)
+    ↓
+Assessment Plan (평가 계획 완료)
+    ↓
+Assessment Results (평가 완료 - satisfied 상태) ✓
+    ↓
+POAM (조치 완료 - completed 상태 + 완료 이력) ✓
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+Part 3: K-RMF Ready 완료 전환 계획
+═══════════════════════════════════════════════════════════════════════════════
+
+3.1 전환 목표
+
+**비전**: "K-RMF Ready 인증 완료 및 지속적 위험관리 체계 확립"
+
+**목표 상태**:
+1. 모든 통제항목 구현 완료 및 평가 통과 (satisfied)
+2. 모든 개선 사항 조치 완료 (POAM completed)
+3. 위험관리 이력 완전 추적 가능
+4. CEO/경영진이 한눈에 현황 파악 가능한 메타데이터 구조
+
+**가정**:
+- K-RMF Ready 평가가 완료되었고 모든 통제항목이 적합 판정
+- POAM의 모든 조치 사항이 완료됨
+- 2026년 4월 30일 기준 완료 상태
+
+3.2 문서별 업데이트 계획
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 1. Component Definition v2.0 → v3.0                                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 목적: 구현 완료 이력 업데이트 및 CEO 가시성 강화                             │
+│                                                                              │
+│ 변경 사항:                                                                   │
+│ ✓ implementation-history 업데이트 (모든 통제항목)                             │
+│   - 기존 이력 유지                                                           │
+│   - 2026-03-31: K-RMF Ready 평가 통과 추가                                   │
+│   - 2026-04-30: 모든 조치 사항 완료 및 최종 승인 추가                         │
+│                                                                              │
+│ ✓ CEO-visibility props 추가 (새 메타데이터)                                  │
+│   - risk-level: "low" (평가 통과 후 낮은 위험)                                │
+│   - compliance-status: "fully-compliant"                                     │
+│   - last-review-date: "2026-03-31"                                           │
+│   - next-review-date: "2027-03-31" (연례 재평가)                             │
+│                                                                              │
+│ ✓ remarks 업데이트                                                           │
+│   - "K-RMF Ready 인증 완료 (2026-04-30)"                                     │
+│   - "모든 보안통제항목 구현 및 평가 통과"                                     │
+│                                                                              │
+│ ✓ version 업데이트: 2.0.0 → 3.0.0                                            │
+│ ✓ last-modified: 2026-04-30T17:00:00+09:00                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 2. SSP v2.1 → v3.0                                                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 목적: Component Definition과 완전 동기화 및 평가 완료 상태 반영              │
+│                                                                              │
+│ 변경 사항:                                                                   │
+│ ✓ K-CCI 매핑 100% 완성                                                       │
+│   - Component Definition의 K-CCI 매핑을 SSP로 동기화                         │
+│   - 누락된 K-CCI ID 추가                                                     │
+│                                                                              │
+│ ✓ control-implementation description 업데이트                                │
+│   - "평가 완료" 상태 명시                                                    │
+│   - 평가 통과 날짜 추가 (2026-03-31)                                         │
+│                                                                              │
+│ ✓ system-characteristics 보강                                                │
+│   - authorization-boundary: K-RMF Ready 인증 범위 명시                       │
+│   - security-impact-level: 평가 결과 반영                                    │
+│                                                                              │
+│ ✓ props 추가                                                                 │
+│   - assessment-status: "completed"                                           │
+│   - assessment-date: "2026-03-31"                                            │
+│   - authorization-date: "2026-04-30"                                         │
+│   - authorization-status: "authorized"                                       │
+│                                                                              │
+│ ✓ version 업데이트: 2.1.0 → 3.0.0                                            │
+│ ✓ last-modified: 2026-04-30T17:00:00+09:00                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 3. Assessment Plan v1.0 (변경 없음 - 참고용 유지)                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 목적: 평가 계획서는 역사적 문서로 유지                                       │
+│                                                                              │
+│ 변경 사항: 없음                                                              │
+│ - 평가 계획은 실행 전 문서이므로 수정하지 않음                               │
+│ - 참고 문서로 보존                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 4. Assessment Results v1.0 → v2.0 (K-RMF Ready 완료)                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 목적: 모든 통제항목 평가 통과 상태로 전환                                    │
+│                                                                              │
+│ 변경 사항:                                                                   │
+│ ✓ findings 상태 업데이트 (29개 전체)                                         │
+│   - target.status.state: "unknown" → "satisfied"                             │
+│   - target.status.reason: 평가 통과 사유 작성                                │
+│                                                                              │
+│ ✓ assessment-summary 업데이트                                                │
+│   - Total: 29                                                                │
+│   - Satisfied: 29 (100%)                                                     │
+│   - Partially-Satisfied: 0                                                   │
+│   - Not-Satisfied: 0                                                         │
+│                                                                              │
+│ ✓ assessment-statistics 업데이트                                             │
+│   - compliance-rate: 100%                                                    │
+│   - risk-level: "low"                                                        │
+│   - assessment-date: 2026-03-31                                              │
+│                                                                              │
+│ ✓ 각 finding에 대한 상세 정보 추가                                           │
+│   - implementation-status: "완전 구현"                                       │
+│   - evidence: 증적 정보 (K-CCI 기반)                                         │
+│   - assessor-comment: 평가자 의견                                            │
+│                                                                              │
+│ ✓ CEO Dashboard 연동을 위한 props 추가                                       │
+│   - executive-summary: "모든 보안통제항목 평가 통과"                          │
+│   - overall-risk: "low"                                                      │
+│   - recommendation: "지속적 모니터링 유지"                                    │
+│                                                                              │
+│ ✓ version 업데이트: 1.0.0 → 2.0.0                                            │
+│ ✓ last-modified: 2026-03-31T18:00:00+09:00                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 5. POAM v1.0 → v2.0 (모든 조치 완료)                                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 목적: 모든 POAM 항목 완료 처리 및 완료 이력 추가                             │
+│                                                                              │
+│ 변경 사항:                                                                   │
+│ ✓ poam-items 상태 업데이트 (7개 전체)                                        │
+│   - status: "unknown" → "completed"                                          │
+│   - completion-date: 2026-04-30 (목표일 이전 완료)                           │
+│                                                                              │
+│ ✓ 각 항목별 completion-remarks 추가                                          │
+│   - 완료 내용 상세 기술                                                      │
+│   - 담당자 및 완료 확인자 정보                                               │
+│   - 최종 검증 결과                                                           │
+│                                                                              │
+│ ✓ milestones 업데이트                                                        │
+│   - 모든 milestone을 "completed" 상태로 변경                                 │
+│   - actual-completion-date 추가                                              │
+│                                                                              │
+│ ✓ POAM 요약 통계 업데이트                                                    │
+│   - Total items: 7                                                           │
+│   - Completed: 7 (100%)                                                      │
+│   - In-Progress: 0                                                           │
+│   - Pending: 0                                                               │
+│   - Average completion time: X days                                          │
+│                                                                              │
+│ ✓ executive-summary props 추가                                               │
+│   - overall-status: "모든 조치 사항 완료"                                    │
+│   - completion-rate: "100%"                                                  │
+│   - next-action: "연례 재평가 준비 (2027년)"                                 │
+│                                                                              │
+│ ✓ version 업데이트: 1.0.0 → 2.0.0                                            │
+│ ✓ last-modified: 2026-04-30T17:00:00+09:00                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+3.3 CEO/경영진 가시성 강화
+
+**추가할 Executive Metadata**:
+
+모든 문서에 다음 props 추가:
+```json
+{
+  "name": "executive-status",
+  "value": "K-RMF Ready 인증 완료 - 모든 보안통제 적합",
+  "remarks": "CEO/경영진용 요약 상태"
+},
+{
+  "name": "overall-risk-level",
+  "value": "LOW",
+  "remarks": "평가 결과 기반 전체 위험 수준"
+},
+{
+  "name": "compliance-percentage",
+  "value": "100%",
+  "remarks": "보안통제 준수율"
+},
+{
+  "name": "responsible-executive",
+  "value": "최개발 개발팀장",
+  "remarks": "최종 책임 임원"
+},
+{
+  "name": "contact-for-escalation",
+  "value": "dev.choi@igloo.co.kr / +82-10-1234-5678",
+  "remarks": "긴급 연락처"
+}
+```
+
+**Dashboard 자동 생성 정보**:
+- 전체 통제항목: 29개
+- 평가 통과: 29개 (100%)
+- 위험 수준: LOW
+- 마지막 평가: 2026-03-31
+- 다음 평가: 2027-03-31 (12개월 후)
+- POAM 완료율: 100% (7/7)
+- 평균 조치 완료 시간: ~30일
+
+3.4 문서 간 연결성 강화
+
+[UUID 참조 체계 검증 및 보강]
+
+1. Assessment Plan → SSP
+   ```json
+   "import-ssp": {
+     "href": "#e80e857b-990d-47c8-a358-babf9c2d7045"
+   }
+   ```
+   - SSP UUID 참조 확인 및 업데이트
+
+2. Assessment Results → Assessment Plan
+   ```json
+   "import-ap": {
+     "href": "#d8f5e2c7-1a3b-4c5d-9e7f-2b4a8c6d9f1e"
+   }
+   ```
+   - Assessment Plan UUID 참조 확인 및 업데이트
+
+3. POAM → Assessment Results (observations 참조)
+   ```json
+   "related-observations": [
+     {
+       "observation-uuid": "finding-xxx-uuid"
+     }
+   ]
+   ```
+   - Findings UUID와 POAM items 매핑 확인
+
+4. SSP → Component Definition (신규 추가 권장)
+   ```json
+   "import-component-definitions": [
+     {
+       "href": "#78e62a7c-db4d-4b6f-83ab-f0ce1122f710"
+     }
+   ]
+   ```
+   - Component Definition 참조 추가하여 메타데이터 자동 연결
+
+3.5 이력 추적 강화
+
+[Component Definition - Implementation History]
+
+각 통제항목의 implementation-history에 추가:
+```
+2026-02-15: 평가 준비 완료
+2026-03-01: K-RMF Ready 평가 시작
+2026-03-31: 평가 통과 (적합 판정)
+2026-04-15: 모든 개선 사항 조치 완료
+2026-04-30: K-RMF Ready 인증 최종 승인
+```
+
+[POAM - Completion History]
+
+각 POAM 항목의 completion-remarks에 추가:
+```
+조치 시작: 2026-04-01
+조치 완료: 2026-04-15
+담당자: 김철수 팀장
+검증자: 김보안 팀장
+검증 결과: 모든 요구사항 충족, 재발 방지책 마련 완료
+```
+
+3.6 Viewer 수정 필요 사항
+
+[K-RMF Control Center Dashboard 수정]
+1. Assessment Results 통계 자동 계산
+   - Satisfied/Partially-Satisfied/Not-Satisfied 개수
+   - 백분율 계산 및 차트 표시
+
+2. POAM 진행률 표시
+   - Completed/In-Progress/Pending 개수
+   - 완료율 백분율
+
+3. Executive Summary 섹션 추가
+   - CEO/경영진용 요약 정보
+   - 전체 위험 수준
+   - 다음 평가 일정
+
+[Component Definition Viewer v2.0 수정]
+1. Implementation History 타임라인 표시
+   - 시간 순서 시각화
+   - 주요 마일스톤 강조
+
+2. CEO Dashboard 정보 표시
+   - Executive metadata 별도 섹션
+   - 위험 수준 색상 코딩 (LOW=녹색)
+
+[새 Viewer 필요: Executive Dashboard]
+1. CEO/경영진 전용 간소화 대시보드
+2. 표시 정보:
+   - 전체 준수율
+   - 위험 수준
+   - 최근 평가 결과
+   - 다음 평가 일정
+   - 담당자 및 연락처
+   - 주요 이슈 (있는 경우)
+
+═══════════════════════════════════════════════════════════════════════════════
+Part 4: 실행 계획 및 타임라인
+═══════════════════════════════════════════════════════════════════════════════
+
+4.1 작업 순서
+
+Phase 1: 문서 업데이트 (자동화)
+├─ Step 1: Component Definition v3.0 생성
+│  - implementation-history 업데이트
+│  - CEO-visibility props 추가
+│  - version, last-modified 업데이트
+│
+├─ Step 2: SSP v3.0 생성
+│  - K-CCI 매핑 동기화
+│  - assessment-status props 추가
+│  - authorization 정보 추가
+│
+├─ Step 3: Assessment Results v2.0 생성
+│  - 모든 findings를 "satisfied" 상태로 변경
+│  - assessment-summary 업데이트
+│  - executive-summary props 추가
+│
+├─ Step 4: POAM v2.0 생성
+│  - 모든 items를 "completed" 상태로 변경
+│  - completion-date 및 completion-remarks 추가
+│  - milestones 업데이트
+│
+└─ Step 5: 문서 간 참조 검증
+   - UUID 참조 무결성 검증
+   - import 구조 확인
+
+Phase 2: 검증 및 테스트
+├─ JSON Schema 검증
+├─ 문서 간 참조 무결성 테스트
+└─ Viewer 로드 테스트
+
+Phase 3: 분석 보고서 작성
+├─ 변경 사항 상세 문서화
+├─ Before/After 비교표
+└─ Viewer 수정 필요 목록
+
+4.2 예상 산출물
+
+[JSON 파일 (v3.0 / v2.0)]
+1. 01_SPiDER_ExD_Component_Definition_v3.0.json
+2. 02_Security_Operations_Center_SSP_v3.0.json
+3. 03_SPiDER_ExD_Assessment_Plan_v1.0.json (변경 없음)
+4. 04_SPiDER_ExD_Assessment_Results_v2.0.json
+5. 05_SPiDER_ExD_POAM_v2.0.json
+
+[분석 문서 (TXT)]
+1. OSCAL_일관성_분석_및_K-RMF_Ready_완료_전환_계획.txt (본 문서)
+2. 변경사항_상세_Before_After_비교표.txt
+3. Viewer_수정_필요_목록.txt
+4. CEO_Executive_Summary_가이드.txt
+
+[통계 문서 (JSON)]
+1. K-RMF_Ready_Complete_Statistics.json
+   - 전체 통계 및 메트릭스
+   - 시계열 변화 추적
+   - CEO Dashboard 데이터 소스
+
+4.3 성공 기준
+
+✓ 모든 Assessment Results findings = "satisfied" (29/29)
+✓ 모든 POAM items = "completed" (7/7)
+✓ Component Definition implementation-history 업데이트 (29/29)
+✓ SSP K-CCI 매핑 100% (29/29)
+✓ 문서 간 UUID 참조 무결성 100%
+✓ CEO/Executive metadata 모든 문서 포함
+✓ JSON Schema 검증 통과
+✓ Viewer 정상 로드 및 표시
+
+═══════════════════════════════════════════════════════════════════════════════
+Part 5: 기대 효과
+═══════════════════════════════════════════════════════════════════════════════
+
+5.1 비즈니스 가치
+
+[CEO/경영진]
+✓ 한눈에 보안 준수 현황 파악 (100% 준수)
+✓ 위험 수준 즉시 확인 (LOW)
+✓ 담당자 및 연락처 명확히 식별
+✓ 다음 평가 일정 사전 계획 가능
+
+[보안 담당자]
+✓ 완전한 이력 추적 및 감사 증적
+✓ 문서 간 자동 연결로 수작업 감소
+✓ K-RMF Ready 유지 관리 용이
+✓ 재평가 시 기존 데이터 활용
+
+[시스템 운영자]
+✓ 구현 담당자 및 부서 명확히 식별
+✓ 구현 이력을 통한 문제 추적 용이
+✓ 조치 완료 현황 실시간 파악
+
+5.2 기술적 가치
+
+✓ OSCAL 표준 100% 준수
+✓ 문서 간 참조 무결성 확보
+✓ Compliance as Code 완전 구현
+✓ ATO as Code 자동화 기반 마련
+✓ 다른 시스템 적용 시 템플릿 활용 가능
+
+5.3 규제 준수 가치
+
+✓ K-RMF Ready 인증 완료 상태 증명
+✓ 국방혁신기술보안협회(KSAEM) 요구사항 충족
+✓ 연례 재평가 준비 완료
+✓ 감사 증적 완전 확보
+
+═══════════════════════════════════════════════════════════════════════════════
+Part 6: 다음 단계
+═══════════════════════════════════════════════════════════════════════════════
+
+[즉시 실행]
+1. ✓ 본 계획서 검토 및 승인
+2. → JSON 파일 자동 업데이트 스크립트 실행
+3. → 생성된 파일 검증
+4. → cowork 폴더에 새 버전 저장
+
+[후속 작업]
+1. Viewer 수정 및 테스트
+2. Executive Dashboard 개발
+3. 사용자 가이드 작성
+4. 경영진 브리핑 자료 준비
+
+[장기 계획]
+1. 연례 재평가 일정 수립 (2027-03)
+2. 지속적 모니터링 체계 구축
+3. 다른 시스템 확대 적용
+
+═══════════════════════════════════════════════════════════════════════════════
+작성자: Claude (OSCAL K-RMF Skill)
+작성일: 2026-02-16
+버전: 1.0
+목적: K-RMF Ready 완료 상태 전환을 위한 종합 계획
+═══════════════════════════════════════════════════════════════════════════════

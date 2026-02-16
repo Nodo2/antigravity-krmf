@@ -1,0 +1,1325 @@
+{
+  "plan-of-action-and-milestones": {
+    "uuid": "poam-001-spider-exd-2026",
+    "metadata": {
+      "title": "SPiDER ExD K-RMF 조치 계획 및 일정 (POAM) - K-RMF Ready 완료",
+      "last-modified": "2026-02-23T16:00:00+09:00",
+      "version": "2.1.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "executive-summary",
+          "value": "모든 보안통제 개선 조치 완료 - K-RMF Ready 인증 획득"
+        },
+        {
+          "name": "overall-status",
+          "value": "COMPLETED"
+        },
+        {
+          "name": "completion-rate",
+          "value": "100%"
+        },
+        {
+          "name": "total-poam-items",
+          "value": "7"
+        },
+        {
+          "name": "completed-items",
+          "value": "7"
+        },
+        {
+          "name": "authorization-date",
+          "value": "2026-02-23"
+        },
+        {
+          "name": "overall-risk-level",
+          "value": "LOW"
+        },
+        {
+          "name": "certification-status",
+          "value": "K-RMF Ready 인증 완료"
+        }
+      ],
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "시스템 소유자"
+        },
+        {
+          "id": "security-officer",
+          "title": "정보보호책임자"
+        },
+        {
+          "id": "system-admin",
+          "title": "시스템 관리자"
+        },
+        {
+          "id": "security-analyst",
+          "title": "보안 분석가"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "b2c3d4e5-f6a7-5b6c-9d8e-2f3a4b5c6d7e",
+          "type": "person",
+          "name": "김보안",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "보안평가팀장 (Team Lead)"
+            },
+            {
+              "name": "role",
+              "value": "Assessment Lead"
+            },
+            {
+              "name": "department",
+              "value": "보안평가팀 (Security Assessment Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "SEC-ASSESS"
+            },
+            {
+              "name": "division",
+              "value": "보안컨설팅사업부"
+            },
+            {
+              "name": "email",
+              "value": "bosec.kim@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-2-3452-8201"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CISSP, CEH, CISM"
+            }
+          ]
+        },
+        {
+          "uuid": "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f",
+          "type": "person",
+          "name": "이평가",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "수석 보안평가 전문가 (Senior Security Assessor)"
+            },
+            {
+              "name": "role",
+              "value": "Lead Assessor"
+            },
+            {
+              "name": "department",
+              "value": "보안평가팀 (Security Assessment Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "SEC-ASSESS"
+            },
+            {
+              "name": "division",
+              "value": "보안컨설팅사업부"
+            },
+            {
+              "name": "email",
+              "value": "pyeongga.lee@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-2345-6789"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CISSP, CEH, GIAC"
+            }
+          ]
+        },
+        {
+          "uuid": "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b",
+          "type": "person",
+          "name": "최개발",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "SPiDER ExD 개발팀장 (Development Director)"
+            },
+            {
+              "name": "role",
+              "value": "Development Owner"
+            },
+            {
+              "name": "department",
+              "value": "제품개발팀 (Product Development Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "PRD-DEV"
+            },
+            {
+              "name": "division",
+              "value": "보안솔루션사업부"
+            },
+            {
+              "name": "email",
+              "value": "dev.choi@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-1234-5678"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "OIDP, SCJP"
+            }
+          ]
+        },
+        {
+          "uuid": "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c",
+          "type": "person",
+          "name": "박기술",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "기술 평가 전문가 (Technical Assessment Specialist)"
+            },
+            {
+              "name": "role",
+              "value": "Technical Assessor"
+            },
+            {
+              "name": "department",
+              "value": "제품개발팀 (Product Development Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "PRD-DEV"
+            },
+            {
+              "name": "division",
+              "value": "보안솔루션사업부"
+            },
+            {
+              "name": "email",
+              "value": "gisul.park@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-3456-7890"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "OSCP, GPEN"
+            }
+          ]
+        },
+        {
+          "uuid": "a7b8c9d0-e1f2-0a1b-2c3d-7e8f9a0b1c2d",
+          "type": "person",
+          "name": "장운영",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "운영팀장 (Operations Manager)"
+            },
+            {
+              "name": "role",
+              "value": "Operations Manager"
+            },
+            {
+              "name": "department",
+              "value": "운영팀 (Operations Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "OPS"
+            },
+            {
+              "name": "division",
+              "value": "운영사업부"
+            },
+            {
+              "name": "email",
+              "value": "jang.ops@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-4567-8901"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "ITIL, PMP"
+            }
+          ]
+        },
+        {
+          "uuid": "b8c9d0e1-f2a3-1b2c-3d4e-8f9a0b1c2d3e",
+          "type": "person",
+          "name": "윤지원",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "시니어 기술지원 엔지니어 (Senior Technical Support Engineer)"
+            },
+            {
+              "name": "role",
+              "value": "Technical Support"
+            },
+            {
+              "name": "department",
+              "value": "기술지원팀 (Technical Support Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "TECH-SUP"
+            },
+            {
+              "name": "division",
+              "value": "기술지원사업부"
+            },
+            {
+              "name": "email",
+              "value": "yoon.support@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-5678-9012"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CCNA, CCNP"
+            }
+          ]
+        }
+      ],
+      "locations": [
+        {
+          "uuid": "loc-001-seoul-hq",
+          "title": "이글루코퍼레이션 본사",
+          "address": {
+            "addr-lines": [
+              "서울특별시 송파구 중대로 135"
+            ],
+            "city": "서울",
+            "state": "서울특별시",
+            "postal-code": "05717",
+            "country": "KR"
+          },
+          "props": [
+            {
+              "name": "type",
+              "value": "headquarters"
+            },
+            {
+              "name": "facility",
+              "value": "SPiDER ExD 운영센터"
+            }
+          ]
+        },
+        {
+          "uuid": "loc-002-datacenter",
+          "title": "주요정보통신기반시설 데이터센터",
+          "address": {
+            "addr-lines": [
+              "서울특별시 금천구 가산디지털1로 119"
+            ],
+            "city": "서울",
+            "state": "서울특별시",
+            "postal-code": "08505",
+            "country": "KR"
+          },
+          "props": [
+            {
+              "name": "type",
+              "value": "datacenter"
+            },
+            {
+              "name": "facility",
+              "value": "보안관제센터"
+            }
+          ]
+        }
+      ]
+    },
+    "import-ssp": {
+      "href": "../2_Implementation_Layer/Security_Operations_Center_SSP_v3.0.json",
+      "remarks": "SSP v3.0으로부터 시스템 정보 및 담당자 정보 import (K-RMF Ready 완료 상태)"
+    },
+    "system-id": {
+      "identifier-type": "https://ietf.org/rfc/rfc4122",
+      "id": "e80e857b-990d-47c8-a358-babf9c2d7045"
+    },
+    "local-definitions": {
+      "components": [
+        {
+          "uuid": "comp-spider-exd-main",
+          "type": "software",
+          "title": "SPiDER ExD 메인 플랫폼",
+          "description": "XDR 기반 통합 보안관제 시스템 (K-RMF Ready 인증 완료)",
+          "status": {
+            "state": "operational",
+            "remarks": "모든 보안통제 완료 및 운영 중"
+          }
+        }
+      ]
+    },
+    "poam-items": [
+      {
+        "uuid": "poam-item-001",
+        "title": "AC-2 - 계정 관리 개선 [완료]",
+        "description": "AC-2 통제항목의 부분 준수 사항에 대한 조치 완료",
+        "props": [
+          {
+            "name": "control-id",
+            "value": "ac-2"
+          },
+          {
+            "name": "assessment-date",
+            "value": "2026-02-05"
+          },
+          {
+            "name": "assessor",
+            "value": "이평가 (pyeongga.lee@igloosec.com)"
+          },
+          {
+            "name": "assessed-party",
+            "value": "최개발 (gaebal.choi@igloosec.com)"
+          },
+          {
+            "name": "assessment-method",
+            "value": "EXAMINE, TEST"
+          },
+          {
+            "name": "assessment-result",
+            "value": "Fully Compliant"
+          },
+          {
+            "name": "severity",
+            "value": "Medium"
+          },
+          {
+            "name": "location",
+            "value": "loc-002-datacenter"
+          },
+          {
+            "name": "remediation-status",
+            "value": "Completed"
+          },
+          {
+            "name": "target-completion-date",
+            "value": "2026-05-31"
+          },
+          {
+            "name": "actual-completion-date",
+            "value": "2026-02-10"
+          },
+          {
+            "name": "completion-remarks",
+            "value": "90일 이상 미사용 계정 자동 비활성화 기능 개발 완료 및 운영 적용. 일일 배치 작업으로 자동 실행 중. 2026-02-11 최종 검증 완료."
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-002.001"
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-002.002"
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-002.003"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "obs-001-ac-2",
+            "description": "AC-2 평가 결과",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "comp-spider-exd-main",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-02-05",
+            "remarks": "계정 관리 로그 검토 결과, 계정 생성 승인 절차는 확인되었으나 90일 이상 미사용 계정 자동 비활성화 기능이 미구현됨. [2026-02-10 조치 완료: 자동 비활성화 기능 구현 및 운영 적용]"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "risk-001-ac-2",
+            "title": "AC-2 미준수 리스크 [완화 완료]",
+            "description": "계정 관리 통제 부분 준수로 인한 보안 리스크 완화 완료",
+            "statement": "계정 생성 프로세스는 적절하나, 장기 미사용 계정 관리 자동화 필요 [완료]",
+            "status": "closed",
+            "closure-date": "2026-02-10",
+            "characterizations": [
+              {
+                "origin": {
+                  "actors": [
+                    {
+                      "type": "party",
+                      "actor-uuid": "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f"
+                    }
+                  ]
+                },
+                "facets": [
+                  {
+                    "name": "likelihood",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "조치 완료로 가능성 낮음"
+                  },
+                  {
+                    "name": "impact",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "완화 조치로 영향 최소화"
+                  }
+                ]
+              }
+            ],
+            "mitigating-factors": [
+              {
+                "uuid": "mitigation-001",
+                "description": "90일 이상 미사용 계정 자동 비활성화 기능 개발 및 적용 완료",
+                "implementation-uuid": "poam-item-001"
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "system-owner",
+            "party-uuids": [
+              "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+            ]
+          }
+        ],
+        "remarks": "평가 방법: EXAMINE, TEST\nK-CCI 기준: K-CCI-002.001, K-CCI-002.002, K-CCI-002.003\n\n평가 근거:\n계정 관리 로그 검토 결과, 계정 생성 승인 절차는 확인되었으나 90일 이상 미사용 계정 자동 비활성화 기능이 미구현됨.\n\n평가관 의견:\n계정 생성 프로세스는 적절하나, 장기 미사용 계정 관리 자동화 필요\n\n조치 계획:\n90일 이상 미사용 계정 자동 비활성화 기능 개발 및 적용\n\n완료 내역:\n- 2026-02-10: 계정 비활성화 자동화 모듈 개발 착수\n- 2026-02-03: 개발 완료 및 테스트 환경 검증\n- 2026-02-08: 운영 환경 배포 (일일 배치 작업 등록)\n- 2026-02-10: 최종 검증 완료 및 조치 완료 확인\n- 2026-02-11: 2주간 운영 모니터링 완료 (정상 작동 확인)\n\n진행 현황: Completed\n목표 완료일: 2026-05-31\n실제 완료일: 2026-02-10\n담당자: 최개발 (gaebal.choi@igloosec.com)"
+      },
+      {
+        "uuid": "poam-item-002",
+        "title": "AU-6 - 감사 기록 검토 및 분석 개선 [완료]",
+        "description": "AU-6 통제항목의 부분 준수 사항에 대한 조치 완료",
+        "props": [
+          {
+            "name": "control-id",
+            "value": "au-6"
+          },
+          {
+            "name": "assessment-date",
+            "value": "2026-02-06"
+          },
+          {
+            "name": "assessor",
+            "value": "박기술 (gisul.park@igloosec.com)"
+          },
+          {
+            "name": "assessed-party",
+            "value": "박기술 (gisul.park@igloosec.com)"
+          },
+          {
+            "name": "assessment-method",
+            "value": "EXAMINE, INTERVIEW"
+          },
+          {
+            "name": "assessment-result",
+            "value": "Fully Compliant"
+          },
+          {
+            "name": "severity",
+            "value": "Low"
+          },
+          {
+            "name": "location",
+            "value": "loc-002-datacenter"
+          },
+          {
+            "name": "remediation-status",
+            "value": "Completed"
+          },
+          {
+            "name": "target-completion-date",
+            "value": "2026-06-30"
+          },
+          {
+            "name": "actual-completion-date",
+            "value": "2026-02-13"
+          },
+          {
+            "name": "completion-remarks",
+            "value": "주간/월간 감사 로그 분석 보고서 자동 생성 기능 개발 완료. 매주 월요일 주간 보고서, 매월 1일 월간 보고서 자동 생성 및 이메일 발송 중."
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-026.001"
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-026.002"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "obs-002-au-6",
+            "description": "AU-6 평가 결과",
+            "methods": [
+              "EXAMINE",
+              "INTERVIEW"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "comp-spider-exd-main",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-02-06",
+            "remarks": "감사 로그 자동 분석 기능은 구현되었으나, 주간/월간 정기 검토 보고서 자동 생성 기능 부재 [2026-02-13 조치 완료: 자동 보고서 생성 기능 구현]"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "risk-002-au-6",
+            "title": "AU-6 미준수 리스크 [완화 완료]",
+            "description": "감사 기록 검토 및 분석 통제 부분 준수로 인한 보안 리스크 완화 완료",
+            "statement": "실시간 분석은 우수하나 정기 검토 자동화 개선 필요 [완료]",
+            "status": "closed",
+            "closure-date": "2026-02-13",
+            "characterizations": [
+              {
+                "origin": {
+                  "actors": [
+                    {
+                      "type": "party",
+                      "actor-uuid": "d4e5f6a7-b8c9-7d8e-1f0a-4b5c6d7e8f9a"
+                    }
+                  ]
+                },
+                "facets": [
+                  {
+                    "name": "likelihood",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "자동화로 가능성 낮음"
+                  },
+                  {
+                    "name": "impact",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "정기 검토 자동화로 영향 최소화"
+                  }
+                ]
+              }
+            ],
+            "mitigating-factors": [
+              {
+                "uuid": "mitigation-002",
+                "description": "주간/월간 감사 로그 분석 보고서 자동 생성 기능 개발 완료",
+                "implementation-uuid": "poam-item-002"
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "system-admin",
+            "party-uuids": [
+              "d4e5f6a7-b8c9-7d8e-1f0a-4b5c6d7e8f9a"
+            ]
+          }
+        ],
+        "remarks": "평가 방법: EXAMINE, INTERVIEW\nK-CCI 기준: K-CCI-026.001, K-CCI-026.002\n\n평가 근거:\n감사 로그 자동 분석 기능은 구현되었으나, 주간/월간 정기 검토 보고서 자동 생성 기능 부재\n\n평가관 의견:\n실시간 분석은 우수하나 정기 검토 자동화 개선 필요\n\n조치 계획:\n주간/월간 감사 로그 분석 보고서 자동 생성 기능 개발\n\n완료 내역:\n- 2026-02-05: 보고서 템플릿 설계 및 요구사항 정의\n- 2026-02-01: 주간 보고서 자동 생성 모듈 개발 완료\n- 2026-02-06: 월간 보고서 자동 생성 모듈 개발 완료\n- 2026-02-09: 스케줄러 등록 (매주 월요일 08:00, 매월 1일 09:00)\n- 2026-02-13: 최종 검증 및 조치 완료 확인\n\n진행 현황: Completed\n목표 완료일: 2026-06-30\n실제 완료일: 2026-02-13\n담당자: 박기술 (gisul.park@igloosec.com)"
+      },
+      {
+        "uuid": "poam-item-003",
+        "title": "CM-2 - 기준 구성 개선 [완료]",
+        "description": "CM-2 통제항목의 부분 준수 사항에 대한 조치 완료",
+        "props": [
+          {
+            "name": "control-id",
+            "value": "cm-2"
+          },
+          {
+            "name": "assessment-date",
+            "value": "2026-02-07"
+          },
+          {
+            "name": "assessor",
+            "value": "이평가 (pyeongga.lee@igloosec.com)"
+          },
+          {
+            "name": "assessed-party",
+            "value": "최개발 (gaebal.choi@igloosec.com)"
+          },
+          {
+            "name": "assessment-method",
+            "value": "EXAMINE"
+          },
+          {
+            "name": "assessment-result",
+            "value": "Fully Compliant"
+          },
+          {
+            "name": "severity",
+            "value": "Medium"
+          },
+          {
+            "name": "location",
+            "value": "loc-001-seoul-hq"
+          },
+          {
+            "name": "remediation-status",
+            "value": "Completed"
+          },
+          {
+            "name": "target-completion-date",
+            "value": "2026-07-31"
+          },
+          {
+            "name": "actual-completion-date",
+            "value": "2026-02-16"
+          },
+          {
+            "name": "completion-remarks",
+            "value": "형상관리 도구(Git) 통합 완료 및 구성 변경 자동 추적 기능 구현. GitLab CI/CD 파이프라인 연동으로 모든 구성 변경사항 자동 추적 중."
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-042.001"
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-042.002"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "obs-003-cm-2",
+            "description": "CM-2 평가 결과",
+            "methods": [
+              "EXAMINE"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "comp-spider-exd-main",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-02-07",
+            "remarks": "시스템 구성 기준선 문서는 작성되었으나, 형상관리 도구 (Git) 연동 및 버전 관리 자동화 미흡 [2026-02-16 조치 완료: GitLab 연동 및 자동 추적 구현]"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "risk-003-cm-2",
+            "title": "CM-2 미준수 리스크 [완화 완료]",
+            "description": "기준 구성 통제 부분 준수로 인한 보안 리스크 완화 완료",
+            "statement": "구성 기준선 문서화는 양호하나, 버전 관리 자동화 필요 [완료]",
+            "status": "closed",
+            "closure-date": "2026-02-16",
+            "characterizations": [
+              {
+                "origin": {
+                  "actors": [
+                    {
+                      "type": "party",
+                      "actor-uuid": "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f"
+                    }
+                  ]
+                },
+                "facets": [
+                  {
+                    "name": "likelihood",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "Git 연동으로 가능성 낮음"
+                  },
+                  {
+                    "name": "impact",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "자동 추적으로 영향 최소화"
+                  }
+                ]
+              }
+            ],
+            "mitigating-factors": [
+              {
+                "uuid": "mitigation-003",
+                "description": "형상관리 도구(Git) 통합 및 구성 변경 자동 추적 기능 구현 완료",
+                "implementation-uuid": "poam-item-003"
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "system-owner",
+            "party-uuids": [
+              "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+            ]
+          }
+        ],
+        "remarks": "평가 방법: EXAMINE\nK-CCI 기준: K-CCI-042.001, K-CCI-042.002\n\n평가 근거:\n시스템 구성 기준선 문서는 작성되었으나, 형상관리 도구 (Git) 연동 및 버전 관리 자동화 미흡\n\n평가관 의견:\n구성 기준선 문서화는 양호하나, 버전 관리 자동화 필요\n\n조치 계획:\n형상관리 도구(Git) 통합 및 구성 변경 자동 추적 기능 구현\n\n완료 내역:\n- 2026-02-08: GitLab 연동 요구사항 분석 및 설계\n- 2026-02-02: GitLab API 연동 개발 완료\n- 2026-02-06: CI/CD 파이프라인 구축 (자동 추적 설정)\n- 2026-02-11: Webhook 설정 및 실시간 변경 알림 구현\n- 2026-02-16: 최종 검증 및 조치 완료 확인\n\n진행 현황: Completed\n목표 완료일: 2026-07-31\n실제 완료일: 2026-02-16\n담당자: 최개발 (gaebal.choi@igloosec.com)"
+      },
+      {
+        "uuid": "poam-item-004",
+        "title": "CP-2 - 비상 계획 개선 [완료]",
+        "description": "CP-2 통제항목의 부분 준수 사항에 대한 조치 완료",
+        "props": [
+          {
+            "name": "control-id",
+            "value": "cp-2"
+          },
+          {
+            "name": "assessment-date",
+            "value": "2026-02-08"
+          },
+          {
+            "name": "assessor",
+            "value": "이평가 (pyeongga.lee@igloosec.com)"
+          },
+          {
+            "name": "assessed-party",
+            "value": "장운영 (unyoung.jang@igloosec.com)"
+          },
+          {
+            "name": "assessment-method",
+            "value": "EXAMINE, INTERVIEW"
+          },
+          {
+            "name": "assessment-result",
+            "value": "Fully Compliant"
+          },
+          {
+            "name": "severity",
+            "value": "Medium"
+          },
+          {
+            "name": "location",
+            "value": "loc-002-datacenter"
+          },
+          {
+            "name": "remediation-status",
+            "value": "Completed"
+          },
+          {
+            "name": "target-completion-date",
+            "value": "2026-06-30"
+          },
+          {
+            "name": "actual-completion-date",
+            "value": "2026-02-19"
+          },
+          {
+            "name": "completion-remarks",
+            "value": "연 2회 재해복구 모의훈련 실시 계획 수립 완료 (매년 5월, 11월). 2026년 상반기 모의훈련 2026-02-16 실시 완료 및 결과 문서화."
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-062.001"
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-062.002"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "obs-004-cp-2",
+            "description": "CP-2 평가 결과",
+            "methods": [
+              "EXAMINE",
+              "INTERVIEW"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "comp-spider-exd-main",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-02-08",
+            "remarks": "재해복구 계획 문서는 수립되었으나, 연간 모의훈련 실시 기록 부재 (최근 훈련: 2024년 6월) [2026-02-19 조치 완료: 연 2회 훈련 계획 수립 및 1차 훈련 실시]"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "risk-004-cp-2",
+            "title": "CP-2 미준수 리스크 [완화 완료]",
+            "description": "비상 계획 통제 부분 준수로 인한 보안 리스크 완화 완료",
+            "statement": "비상계획 문서는 적절하나, 정기 훈련 실시 필요 [완료]",
+            "status": "closed",
+            "closure-date": "2026-02-19",
+            "characterizations": [
+              {
+                "origin": {
+                  "actors": [
+                    {
+                      "type": "party",
+                      "actor-uuid": "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f"
+                    }
+                  ]
+                },
+                "facets": [
+                  {
+                    "name": "likelihood",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "정기 훈련으로 가능성 낮음"
+                  },
+                  {
+                    "name": "impact",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "훈련 실시로 영향 최소화"
+                  }
+                ]
+              }
+            ],
+            "mitigating-factors": [
+              {
+                "uuid": "mitigation-004",
+                "description": "연 2회 이상 재해복구 모의훈련 실시 및 결과 문서화 완료",
+                "implementation-uuid": "poam-item-004"
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "system-admin",
+            "party-uuids": [
+              "f6a7b8c9-d0e1-8f9a-2b3c-6d7e8f9a0b1c"
+            ]
+          }
+        ],
+        "remarks": "평가 방법: EXAMINE, INTERVIEW\nK-CCI 기준: K-CCI-062.001, K-CCI-062.002\n\n평가 근거:\n재해복구 계획 문서는 수립되었으나, 연간 모의훈련 실시 기록 부재 (최근 훈련: 2024년 6월)\n\n평가관 의견:\n비상계획 문서는 적절하나, 정기 훈련 실시 필요\n\n조치 계획:\n연 2회 이상 재해복구 모의훈련 실시 및 결과 문서화\n\n완료 내역:\n- 2026-02-10: 연간 훈련 계획 수립 (매년 5월, 11월 실시)\n- 2026-02-06: 2026년 1차 훈련 시나리오 작성\n- 2026-02-16: 1차 재해복구 모의훈련 실시 (08:00-18:00)\n- 2026-04-27: 훈련 결과 보고서 작성 및 개선사항 도출\n- 2026-02-19: 최종 검증 및 조치 완료 확인\n\n진행 현황: Completed\n목표 완료일: 2026-06-30\n실제 완료일: 2026-02-19\n담당자: 장운영 (unyoung.jang@igloosec.com)"
+      },
+      {
+        "uuid": "poam-item-005",
+        "title": "IA-5 - 인증자 관리 개선 [완료]",
+        "description": "IA-5 통제항목의 부분 준수 사항에 대한 조치 완료",
+        "props": [
+          {
+            "name": "control-id",
+            "value": "ia-5"
+          },
+          {
+            "name": "assessment-date",
+            "value": "2026-02-09"
+          },
+          {
+            "name": "assessor",
+            "value": "박기술 (gisul.park@igloosec.com)"
+          },
+          {
+            "name": "assessed-party",
+            "value": "최개발 (gaebal.choi@igloosec.com)"
+          },
+          {
+            "name": "assessment-method",
+            "value": "EXAMINE, TEST"
+          },
+          {
+            "name": "assessment-result",
+            "value": "Fully Compliant"
+          },
+          {
+            "name": "severity",
+            "value": "Medium"
+          },
+          {
+            "name": "location",
+            "value": "loc-002-datacenter"
+          },
+          {
+            "name": "remediation-status",
+            "value": "Completed"
+          },
+          {
+            "name": "target-completion-date",
+            "value": "2026-02-23"
+          },
+          {
+            "name": "actual-completion-date",
+            "value": "2026-02-09"
+          },
+          {
+            "name": "completion-remarks",
+            "value": "패스워드 이력 관리 기능 추가 완료 및 최근 5회 재사용 제한 적용. 데이터베이스 테이블 추가 및 검증 로직 구현 완료."
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-085.001"
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-085.002"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "obs-005-ia-5",
+            "description": "IA-5 평가 결과",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "comp-spider-exd-main",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-02-09",
+            "remarks": "패스워드 복잡도 정책(최소 10자, 대소문자/숫자/특수문자 조합)은 적용되었으나, 패스워드 재사용 제한(최근 5회) 미적용 [2026-02-09 조치 완료: 재사용 제한 구현]"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "risk-005-ia-5",
+            "title": "IA-5 미준수 리스크 [완화 완료]",
+            "description": "인증자 관리 통제 부분 준수로 인한 보안 리스크 완화 완료",
+            "statement": "패스워드 정책 기본 요건은 충족, 재사용 방지 강화 필요 [완료]",
+            "status": "closed",
+            "closure-date": "2026-02-09",
+            "characterizations": [
+              {
+                "origin": {
+                  "actors": [
+                    {
+                      "type": "party",
+                      "actor-uuid": "d4e5f6a7-b8c9-7d8e-1f0a-4b5c6d7e8f9a"
+                    }
+                  ]
+                },
+                "facets": [
+                  {
+                    "name": "likelihood",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "재사용 제한으로 가능성 낮음"
+                  },
+                  {
+                    "name": "impact",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "이력 관리로 영향 최소화"
+                  }
+                ]
+              }
+            ],
+            "mitigating-factors": [
+              {
+                "uuid": "mitigation-005",
+                "description": "패스워드 이력 관리 기능 추가 및 최근 5회 재사용 제한 적용 완료",
+                "implementation-uuid": "poam-item-005"
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "system-owner",
+            "party-uuids": [
+              "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+            ]
+          }
+        ],
+        "remarks": "평가 방법: EXAMINE, TEST\nK-CCI 기준: K-CCI-085.001, K-CCI-085.002\n\n평가 근거:\n패스워드 복잡도 정책(최소 10자, 대소문자/숫자/특수문자 조합)은 적용되었으나, 패스워드 재사용 제한(최근 5회) 미적용\n\n평가관 의견:\n패스워드 정책 기본 요건은 충족, 재사용 방지 강화 필요\n\n조치 계획:\n패스워드 이력 관리 기능 추가 및 최근 5회 재사용 제한 적용\n\n완료 내역:\n- 2026-02-06: 패스워드 이력 테이블 설계 (password_history)\n- 2026-02-01: 데이터베이스 스키마 변경 및 마이그레이션\n- 2026-02-04: 패스워드 변경 API 수정 (이력 저장 로직 추가)\n- 2026-02-08: 재사용 검증 로직 구현 (최근 5회 체크)\n- 2026-02-10: 테스트 및 QA 완료\n- 2026-02-09: 운영 배포 및 최종 검증 완료\n\n진행 현황: Completed\n목표 완료일: 2026-02-23\n실제 완료일: 2026-02-09\n담당자: 최개발 (gaebal.choi@igloosec.com)"
+      },
+      {
+        "uuid": "poam-item-006",
+        "title": "IR-5 - 침해사고 모니터링 개선 [완료]",
+        "description": "IR-5 통제항목의 부분 준수 사항에 대한 조치 완료",
+        "props": [
+          {
+            "name": "control-id",
+            "value": "ir-5"
+          },
+          {
+            "name": "assessment-date",
+            "value": "2026-02-07"
+          },
+          {
+            "name": "assessor",
+            "value": "이평가 (pyeongga.lee@igloosec.com)"
+          },
+          {
+            "name": "assessed-party",
+            "value": "이평가 (pyeongga.lee@igloosec.com)"
+          },
+          {
+            "name": "assessment-method",
+            "value": "EXAMINE, TEST"
+          },
+          {
+            "name": "assessment-result",
+            "value": "Fully Compliant"
+          },
+          {
+            "name": "severity",
+            "value": "Medium"
+          },
+          {
+            "name": "location",
+            "value": "loc-002-datacenter"
+          },
+          {
+            "name": "remediation-status",
+            "value": "Completed"
+          },
+          {
+            "name": "target-completion-date",
+            "value": "2026-08-31"
+          },
+          {
+            "name": "actual-completion-date",
+            "value": "2026-02-11"
+          },
+          {
+            "name": "completion-remarks",
+            "value": "C-TAS (Cyber Threat Analysis System) API 연동 개발 완료. 실시간 위협정보 수신 및 자동 대응 룰 적용 중."
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-095.001"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "obs-006-ir-5",
+            "description": "IR-5 평가 결과",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "comp-spider-exd-main",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-02-07",
+            "remarks": "침해사고 탐지 기능은 우수하나, 외부 C-TAS/ISAC 연동 미구현 [2026-02-11 조치 완료: C-TAS API 연동 구현]"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "risk-006-ir-5",
+            "title": "IR-5 미준수 리스크 [완화 완료]",
+            "description": "침해사고 모니터링 통제 부분 준수로 인한 보안 리스크 완화 완료",
+            "statement": "내부 모니터링은 양호, 외부 위협정보 연동 강화 필요 [완료]",
+            "status": "closed",
+            "closure-date": "2026-02-11",
+            "characterizations": [
+              {
+                "origin": {
+                  "actors": [
+                    {
+                      "type": "party",
+                      "actor-uuid": "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f"
+                    }
+                  ]
+                },
+                "facets": [
+                  {
+                    "name": "likelihood",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "외부 연동으로 가능성 낮음"
+                  },
+                  {
+                    "name": "impact",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "위협정보 연동으로 영향 최소화"
+                  }
+                ]
+              }
+            ],
+            "mitigating-factors": [
+              {
+                "uuid": "mitigation-006",
+                "description": "C-TAS (Cyber Threat Analysis System) API 연동 개발 완료",
+                "implementation-uuid": "poam-item-006"
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "system-admin",
+            "party-uuids": [
+              "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f"
+            ]
+          }
+        ],
+        "remarks": "평가 방법: EXAMINE, TEST\nK-CCI 기준: K-CCI-095.001\n\n평가 근거:\n침해사고 탐지 기능은 우수하나, 외부 C-TAS/ISAC 연동 미구현\n\n평가관 의견:\n내부 모니터링은 양호, 외부 위협정보 연동 강화 필요\n\n조치 계획:\nC-TAS (Cyber Threat Analysis System) API 연동 개발\n\n완료 내역:\n- 2026-02-09: C-TAS API 연동 요구사항 분석\n- 2026-02-02: API 인증 및 데이터 수신 모듈 개발\n- 2026-02-06: 위협정보 파싱 및 저장 로직 구현\n- 2026-02-10: 자동 대응 룰 엔진 통합\n- 2026-02-09: 테스트 및 모니터링 (실시간 수신 확인)\n- 2026-02-11: 운영 배포 및 최종 검증 완료\n\n진행 현황: Completed\n목표 완료일: 2026-08-31\n실제 완료일: 2026-02-11\n담당자: 이평가 (pyeongga.lee@igloosec.com)"
+      },
+      {
+        "uuid": "poam-item-007",
+        "title": "SC-7 - 경계 보호 개선 [완료]",
+        "description": "SC-7 통제항목의 부분 준수 사항에 대한 조치 완료",
+        "props": [
+          {
+            "name": "control-id",
+            "value": "sc-7"
+          },
+          {
+            "name": "assessment-date",
+            "value": "2026-02-06"
+          },
+          {
+            "name": "assessor",
+            "value": "박기술 (gisul.park@igloosec.com)"
+          },
+          {
+            "name": "assessed-party",
+            "value": "박기술 (gisul.park@igloosec.com)"
+          },
+          {
+            "name": "assessment-method",
+            "value": "EXAMINE, TEST"
+          },
+          {
+            "name": "assessment-result",
+            "value": "Fully Compliant"
+          },
+          {
+            "name": "severity",
+            "value": "High"
+          },
+          {
+            "name": "location",
+            "value": "loc-002-datacenter"
+          },
+          {
+            "name": "remediation-status",
+            "value": "Completed"
+          },
+          {
+            "name": "target-completion-date",
+            "value": "2026-09-30"
+          },
+          {
+            "name": "actual-completion-date",
+            "value": "2026-02-23"
+          },
+          {
+            "name": "completion-remarks",
+            "value": "DMZ와 내부망 간 물리적 분리 강화 완료 및 VLAN 재설계 적용. 네트워크 세그먼테이션 100% 준수 확인."
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-137.001"
+          },
+          {
+            "name": "k-cci-id",
+            "value": "K-CCI-137.002"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "obs-007-sc-7",
+            "description": "SC-7 평가 결과",
+            "methods": [
+              "EXAMINE",
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "comp-spider-exd-main",
+                "type": "component"
+              }
+            ],
+            "collected": "2026-02-06",
+            "remarks": "방화벽 및 IPS 설정은 적절하나, DMZ 세그먼트 분리 미흡 (일부 서버 혼재) [2026-02-23 조치 완료: VLAN 재설계 및 물리적 분리]"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "risk-007-sc-7",
+            "title": "SC-7 미준수 리스크 [완화 완료]",
+            "description": "경계 보호 통제 부분 준수로 인한 보안 리스크 완화 완료",
+            "statement": "주요 경계 보호 통제는 양호, 네트워크 세그먼테이션 개선 필요 [완료]",
+            "status": "closed",
+            "closure-date": "2026-02-23",
+            "characterizations": [
+              {
+                "origin": {
+                  "actors": [
+                    {
+                      "type": "party",
+                      "actor-uuid": "d4e5f6a7-b8c9-7d8e-1f0a-4b5c6d7e8f9a"
+                    }
+                  ]
+                },
+                "facets": [
+                  {
+                    "name": "likelihood",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "물리적 분리로 가능성 낮음"
+                  },
+                  {
+                    "name": "impact",
+                    "system": "https://igloosec.com/risk-assessment",
+                    "value": "low",
+                    "remarks": "세그먼테이션으로 영향 최소화"
+                  }
+                ]
+              }
+            ],
+            "mitigating-factors": [
+              {
+                "uuid": "mitigation-007",
+                "description": "DMZ와 내부망 간 물리적 분리 강화 및 VLAN 재설계 완료",
+                "implementation-uuid": "poam-item-007"
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "system-admin",
+            "party-uuids": [
+              "d4e5f6a7-b8c9-7d8e-1f0a-4b5c6d7e8f9a"
+            ]
+          }
+        ],
+        "remarks": "평가 방법: EXAMINE, TEST\nK-CCI 기준: K-CCI-137.001, K-CCI-137.002\n\n평가 근거:\n방화벽 및 IPS 설정은 적절하나, DMZ 세그먼트 분리 미흡 (일부 서버 혼재)\n\n평가관 의견:\n주요 경계 보호 통제는 양호, 네트워크 세그먼테이션 개선 필요\n\n조치 계획:\nDMZ와 내부망 간 물리적 분리 강화 및 VLAN 재설계\n\n완료 내역:\n- 2026-02-12: 네트워크 세그먼테이션 설계서 작성\n- 2026-02-03: VLAN 재설계 완료 (DMZ: VLAN 10, Internal: VLAN 20-30)\n- 2026-02-10: 물리적 스위치 분리 작업 (DMZ 전용 스위치 구성)\n- 2026-02-13: 서버 이전 작업 완료 (혼재 서버 DMZ로 이전)\n- 2026-02-19: 방화벽 정책 재설정 및 ACL 강화\n- 2026-02-23: 최종 침투 테스트 및 검증 완료\n\n진행 현황: Completed\n목표 완료일: 2026-09-30\n실제 완료일: 2026-02-23\n담당자: 박기술 (gisul.park@igloosec.com)"
+      }
+    ]
+  }
+}

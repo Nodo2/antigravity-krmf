@@ -1,0 +1,2089 @@
+{
+  "system-security-plan": {
+    "uuid": "e80e857b-990d-47c8-a358-babf9c2d7045",
+    "metadata": {
+      "title": "보안관제센터 시스템 보안 계획서 (SSP) v3.1",
+      "last-modified": "2026-02-23T17:00:00+09:00",
+      "version": "3.1.0",
+      "oscal-version": "1.1.2",
+      "roles": [
+        {
+          "id": "system-owner",
+          "title": "시스템 소유자"
+        },
+        {
+          "id": "security-officer",
+          "title": "정보보호책임자"
+        },
+        {
+          "id": "system-admin",
+          "title": "시스템 관리자"
+        },
+        {
+          "id": "security-analyst",
+          "title": "보안 분석가"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "b2c3d4e5-f6a7-5b6c-9d8e-2f3a4b5c6d7e",
+          "type": "person",
+          "name": "김보안",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "보안평가팀장 (Team Lead)"
+            },
+            {
+              "name": "role",
+              "value": "Assessment Lead"
+            },
+            {
+              "name": "department",
+              "value": "보안평가팀 (Security Assessment Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "SEC-ASSESS"
+            },
+            {
+              "name": "division",
+              "value": "보안컨설팅사업부"
+            },
+            {
+              "name": "email",
+              "value": "bosec.kim@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-2-3452-8201"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CISSP, CEH, CISM"
+            }
+          ]
+        },
+        {
+          "uuid": "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f",
+          "type": "person",
+          "name": "이평가",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "수석 보안평가 전문가 (Senior Security Assessor)"
+            },
+            {
+              "name": "role",
+              "value": "Lead Assessor"
+            },
+            {
+              "name": "department",
+              "value": "보안평가팀 (Security Assessment Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "SEC-ASSESS"
+            },
+            {
+              "name": "division",
+              "value": "보안컨설팅사업부"
+            },
+            {
+              "name": "email",
+              "value": "pyeongga.lee@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-2345-6789"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CISSP, CEH, GIAC"
+            }
+          ]
+        },
+        {
+          "uuid": "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b",
+          "type": "person",
+          "name": "최개발",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "SPiDER ExD 개발팀장 (Development Director)"
+            },
+            {
+              "name": "role",
+              "value": "Development Owner"
+            },
+            {
+              "name": "department",
+              "value": "제품개발팀 (Product Development Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "PRD-DEV"
+            },
+            {
+              "name": "division",
+              "value": "보안솔루션사업부"
+            },
+            {
+              "name": "email",
+              "value": "dev.choi@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-1234-5678"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "OIDP, SCJP"
+            }
+          ]
+        },
+        {
+          "uuid": "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c",
+          "type": "person",
+          "name": "박기술",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "기술 평가 전문가 (Technical Assessment Specialist)"
+            },
+            {
+              "name": "role",
+              "value": "Technical Assessor"
+            },
+            {
+              "name": "department",
+              "value": "제품개발팀 (Product Development Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "PRD-DEV"
+            },
+            {
+              "name": "division",
+              "value": "보안솔루션사업부"
+            },
+            {
+              "name": "email",
+              "value": "gisul.park@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-3456-7890"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "OSCP, GPEN"
+            }
+          ]
+        },
+        {
+          "uuid": "a7b8c9d0-e1f2-0a1b-2c3d-7e8f9a0b1c2d",
+          "type": "person",
+          "name": "장운영",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "운영팀장 (Operations Manager)"
+            },
+            {
+              "name": "role",
+              "value": "Operations Manager"
+            },
+            {
+              "name": "department",
+              "value": "운영팀 (Operations Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "OPS"
+            },
+            {
+              "name": "division",
+              "value": "운영사업부"
+            },
+            {
+              "name": "email",
+              "value": "jang.ops@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-4567-8901"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "ITIL, PMP"
+            }
+          ]
+        },
+        {
+          "uuid": "b8c9d0e1-f2a3-1b2c-3d4e-8f9a0b1c2d3e",
+          "type": "person",
+          "name": "윤지원",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "시니어 기술지원 엔지니어 (Senior Technical Support Engineer)"
+            },
+            {
+              "name": "role",
+              "value": "Technical Support"
+            },
+            {
+              "name": "department",
+              "value": "기술지원팀 (Technical Support Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "TECH-SUP"
+            },
+            {
+              "name": "division",
+              "value": "기술지원사업부"
+            },
+            {
+              "name": "email",
+              "value": "yoon.support@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-5678-9012"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CCNA, CCNP"
+            }
+          ]
+        }
+      ],
+      "locations": [
+        {
+          "uuid": "loc-001-seoul-hq",
+          "title": "이글루코퍼레이션 본사",
+          "address": {
+            "addr-lines": [
+              "서울특별시 송파구 중대로 135"
+            ],
+            "city": "서울",
+            "state": "서울특별시",
+            "postal-code": "05717",
+            "country": "KR"
+          },
+          "props": [
+            {
+              "name": "type",
+              "value": "headquarters"
+            },
+            {
+              "name": "facility",
+              "value": "SPiDER ExD 운영센터"
+            }
+          ]
+        },
+        {
+          "uuid": "loc-002-datacenter",
+          "title": "주요정보통신기반시설 데이터센터",
+          "address": {
+            "addr-lines": [
+              "서울특별시 금천구 가산디지털1로 119"
+            ],
+            "city": "서울",
+            "state": "서울특별시",
+            "postal-code": "08505",
+            "country": "KR"
+          },
+          "props": [
+            {
+              "name": "type",
+              "value": "datacenter"
+            },
+            {
+              "name": "facility",
+              "value": "보안관제센터"
+            }
+          ]
+        }
+      ]
+    },
+    "import-profile": {
+      "href": "#krmf-ready-profile-ref"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "identifier-type": "https://isms.kisa.or.kr",
+          "id": "VFI-SOC-001"
+        }
+      ],
+      "system-name": "보안관제센터 (Security Operations Center)",
+      "description": "금융기관의 전사 보안 관제 및 위협 대응을 위한 통합 보안관제 시스템. SPiDER ExD를 핵심 SIEM/XDR 플랫폼으로 활용.",
+      "security-sensitivity-level": "high",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "0bc37aa8-291f-4fa1-9f5c-22d60aa5311c",
+            "title": "보안 감사 로그 및 이벤트",
+            "description": "전사 시스템의 보안 로그, 접근 기록, 보안 이벤트 정보",
+            "categorization": {
+              "system": "https://www.kisa.or.kr/isms-p",
+              "information-type-ids": [
+                "보안감사"
+              ]
+            },
+            "confidentiality-impact": {
+              "base": "fips-199-moderate",
+              "selected": "fips-199-high",
+              "adjustment-justification": "금융기관의 보안 감사 로그는 높은 기밀성 요구"
+            },
+            "integrity-impact": {
+              "base": "fips-199-moderate",
+              "selected": "fips-199-high",
+              "adjustment-justification": "로그 무결성 훼손 시 사고 조사에 심각한 영향"
+            },
+            "availability-impact": {
+              "base": "fips-199-moderate",
+              "selected": "fips-199-high",
+              "adjustment-justification": "24x7 실시간 모니터링을 위해 가용성 필수"
+            }
+          }
+        ]
+      },
+      "security-impact-level": {
+        "security-objective-confidentiality": "fips-199-high",
+        "security-objective-integrity": "fips-199-high",
+        "security-objective-availability": "fips-199-high"
+      },
+      "status": {
+        "state": "operational"
+      },
+      "authorization-boundary": {
+        "description": "보안관제센터의 인가 경계는 SPiDER ExD 플랫폼, 로그 수집 에이전트, 보안 분석 워크스테이션, 연동 보안 장비를 포함합니다."
+      }
+    },
+    "system-implementation": {
+      "users": [
+        {
+          "uuid": "1eb8e4a4-4ed3-4461-a41c-89037a0f6528",
+          "role-ids": [
+            "security-analyst"
+          ],
+          "authorized-privileges": [
+            {
+              "title": "보안 분석가",
+              "functions-performed": [
+                "보안 이벤트 모니터링",
+                "위협 분석",
+                "사고 조사"
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "b6afb488-d9b1-47e5-b029-ced8f9e6e1fd",
+          "role-ids": [
+            "system-admin"
+          ],
+          "authorized-privileges": [
+            {
+              "title": "시스템 관리자",
+              "functions-performed": [
+                "SPiDER ExD 시스템 관리",
+                "정책 설정",
+                "사용자 관리"
+              ]
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "uuid": "1f400094-2721-4592-9b0d-b8e513bfc874",
+          "type": "this-system",
+          "title": "보안관제센터 (본 시스템)",
+          "description": "SPiDER ExD를 핵심으로 하는 통합 보안관제 시스템",
+          "status": {
+            "state": "operational"
+          }
+        },
+        {
+          "uuid": "spider-exd-component-uuid",
+          "type": "service",
+          "title": "SPiDER ExD",
+          "description": "이글루코퍼레이션의 XDR 기반 차세대 보안관제 플랫폼 (SIEM)",
+          "props": [
+            {
+              "name": "implementation-point",
+              "value": "internal"
+            },
+            {
+              "name": "vendor",
+              "value": "이글루코퍼레이션"
+            },
+            {
+              "name": "version",
+              "value": "ExD 2024"
+            }
+          ],
+          "status": {
+            "state": "operational"
+          },
+          "responsible-roles": [
+            {
+              "role-id": "system-admin"
+            }
+          ],
+          "remarks": "Component Definition 참조: SPiDER_ExD_Component_Definition.json"
+        },
+        {
+          "uuid": "84a45c61-f1cb-42a7-b77c-53922180ca6e",
+          "type": "software",
+          "title": "로그 수집 에이전트",
+          "description": "전사 시스템에 배포된 로그 수집 에이전트",
+          "props": [
+            {
+              "name": "implementation-point",
+              "value": "internal"
+            }
+          ],
+          "status": {
+            "state": "operational"
+          }
+        },
+        {
+          "uuid": "66540f8c-cfff-4ddd-b96c-658af999f183",
+          "type": "appliance",
+          "title": "보안 장비",
+          "description": "SPiDER ExD와 연동되는 네트워크 및 엔드포인트 보안 장비",
+          "props": [
+            {
+              "name": "implementation-point",
+              "value": "internal"
+            }
+          ],
+          "status": {
+            "state": "operational"
+          }
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "K-RMF Ready 확인 제도 기준선 완전 준수. Component Definition의 29개 보안통제항목을 적용하여 2026-02-23 인증 완료.",
+      "implemented-requirements": [
+        {
+          "uuid": "c840eab7-bba4-4d78-811b-1d9d0110ccde",
+          "control-id": "ac-1",
+          "description": "SPiDER ExD를 통한 AC-1 통제항목 구현. 접근통제 정책 및 절차: SPiDER ExD 플랫폼에 대한 접근통제 정책을 문서화하고, 역할 기반 접근제어(RBAC)를 통해 사용자별 권한을 관리합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ac-1_smt",
+              "uuid": "2594219b-02ff-4b81-81b5-81fd5ef2073b",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "8494585b-be9e-4828-af21-951cf317e178",
+                  "description": "SPiDER ExD 플랫폼에 대한 접근통제 정책을 문서화하고, 역할 기반 접근제어(RBAC)를 통해 사용자별 권한을 관리합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-owner",
+              "party-uuids": [
+                "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-SERVER-01",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "71b5401a-b7b6-4001-932b-dec07d4ddf64",
+          "control-id": "ac-2",
+          "description": "SPiDER ExD를 통한 AC-2 통제항목 구현. 계정 관리: 관리자, 보안 분석가 등 역할별 계정 유형을 정의하고, 계정 생명주기를 관리합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ac-2_smt",
+              "uuid": "3f43aa29-d80f-4281-a702-e18236350859",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "9e2d2253-c48a-45c2-8887-e3c4ad61ee72",
+                  "description": "관리자, 보안 분석가 등 역할별 계정 유형을 정의하고, 계정 생명주기를 관리합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-owner",
+              "party-uuids": [
+                "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-UNIX-05",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-SERVER-02",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "ccb6cfe5-ec85-4e12-9860-356b2cfed82b",
+          "control-id": "ac-3",
+          "description": "SPiDER ExD를 통한 AC-3 통제항목 구현. 접근 시행: 역할 기반 접근제어(RBAC)를 통해 사용자의 역할에 따라 대시보드, 로그 데이터, 시스템 설정 등에 대한 접근을 제한합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ac-3_smt",
+              "uuid": "e75428d5-f461-4a5c-ad1a-ea62e5a85a37",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "d09e927a-97cb-4eaa-b904-5f901c63bc2e",
+                  "description": "역할 기반 접근제어(RBAC)를 통해 사용자의 역할에 따라 대시보드, 로그 데이터, 시스템 설정 등에 대한 접근을 제한합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-owner",
+              "party-uuids": [
+                "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-SERVER-03",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "41b557e8-8ea2-4db2-b625-36560f26c534",
+          "control-id": "at-2",
+          "description": "SPiDER ExD를 통한 AT-2 통제항목 구현. 보안인식 교육훈련: SPiDER ExD 운영 매뉴얼, 관리자 가이드를 제공하며, 제조사는 정기적인 교육 과정 및 기술 지원을 제공합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "at-2_smt",
+              "uuid": "8f291667-3095-49da-b17e-d4ef56b29c83",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "f681379d-32fa-4137-aa27-b8b42d0ab863",
+                  "description": "SPiDER ExD 운영 매뉴얼, 관리자 가이드를 제공하며, 제조사는 정기적인 교육 과정 및 기술 지원을 제공합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "security-officer",
+              "party-uuids": [
+                "b2c3d4e5-f6a7-5b6c-9d8e-2f3a4b5c6d7e"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-WEB-03",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "1b23bfbf-c814-496e-9a9f-7afdc3559fb6",
+          "control-id": "au-1",
+          "description": "SPiDER ExD를 통한 AU-1 통제항목 구현. 감사 및 책임 정책 및 절차: 클러스터 기반 빅데이터 아키텍처를 통해 전사 감사 로그를 수집, 저장, 분석합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "au-1_smt",
+              "uuid": "68d4312f-a0c0-4d48-b1ff-497f28fea93e",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "58e9f3dc-1cd3-493e-b41d-e8ccaf4cb702",
+                  "description": "클러스터 기반 빅데이터 아키텍처를 통해 전사 감사 로그를 수집, 저장, 분석합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-WIN-50",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-UNIX-44",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "0ddef93c-0fc7-448f-89d8-3089716e4237",
+          "control-id": "au-11",
+          "description": "SPiDER ExD를 통한 AU-11 통제항목 구현. 감사 기록 보존: 레플리카 기능으로 데이터를 2개 이상 자동 복제하여 장애 시에도 중단 없이 운영합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "au-11_smt",
+              "uuid": "b26d64f9-4960-4ac7-a355-b89a04ea2d77",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "006180b7-792b-4699-b6b8-d712d98c1b98",
+                  "description": "레플리카 기능으로 데이터를 2개 이상 자동 복제하여 장애 시에도 중단 없이 운영합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-WIN-54",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-UNIX-48",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "9f829709-9b71-4206-8778-84c1332fa575",
+          "control-id": "au-2",
+          "description": "SPiDER ExD를 통한 AU-2 통제항목 구현. 감사 가능 이벤트: 실시간 보안 시스템 로그/이벤트, 웹 모니터링, Windows/UNIX/Linux 서버 로그를 포함한 광범위한 이벤트를 수집하고 정규화합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "au-2_smt",
+              "uuid": "f3395f16-6c07-4fb0-988a-a9770f30db92",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "6ebbfa4b-7df3-477a-bcc6-e532ff7bed7d",
+                  "description": "실시간 보안 시스템 로그/이벤트, 웹 모니터링, Windows/UNIX/Linux 서버 로그를 포함한 광범위한 이벤트를 수집하고 정규화합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-NET-15",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-WIN-51",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-UNIX-45",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "ec7eaf76-d781-44f6-8eeb-a611f02a7045",
+          "control-id": "au-3",
+          "description": "SPiDER ExD를 통한 AU-3 통제항목 구현. 감사 기록의 내용: 데이터 검색 편의성 및 분석 정확성을 강화하여 사용자 정의 파서를 통해 원본로그를 정규화합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "au-3_smt",
+              "uuid": "392af20d-9a3e-4b76-b9b8-7694e6a52a5a",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "f480dc08-f454-442f-880c-fe6690c62756",
+                  "description": "데이터 검색 편의성 및 분석 정확성을 강화하여 사용자 정의 파서를 통해 원본로그를 정규화합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-WIN-52",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-UNIX-46",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "9ed39ee5-1941-4f13-9f22-a674925a7beb",
+          "control-id": "au-6",
+          "description": "SPiDER ExD를 통한 AU-6 통제항목 구현. 감사 기록 검토, 분석 및 보고: AI 기반 고위험 이벤트 우선순위 지정 및 신속한 대응 기능을 통해 보안 담당자의 분석 부담을 낮춥니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "au-6_smt",
+              "uuid": "c1871565-25d4-4028-8ba3-bfac4cdf47a9",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "a6565204-f2b6-4a07-a8a9-6c87de3a30fa",
+                  "description": "AI 기반 고위험 이벤트 우선순위 지정 및 신속한 대응 기능을 통해 보안 담당자의 분석 부담을 낮춥니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-MONITORING-01",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "f71cf52d-b0c3-4fb5-9550-30809a43e15b",
+          "control-id": "au-6.1",
+          "description": "SPiDER ExD를 통한 AU-6.1 통제항목 구현. 자동화된 프로세스 통합: SOAR(보안 운영·위협 대응 자동화) 연계를 통해 자동화된 분석 프로세스를 제공합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "au-6.1_smt",
+              "uuid": "28d419a4-bee8-4a13-b338-274938b7afef",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "418c0523-0eee-4da9-80f5-b0a33e4cfb9e",
+                  "description": "SOAR(보안 운영·위협 대응 자동화) 연계를 통해 자동화된 분석 프로세스를 제공합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-MONITORING-02",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "fcca87f9-aadd-4418-8578-ce9007894e06",
+          "control-id": "au-7",
+          "description": "SPiDER ExD를 통한 AU-7 통제항목 구현. 감사 기록 축소 및 보고서 생성: 실시간 분석 및 탐지, 다양한 검색 및 통계 대시보드 기능을 통해 보안 운영 효율성을 극대화합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "au-7_smt",
+              "uuid": "323882c0-8efb-4fde-953a-69b62508591c",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "9dcbb6d6-eb58-4e94-9299-93d6a4f66332",
+                  "description": "실시간 분석 및 탐지, 다양한 검색 및 통계 대시보드 기능을 통해 보안 운영 효율성을 극대화합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-MONITORING-03",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "c9e4c9aa-558f-41bf-81d2-68c19f8b4289",
+          "control-id": "au-9",
+          "description": "SPiDER ExD를 통한 AU-9 통제항목 구현. 감사 정보의 보호: 클러스터 기반 병렬적 노드 확장 및 분산 저장·검색 기능을 통한 수평적 대용량 확장으로 데이터 무결성을 보장합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "au-9_smt",
+              "uuid": "3fb94b0a-704f-4780-bebb-a3d914716ded",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "b1ca5673-8796-4b35-9c8e-c26f7fd1dc29",
+                  "description": "클러스터 기반 병렬적 노드 확장 및 분산 저장·검색 기능을 통한 수평적 대용량 확장으로 데이터 무결성을 보장합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-WIN-53",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-UNIX-47",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "386ecadb-157c-4237-9487-cd20609f5042",
+          "control-id": "cm-2",
+          "description": "SPiDER ExD를 통한 CM-2 통제항목 구현. 기준 형상: SPiDER ExD의 설정 파일, 정책 규칙, 대시보드 구성 등을 버전 관리하고, 기준 형상으로부터의 변경사항을 추적합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "cm-2_smt",
+              "uuid": "14bfa745-a36d-4f46-a706-e8c9f1741439",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "c1eab81b-112d-4c84-8cff-b2ea8d483e7b",
+                  "description": "SPiDER ExD의 설정 파일, 정책 규칙, 대시보드 구성 등을 버전 관리하고, 기준 형상으로부터의 변경사항을 추적합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-owner",
+              "party-uuids": [
+                "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-SERVER-10",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "464c6b79-24a0-4c07-875f-a12b6909860d",
+          "control-id": "cm-3",
+          "description": "SPiDER ExD를 통한 CM-3 통제항목 구현. 형상 변경 통제: 주요 설정 변경 시 변경 이력을 기록하고, 중요 변경사항은 승인 절차를 거칩니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "cm-3_smt",
+              "uuid": "77d43fa0-c1aa-45ca-ba0f-de7bfde79ee4",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "b5f4fa6f-9752-4dfe-a7ca-358b141c0794",
+                  "description": "주요 설정 변경 시 변경 이력을 기록하고, 중요 변경사항은 승인 절차를 거칩니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-owner",
+              "party-uuids": [
+                "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-SERVER-11",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "ad876630-c465-4283-9a71-c8fc0b7490db",
+          "control-id": "cp-10",
+          "description": "SPiDER ExD를 통한 CP-10 통제항목 구현. 정보시스템 복구 및 재구성: 노드 장애 시 레플리카 데이터를 통해 자동 복구가 가능합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "cp-10_smt",
+              "uuid": "f79b78c8-5715-45e3-91f4-7d163a5ba4a4",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "b7e765f0-b83c-4f8b-a5f1-cd79f3a142f9",
+                  "description": "노드 장애 시 레플리카 데이터를 통해 자동 복구가 가능합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "a7b8c9d0-e1f2-0a1b-2c3d-7e8f9a0b1c2d"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-CLOUD-03",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "800657f8-9e87-4039-a551-c71c76ce664f",
+          "control-id": "cp-9",
+          "description": "SPiDER ExD를 통한 CP-9 통제항목 구현. 정보시스템 백업: 클러스터 기반 레플리카 기능으로 데이터를 자동 복제하여 저장합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "cp-9_smt",
+              "uuid": "e111f93f-f783-4866-9a18-a3b2147da674",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "4651d628-0fc2-4880-8ed7-85cce2391e9a",
+                  "description": "클러스터 기반 레플리카 기능으로 데이터를 자동 복제하여 저장합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "a7b8c9d0-e1f2-0a1b-2c3d-7e8f9a0b1c2d"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-DBMS-05",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "bd676965-2122-4686-9dd9-2b818a3e190d",
+          "control-id": "ia-2",
+          "description": "SPiDER ExD를 통한 IA-2 통제항목 구현. 식별 및 인증: 사용자 ID와 패스워드 기반 인증을 제공하며, SSO(Single Sign-On) 및 다중인증(MFA) 연동을 지원합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ia-2_smt",
+              "uuid": "5498aa64-5580-4928-b75e-b4750840506d",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "2fe4369c-5534-4785-b6a9-3aa681e5f0f3",
+                  "description": "사용자 ID와 패스워드 기반 인증을 제공하며, SSO(Single Sign-On) 및 다중인증(MFA) 연동을 지원합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-owner",
+              "party-uuids": [
+                "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-UNIX-10",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-SERVER-04",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "6ee1ae62-6b49-4224-8db0-7f37baaae9bb",
+          "control-id": "ia-3",
+          "description": "SPiDER ExD를 통한 IA-3 통제항목 구현. 장치 식별 및 인증: 다양한 보안 장비 및 시스템으로부터 로그를 수집하여 장치 활동을 모니터링하고, 비정상 장치 접근을 탐지합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ia-3_smt",
+              "uuid": "5e4718f7-95d3-42b7-8f18-847bd23db524",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "1d763fc8-acd6-4914-afa7-ed0b7fd9d086",
+                  "description": "다양한 보안 장비 및 시스템으로부터 로그를 수집하여 장치 활동을 모니터링하고, 비정상 장치 접근을 탐지합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-owner",
+              "party-uuids": [
+                "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-NET-18",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "670be90d-1e60-4f82-8718-247fd5b436ec",
+          "control-id": "ia-5",
+          "description": "SPiDER ExD를 통한 IA-5 통제항목 구현. 인증자 관리: 패스워드 복잡도 정책을 시행하고, 패스워드는 암호화하여 저장합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ia-5_smt",
+              "uuid": "cfba3077-303d-420a-aa5c-41a703f1e201",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "3168c5fc-80d5-4884-9595-4d2615bf3946",
+                  "description": "패스워드 복잡도 정책을 시행하고, 패스워드는 암호화하여 저장합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-owner",
+              "party-uuids": [
+                "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-CRYPTO-01",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-SERVER-05",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "8157fdfa-f9fc-4a1c-adf9-2824b5555c05",
+          "control-id": "ir-4",
+          "description": "SPiDER ExD를 통한 IR-4 통제항목 구현. 사고 처리: 머신러닝 기반 분석, 사이버 위협 인텔리전스(CTI), MITRE ATT&CK 프레임워크 등을 통해 고도화된 위협을 탐지하고 대응합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ir-4_smt",
+              "uuid": "9b8c880c-a0fc-41bf-a069-8b1eed691d7f",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "aaf963e7-ae31-4435-83da-8eb7c79b6fe3",
+                  "description": "머신러닝 기반 분석, 사이버 위협 인텔리전스(CTI), MITRE ATT&CK 프레임워크 등을 통해 고도화된 위협을 탐지하고 대응합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "security-analyst",
+              "party-uuids": [
+                "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-NET-20",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-MONITORING-01",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "2a196341-ec95-4584-8999-4ab3a681266f",
+          "control-id": "ir-4.1",
+          "description": "SPiDER ExD를 통한 IR-4.1 통제항목 구현. 자동화된 사고 처리 프로세스: SOAR 및 침해대응시스템 연계를 통해 탐지부터 대응까지 보안 워크플로우를 자동화합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ir-4.1_smt",
+              "uuid": "ed69feb8-1cef-44d4-8d4a-dee1df626d75",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "ac80890d-d872-4675-8d2f-675b5bdf3106",
+                  "description": "SOAR 및 침해대응시스템 연계를 통해 탐지부터 대응까지 보안 워크플로우를 자동화합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "security-analyst",
+              "party-uuids": [
+                "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-MONITORING-02",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "818f09f9-7a80-42bf-80fe-79111986d7e2",
+          "control-id": "ir-5",
+          "description": "SPiDER ExD를 통한 IR-5 통제항목 구현. 사고 모니터링: 실시간 대용량 상관분석 및 연관 관계 분석으로 보안 사고를 추적합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ir-5_smt",
+              "uuid": "1d21f105-f548-4e07-9651-828c32bad930",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "af56667a-76f8-4378-8d84-476c50749728",
+                  "description": "실시간 대용량 상관분석 및 연관 관계 분석으로 보안 사고를 추적합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "security-analyst",
+              "party-uuids": [
+                "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-MONITORING-03",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "f7d3e5a4-5e5c-44ce-91e3-bbc405302075",
+          "control-id": "ma-2",
+          "description": "SPiDER ExD를 통한 MA-2 통제항목 구현. 통제된 유지보수: 시스템 업데이트 및 패치는 테스트 후 적용하며, 유지보수 활동에 대한 로그를 기록합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "ma-2_smt",
+              "uuid": "a373c279-df8a-4de0-99dc-f02f264a9517",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "f999940a-757a-4143-b3aa-388baaf53a1d",
+                  "description": "시스템 업데이트 및 패치는 테스트 후 적용하며, 유지보수 활동에 대한 로그를 기록합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "b8c9d0e1-f2a3-1b2c-3d4e-8f9a0b1c2d3e"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-SERVER-15",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "INTERVIEW",
+              "remarks": "INTERVIEW 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-001-seoul-hq",
+              "remarks": "평가 실시 장소: 본사"
+            }
+          ]
+        },
+        {
+          "uuid": "8ed46030-5966-48f0-8e23-b718b68c5086",
+          "control-id": "sc-13",
+          "description": "SPiDER ExD를 통한 SC-13 통제항목 구현. 암호화 보호: 저장 데이터(DB, 백업) 및 전송 데이터에 대해 AES-256, TLS 1.2+ 등 검증된 암호화 알고리즘을 사용합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "sc-13_smt",
+              "uuid": "a834e6e0-99d5-436b-af65-e187450ca677",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "6f16d162-eefd-48f6-8177-fb5343e25264",
+                  "description": "저장 데이터(DB, 백업) 및 전송 데이터에 대해 AES-256, TLS 1.2+ 등 검증된 암호화 알고리즘을 사용합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-DBMS-03",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-CRYPTO-03",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "a27d1fa3-b0df-49ec-9fed-8c7a2f0e1cdf",
+          "control-id": "sc-7",
+          "description": "SPiDER ExD를 통한 SC-7 통제항목 구현. 경계 보호: 다양한 네트워크 및 엔드포인트 보안 장비로부터 실시간 로그를 수집하고 분석하여 네트워크 경계에서의 보안 위협을 탐지합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "sc-7_smt",
+              "uuid": "ed2ff8d9-eaf3-4e48-9642-97852cd9e7cb",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "cadd27a0-4926-463e-89f2-a925f7763bfd",
+                  "description": "다양한 네트워크 및 엔드포인트 보안 장비로부터 실시간 로그를 수집하고 분석하여 네트워크 경계에서의 보안 위협을 탐지합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-NET-11",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-NET-10",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "9086262c-669b-4b84-9bb7-b1924e5c6944",
+          "control-id": "sc-8",
+          "description": "SPiDER ExD를 통한 SC-8 통제항목 구현. 전송 기밀성 및 무결성: TLS 1.2 이상을 사용하여 웹 대시보드 및 API 통신을 암호화합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "sc-8_smt",
+              "uuid": "b051db79-e810-44b4-b3a6-c7bf7fdd2385",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "75b991bb-0502-48f5-b218-811fe7d44a5b",
+                  "description": "TLS 1.2 이상을 사용하여 웹 대시보드 및 API 통신을 암호화합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "system-admin",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-NET-05",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-CRYPTO-02",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "fa0e4288-79cc-458c-b7b4-d5995c6d6ddb",
+          "control-id": "si-4",
+          "description": "SPiDER ExD를 통한 SI-4 통제항목 구현. 시스템 모니터링: 방대한 보안 데이터를 실시간으로 수집하고 분석하여 전사 시스템을 24x7 모니터링합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "si-4_smt",
+              "uuid": "8728ec73-1d37-4de1-91fa-bd42f1bf04d5",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "5c9db372-8f4e-490f-89a8-6c11210feeb2",
+                  "description": "방대한 보안 데이터를 실시간으로 수집하고 분석하여 전사 시스템을 24x7 모니터링합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "security-analyst",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-NET-25",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-WIN-65",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-UNIX-55",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "1300eab8-0d98-4944-b1cc-600b7a73aea2",
+          "control-id": "si-4.2",
+          "description": "SPiDER ExD를 통한 SI-4.2 통제항목 구현. 실시간 자동 탐지: AI 기반 위협 인텔리전스(KLU)를 활용한 실시간 위협 정보를 제공합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "si-4.2_smt",
+              "uuid": "b00c1efb-13e4-46eb-9c77-04db14933fc0",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "a211b376-bb39-49c3-8663-c12eee7567f2",
+                  "description": "AI 기반 위협 인텔리전스(KLU)를 활용한 실시간 위협 정보를 제공합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "security-analyst",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-MONITORING-01",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        },
+        {
+          "uuid": "faa9d545-592c-4bb1-99d9-f99be5424d9f",
+          "control-id": "si-4.5",
+          "description": "SPiDER ExD를 통한 SI-4.5 통제항목 구현. 경보에 대한 시스템 생성: 고급 탐지·조사 기능을 통해 머신러닝 기반 분석, 위협 인텔리전스, MITRE ATT&CK 프레임워크 등 다양한 기법으로 위협을 탐지합니다. (2026-02-15 평가 통과)",
+          "statements": [
+            {
+              "statement-id": "si-4.5_smt",
+              "uuid": "27c15648-ea27-4f7e-8966-3660324741ff",
+              "by-components": [
+                {
+                  "component-uuid": "spider-exd-component-uuid",
+                  "uuid": "c15d9884-3a3b-4143-a867-32f1cd952d40",
+                  "description": "고급 탐지·조사 기능을 통해 머신러닝 기반 분석, 위협 인텔리전스, MITRE ATT&CK 프레임워크 등 다양한 기법으로 위협을 탐지합니다."
+                }
+              ]
+            }
+          ],
+          "responsible-roles": [
+            {
+              "role-id": "security-analyst",
+              "party-uuids": [
+                "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-NET-28",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "k-cci-id",
+              "value": "K-CCI-MONITORING-02",
+              "remarks": "Component Definition과 동기화된 K-CCI 평가 기준"
+            },
+            {
+              "name": "assessment-method",
+              "value": "EXAMINE",
+              "remarks": "EXAMINE 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-method",
+              "value": "TEST",
+              "remarks": "TEST 방법을 통한 통제 평가"
+            },
+            {
+              "name": "assessment-location",
+              "value": "loc-002-datacenter",
+              "remarks": "평가 실시 장소: 데이터센터"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "assessment-status",
+          "value": "completed"
+        },
+        {
+          "name": "assessment-date",
+          "value": "2026-02-15"
+        },
+        {
+          "name": "authorization-date",
+          "value": "2026-02-23"
+        },
+        {
+          "name": "authorization-status",
+          "value": "authorized"
+        },
+        {
+          "name": "executive-status",
+          "value": "K-RMF Ready 인증 완료 - 모든 보안통제 적합"
+        },
+        {
+          "name": "overall-risk-level",
+          "value": "LOW"
+        },
+        {
+          "name": "compliance-percentage",
+          "value": "100%"
+        }
+      ]
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "krmf-catalog-ref",
+          "title": "K-RMF 보안통제항목 Catalog",
+          "rlinks": [
+            {
+              "href": "./OSCAL_K-RMF_Catalog_v1(260214).json",
+              "media-type": "application/oscal.catalog+json"
+            }
+          ]
+        },
+        {
+          "uuid": "krmf-ready-profile-ref",
+          "title": "K-RMF Ready 확인 제도 기준선 프로파일",
+          "rlinks": [
+            {
+              "href": "./K-RMF_Ready_Profile_Final.json",
+              "media-type": "application/oscal.profile+json"
+            }
+          ]
+        },
+        {
+          "uuid": "component-def-ref-001",
+          "title": "SPiDER ExD Component Definition v3.1",
+          "rlinks": [
+            {
+              "href": "./01_SPiDER_ExD_Component_Definition_v3.1.json",
+              "media-type": "application/oscal.component+json"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSCAL Component Definition Viewer v2.0</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .version {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-top: 10px;
+        }
+
+        .upload-section {
+            padding: 30px 40px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .file-input-group {
+            margin-bottom: 20px;
+        }
+
+        .file-input-group label {
+            display: block;
+            font-weight: 600;
+            color: #2d3436;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+
+        input[type="file"]:hover {
+            border-color: #00b894;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 30px 40px;
+            background: #f0f3f7;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .stat-card.system-enabled {
+            border-left: 4px solid #0984e3;
+        }
+
+        .stat-card.solution-inherent {
+            border-left: 4px solid #6c5ce7;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #00b894;
+            margin-bottom: 5px;
+        }
+
+        .stat-value.system-enabled-color {
+            color: #0984e3;
+        }
+
+        .stat-value.solution-inherent-color {
+            color: #6c5ce7;
+        }
+
+        .stat-label {
+            color: #636e72;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .component-info {
+            padding: 30px 40px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .component-title {
+            font-size: 2em;
+            color: #2d3436;
+            margin-bottom: 15px;
+        }
+
+        .component-description {
+            color: #636e72;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .component-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #00b894;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #2d3436;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #636e72;
+            font-size: 0.95em;
+        }
+
+        .bar-chart {
+            padding: 30px 40px;
+            background: white;
+        }
+
+        .chart-title {
+            font-size: 1.5em;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .bar-label {
+            width: 60px;
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 0.9em;
+        }
+
+        .bar-container {
+            flex: 1;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00b894, #00cec9);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: width 0.5s ease;
+        }
+
+        .bar-fill.system-enabled {
+            background: linear-gradient(90deg, #0984e3, #74b9ff);
+        }
+
+        .bar-fill.solution-inherent {
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+        }
+
+        .controls-section {
+            padding: 30px 40px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #2d3436;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #00b894;
+        }
+
+        .section-title.system-enabled {
+            border-bottom-color: #0984e3;
+        }
+
+        .section-title.solution-inherent {
+            border-bottom-color: #6c5ce7;
+        }
+
+        .category-description {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #2d3436;
+            font-size: 0.95em;
+        }
+
+        .family-section {
+            margin-bottom: 30px;
+        }
+
+        .family-header {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .family-header.system-enabled {
+            background: linear-gradient(135deg, #0984e3, #74b9ff);
+        }
+
+        .family-header.solution-inherent {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        }
+
+        .family-header:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,184,148,0.3);
+        }
+
+        .family-badge {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .family-content {
+            padding-left: 20px;
+        }
+
+        .control-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .control-button {
+            background: white;
+            border: 2px solid #00b894;
+            color: #00b894;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .control-button.system-enabled {
+            border-color: #0984e3;
+            color: #0984e3;
+        }
+
+        .control-button.solution-inherent {
+            border-color: #6c5ce7;
+            color: #6c5ce7;
+        }
+
+        .control-button:hover {
+            background: #00b894;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,184,148,0.3);
+        }
+
+        .control-button.system-enabled:hover {
+            background: #0984e3;
+        }
+
+        .control-button.solution-inherent:hover {
+            background: #6c5ce7;
+        }
+
+        .control-button.active {
+            background: #00b894;
+            color: white;
+        }
+
+        .control-button.system-enabled.active {
+            background: #0984e3;
+        }
+
+        .control-button.solution-inherent.active {
+            background: #6c5ce7;
+        }
+
+        .control-detail {
+            display: none;
+            background: white;
+            border: 3px solid #00b894;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 15px 0;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0,184,148,0.15);
+        }
+
+        .control-detail.system-enabled {
+            border-color: #0984e3;
+            box-shadow: 0 4px 12px rgba(9,132,227,0.15);
+        }
+
+        .control-detail.solution-inherent {
+            border-color: #6c5ce7;
+            box-shadow: 0 4px 12px rgba(108,92,231,0.15);
+        }
+
+        .control-detail.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-section-title {
+            font-size: 1.2em;
+            color: #00b894;
+            font-weight: 600;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .detail-section-title.system-enabled {
+            color: #0984e3;
+        }
+
+        .detail-section-title.solution-inherent {
+            color: #6c5ce7;
+        }
+
+        .detail-content {
+            color: #2d3436;
+            line-height: 1.6;
+            padding: 10px 0;
+        }
+
+        .catalog-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #6c5ce7;
+        }
+
+        .catalog-label {
+            font-weight: 600;
+            color: #6c5ce7;
+            margin-bottom: 8px;
+        }
+
+        .kcci-section {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin-top: 15px;
+        }
+
+        .kcci-label {
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .kcci-badge {
+            display: inline-block;
+            background: #ffc107;
+            color: #856404;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin: 5px 5px 5px 0;
+            font-weight: 600;
+        }
+
+        .metadata-table {
+            width: 100%;
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .metadata-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .metadata-table th {
+            background: #e9ecef;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #2d3436;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .metadata-table td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+            color: #495057;
+        }
+
+        .metadata-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error-message {
+            background: #ff7675;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 40px;
+            font-weight: 500;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #636e72;
+            font-size: 1.1em;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0e0e0;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 5px;
+        }
+
+        .tag.provider {
+            background: #00b894;
+            color: white;
+        }
+
+        .tag.customer {
+            background: #6c5ce7;
+            color: white;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .category-badge.system-enabled {
+            background: #e3f2fd;
+            color: #0984e3;
+            border: 2px solid #0984e3;
+        }
+
+        .category-badge.solution-inherent {
+            background: #f3e5f5;
+            color: #6c5ce7;
+            border: 2px solid #6c5ce7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 OSCAL Component Definition Viewer</h1>
+            <div class="version">v2.0 - Enhanced with K-CCI Mapping & Implementation Metadata</div>
+            <p>보안 제품/서비스의 OSCAL Component Definition 및 보안통제항목 구현 내역 검증</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">
+                ✨ 솔루션 자체 구현 통제항목 vs 시스템 지원 통제항목 구분 표시
+            </p>
+        </div>
+
+        <div class="upload-section">
+            <div class="file-input-group">
+                <label for="componentFile">📄 Component Definition JSON 파일 선택:</label>
+                <input type="file" id="componentFile" accept=".json" />
+            </div>
+            <div class="file-input-group">
+                <label for="catalogFile">📚 Catalog JSON 파일 선택 (선택사항):</label>
+                <input type="file" id="catalogFile" accept=".json" />
+            </div>
+            <div class="file-input-group">
+                <label for="kcciFile">🔍 K-CCI Framework JSON 파일 선택 (선택사항):</label>
+                <input type="file" id="kcciFile" accept=".json" />
+            </div>
+        </div>
+
+        <div id="content" class="hidden">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalComponents">0</div>
+                    <div class="stat-label">총 컴포넌트 수</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalControls">0</div>
+                    <div class="stat-label">전체 구현 통제항목</div>
+                </div>
+                <div class="stat-card system-enabled">
+                    <div class="stat-value system-enabled-color" id="systemEnabledControls">0</div>
+                    <div class="stat-label">시스템 지원 통제</div>
+                </div>
+                <div class="stat-card solution-inherent">
+                    <div class="stat-value solution-inherent-color" id="solutionInherentControls">0</div>
+                    <div class="stat-label">솔루션 자체 구현</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalFamilies">0</div>
+                    <div class="stat-label">보안 패밀리 수</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="oscalVersion">-</div>
+                    <div class="stat-label">OSCAL 버전</div>
+                </div>
+            </div>
+
+            <div id="componentInfoSection"></div>
+
+            <div class="bar-chart">
+                <div class="chart-title">📊 패밀리별 구현된 보안통제항목 분포</div>
+                <div id="barChart"></div>
+            </div>
+
+            <div class="controls-section">
+                <h2 class="section-title system-enabled">💡 이 솔루션을 통해 이 시스템이 구현하게 되는 보안통제항목</h2>
+                <div class="category-description">
+                    🎯 <strong>System-Enabled Controls:</strong> 이 솔루션(SPiDER ExD)이 다른 시스템에 제공하는 보안 기능입니다.
+                    예: 로그 수집, 감사, 위협 탐지, 사고 대응, 시스템 모니터링 등
+                </div>
+                <div id="systemEnabledList"></div>
+            </div>
+
+            <div class="controls-section">
+                <h2 class="section-title solution-inherent">🛡️ 이 솔루션 자체가 해당되어 구현한 보안통제항목</h2>
+                <div class="category-description">
+                    🔒 <strong>Solution-Inherent Controls:</strong> 이 솔루션(SPiDER ExD) 제품 자체의 보안 구현입니다.
+                    예: 접근통제, 인증, 암호화, 형상관리, 백업/복구 등
+                </div>
+                <div id="solutionInherentList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let componentData = null;
+        let catalogData = null;
+        let kcciData = null;
+        let allControls = [];
+
+        document.getElementById('componentFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        componentData = JSON.parse(event.target.result);
+                        if (componentData && componentData['component-definition']) {
+                            displayContent();
+                        } else {
+                            alert('유효하지 않은 Component Definition 파일입니다.');
+                        }
+                    } catch (error) {
+                        alert('JSON 파일 파싱 오류: ' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        document.getElementById('catalogFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        catalogData = JSON.parse(event.target.result);
+                        if (catalogData && catalogData.catalog) {
+                            console.log('Catalog loaded successfully');
+                            if (componentData) {
+                                displayContent();
+                            }
+                        } else {
+                            alert('유효하지 않은 Catalog 파일입니다.');
+                        }
+                    } catch (error) {
+                        alert('Catalog JSON 파일 파싱 오류: ' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        document.getElementById('kcciFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        kcciData = JSON.parse(event.target.result);
+                        if (kcciData && kcciData['k-cci-framework']) {
+                            console.log('K-CCI Framework loaded successfully');
+                            if (componentData) {
+                                displayContent();
+                            }
+                        } else {
+                            alert('유효하지 않은 K-CCI 파일입니다.');
+                        }
+                    } catch (error) {
+                        alert('K-CCI JSON 파일 파싱 오류: ' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        function getControlCategory(props) {
+            if (!props) return 'unknown';
+            const categoryProp = props.find(p => p.name === 'control-category');
+            return categoryProp ? categoryProp.value : 'unknown';
+        }
+
+        function getKCCIIds(props) {
+            if (!props) return [];
+            return props.filter(p => p.name === 'k-cci-id').map(p => p.value);
+        }
+
+        function getImplementationMetadata(props) {
+            if (!props) return {};
+            const metadata = {};
+            const metadataFields = [
+                'implementation-datetime',
+                'implementation-location',
+                'implementation-department',
+                'implementation-contact',
+                'implementation-contact-email',
+                'implementation-history'
+            ];
+
+            metadataFields.forEach(field => {
+                const prop = props.find(p => p.name === field);
+                if (prop) {
+                    metadata[field] = prop.value;
+                }
+            });
+
+            return metadata;
+        }
+
+        function getKCCIDetails(kcciId) {
+            if (!kcciData || !kcciData['k-cci-framework']) return null;
+
+            const categories = kcciData['k-cci-framework']['kcci-categories'] || [];
+            for (const category of categories) {
+                if (category.items) {
+                    const item = category.items.find(i => i.item_id === kcciId);
+                    if (item) {
+                        return {
+                            id: item.item_id,
+                            name: item.item_name,
+                            category: category.category_id,
+                            severity: item.severity || '-'
+                        };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function sortControlIds(controlIds) {
+            return controlIds.sort((a, b) => {
+                const partsA = a.split('-').map((p, i) => i === 0 ? p : parseInt(p) || 0);
+                const partsB = b.split('-').map((p, i) => i === 0 ? p : parseInt(p) || 0);
+
+                if (partsA[0] !== partsB[0]) {
+                    return partsA[0].localeCompare(partsB[0]);
+                }
+
+                for (let i = 1; i < Math.max(partsA.length, partsB.length); i++) {
+                    const numA = partsA[i] || 0;
+                    const numB = partsB[i] || 0;
+                    if (numA !== numB) {
+                        return numA - numB;
+                    }
+                }
+
+                return 0;
+            });
+        }
+
+        function displayContent() {
+            const compDef = componentData['component-definition'];
+            const metadata = compDef.metadata;
+            const components = compDef.components || [];
+
+            // Update stats
+            document.getElementById('totalComponents').textContent = components.length;
+            document.getElementById('oscalVersion').textContent = metadata['oscal-version'] || '-';
+
+            // Collect all implemented controls with categorization
+            allControls = [];
+            let systemEnabledCount = 0;
+            let solutionInherentCount = 0;
+
+            components.forEach(component => {
+                if (component['control-implementations']) {
+                    component['control-implementations'].forEach(impl => {
+                        if (impl['implemented-requirements']) {
+                            impl['implemented-requirements'].forEach(req => {
+                                const category = getControlCategory(req.props);
+                                const control = {
+                                    controlId: req['control-id'],
+                                    componentTitle: component.title,
+                                    componentUuid: component.uuid,
+                                    description: req.description,
+                                    statements: req.statements || [],
+                                    responsibleRoles: req['responsible-roles'] || [],
+                                    category: category,
+                                    kcciIds: getKCCIIds(req.props),
+                                    metadata: getImplementationMetadata(req.props)
+                                };
+                                allControls.push(control);
+
+                                if (category === 'system-enabled') {
+                                    systemEnabledCount++;
+                                } else if (category === 'solution-inherent') {
+                                    solutionInherentCount++;
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+
+            const uniqueControlIds = [...new Set(allControls.map(c => c.controlId))];
+            const families = new Set(uniqueControlIds.map(c => c.split('-')[0]));
+
+            document.getElementById('totalControls').textContent = uniqueControlIds.length;
+            document.getElementById('systemEnabledControls').textContent = systemEnabledCount;
+            document.getElementById('solutionInherentControls').textContent = solutionInherentCount;
+            document.getElementById('totalFamilies').textContent = families.size;
+
+            // Display component info
+            displayComponentInfo(components);
+
+            // Display bar chart
+            displayBarChart();
+
+            // Display controls lists (separated by category)
+            displayControlsList('system-enabled', 'systemEnabledList');
+            displayControlsList('solution-inherent', 'solutionInherentList');
+
+            document.getElementById('content').classList.remove('hidden');
+        }
+
+        function displayComponentInfo(components) {
+            const container = document.getElementById('componentInfoSection');
+            container.innerHTML = '';
+
+            components.forEach(component => {
+                const compDiv = document.createElement('div');
+                compDiv.className = 'component-info';
+
+                const provider = componentData['component-definition'].metadata.parties?.find(p => p.type === 'organization');
+
+                compDiv.innerHTML = `
+                    <h2 class="component-title">${component.title}</h2>
+                    <div class="component-description">${component.description || ''}</div>
+                    <div class="component-details">
+                        <div class="detail-item">
+                            <div class="detail-label">제품 유형</div>
+                            <div class="detail-value">${component.type || '-'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">목적</div>
+                            <div class="detail-value">${component.purpose || '-'}</div>
+                        </div>
+                        ${provider ? `
+                        <div class="detail-item">
+                            <div class="detail-label">제조사</div>
+                            <div class="detail-value">${provider.name}</div>
+                        </div>
+                        ` : ''}
+                        <div class="detail-item">
+                            <div class="detail-label">UUID</div>
+                            <div class="detail-value" style="font-size: 0.8em; word-break: break-all;">${component.uuid}</div>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(compDiv);
+            });
+        }
+
+        function displayBarChart() {
+            const systemEnabledControls = allControls.filter(c => c.category === 'system-enabled');
+            const solutionInherentControls = allControls.filter(c => c.category === 'solution-inherent');
+
+            const systemEnabledByFamily = {};
+            const solutionInherentByFamily = {};
+
+            systemEnabledControls.forEach(control => {
+                const family = control.controlId.split('-')[0].toUpperCase();
+                systemEnabledByFamily[family] = (systemEnabledByFamily[family] || 0) + 1;
+            });
+
+            solutionInherentControls.forEach(control => {
+                const family = control.controlId.split('-')[0].toUpperCase();
+                solutionInherentByFamily[family] = (solutionInherentByFamily[family] || 0) + 1;
+            });
+
+            const allFamilies = [...new Set([...Object.keys(systemEnabledByFamily), ...Object.keys(solutionInherentByFamily)])].sort();
+            const maxCount = Math.max(
+                ...Object.values(systemEnabledByFamily),
+                ...Object.values(solutionInherentByFamily),
+                1
+            );
+
+            let chartHtml = '';
+
+            if (Object.keys(systemEnabledByFamily).length > 0) {
+                chartHtml += '<div style="margin-bottom: 30px;"><h3 style="color: #0984e3; margin-bottom: 15px;">시스템 지원 통제항목</h3>';
+                chartHtml += Object.keys(systemEnabledByFamily).sort().map(family => {
+                    const count = systemEnabledByFamily[family];
+                    const percentage = (count / maxCount * 100).toFixed(1);
+                    return `
+                        <div class="bar-item">
+                            <div class="bar-label">${family}</div>
+                            <div class="bar-container">
+                                <div class="bar-fill system-enabled" style="width: ${percentage}%">${count}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                chartHtml += '</div>';
+            }
+
+            if (Object.keys(solutionInherentByFamily).length > 0) {
+                chartHtml += '<div><h3 style="color: #6c5ce7; margin-bottom: 15px;">솔루션 자체 구현 통제항목</h3>';
+                chartHtml += Object.keys(solutionInherentByFamily).sort().map(family => {
+                    const count = solutionInherentByFamily[family];
+                    const percentage = (count / maxCount * 100).toFixed(1);
+                    return `
+                        <div class="bar-item">
+                            <div class="bar-label">${family}</div>
+                            <div class="bar-container">
+                                <div class="bar-fill solution-inherent" style="width: ${percentage}%">${count}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                chartHtml += '</div>';
+            }
+
+            document.getElementById('barChart').innerHTML = chartHtml;
+        }
+
+        function displayControlsList(category, containerId) {
+            const filteredControls = allControls.filter(c => c.category === category);
+            const controlsByFamily = {};
+
+            filteredControls.forEach(control => {
+                const family = control.controlId.split('-')[0].toUpperCase();
+                if (!controlsByFamily[family]) {
+                    controlsByFamily[family] = [];
+                }
+                controlsByFamily[family].push(control);
+            });
+
+            const familyNames = {
+                'AC': '접근통제', 'AT': '보안인식 교육훈련', 'AU': '감사 및 책임',
+                'CM': '형상관리', 'CP': '비상계획', 'CR': '암호관리',
+                'IA': '식별 및 인증', 'IR': '사고대응', 'MA': '유지보수',
+                'MP': '매체보호', 'PA': '보안계획 및 평가', 'PE': '시설보호',
+                'PS': '인원보안', 'SA': '시스템획득', 'SC': '시스템통신보호',
+                'SI': '시스템정보무결성', 'SM': '공급망관리'
+            };
+
+            const listHtml = Object.keys(controlsByFamily).sort().map(family => {
+                const controls = controlsByFamily[family];
+                const sortedControlIds = sortControlIds([...new Set(controls.map(c => c.controlId))]);
+
+                return `
+                    <div class="family-section">
+                        <div class="family-header ${category}" onclick="toggleFamily('${category}-${family}')">
+                            <span>${family} - ${familyNames[family] || family}</span>
+                            <span class="family-badge">${sortedControlIds.length}개</span>
+                        </div>
+                        <div class="family-content" id="family-${category}-${family}" style="display: none;">
+                            <div class="control-items">
+                                ${sortedControlIds.map(controlId => `
+                                    <button class="control-button ${category}" onclick="toggleControlDetail('${controlId}', '${category}')">${controlId}</button>
+                                `).join('')}
+                            </div>
+                            <div class="control-detail ${category}" id="detail-${category}-${family}"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById(containerId).innerHTML = listHtml;
+        }
+
+        function toggleFamily(familyId) {
+            const familyContent = document.getElementById(`family-${familyId}`);
+            if (familyContent.style.display === 'none') {
+                familyContent.style.display = 'block';
+            } else {
+                familyContent.style.display = 'none';
+            }
+        }
+
+        function toggleControlDetail(controlId, category) {
+            const family = controlId.split('-')[0].toUpperCase();
+            const detailDiv = document.getElementById(`detail-${category}-${family}`);
+
+            const controlInfo = allControls.filter(c => c.controlId === controlId && c.category === category);
+
+            if (detailDiv.classList.contains('active') && detailDiv.dataset.currentControl === controlId) {
+                detailDiv.classList.remove('active');
+                detailDiv.dataset.currentControl = '';
+                return;
+            }
+
+            const categoryLabel = category === 'system-enabled' ? '시스템 지원 통제' : '솔루션 자체 구현';
+            let html = `
+                <div class="category-badge ${category}">${categoryLabel}</div>
+                <div class="detail-section">
+                    <div class="detail-section-title ${category}">🎯 통제항목: ${controlId.toUpperCase()}</div>
+            `;
+
+            controlInfo.forEach(info => {
+                html += `
+                    <div class="detail-section" style="border-left: 4px solid ${category === 'system-enabled' ? '#0984e3' : '#6c5ce7'}; padding-left: 15px; margin: 15px 0;">
+                        <div style="font-weight: 600; color: ${category === 'system-enabled' ? '#0984e3' : '#6c5ce7'}; margin-bottom: 10px;">
+                            컴포넌트: ${info.componentTitle}
+                        </div>
+                        <div class="detail-content">
+                            <strong>구현 설명:</strong><br/>
+                            ${info.description || '설명 없음'}
+                        </div>
+                        ${info.statements && info.statements.length > 0 ? `
+                            <div class="detail-content">
+                                <strong>구현 명세:</strong><br/>
+                                ${info.statements.map(stmt => `
+                                    <div style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 6px;">
+                                        ${stmt.description || ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        ${info.responsibleRoles && info.responsibleRoles.length > 0 ? `
+                            <div class="detail-content">
+                                <strong>책임 역할:</strong><br/>
+                                ${info.responsibleRoles.map(role => `
+                                    <span class="tag ${role['role-id']}">${role['role-id']}</span>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                `;
+
+                // K-CCI Section
+                if (info.kcciIds && info.kcciIds.length > 0) {
+                    html += `
+                        <div class="kcci-section">
+                            <div class="kcci-label">🔍 K-CCI 매핑 (${info.kcciIds.length}개)</div>
+                            <div>
+                                ${info.kcciIds.map(kcciId => {
+                                    const kcciDetail = getKCCIDetails(kcciId);
+                                    if (kcciDetail) {
+                                        return `<span class="kcci-badge" title="${kcciDetail.name}">${kcciId}</span>`;
+                                    } else {
+                                        return `<span class="kcci-badge">${kcciId}</span>`;
+                                    }
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Implementation Metadata Table
+                if (info.metadata && Object.keys(info.metadata).length > 0) {
+                    html += `
+                        <div class="metadata-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th colspan="2">📋 구현 상세 정보</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+
+                    const metadataLabels = {
+                        'implementation-datetime': '구현일시',
+                        'implementation-location': '구현장소',
+                        'implementation-department': '담당부서',
+                        'implementation-contact': '담당자',
+                        'implementation-contact-email': '연락처',
+                        'implementation-history': '구현이력'
+                    };
+
+                    Object.entries(info.metadata).forEach(([key, value]) => {
+                        const label = metadataLabels[key] || key;
+                        let displayValue = value;
+
+                        if (key === 'implementation-datetime') {
+                            const date = new Date(value);
+                            displayValue = date.toLocaleString('ko-KR');
+                        } else if (key === 'implementation-history') {
+                            displayValue = value.split('\n').join('<br/>');
+                        }
+
+                        html += `
+                            <tr>
+                                <th style="width: 30%;">${label}</th>
+                                <td>${displayValue}</td>
+                            </tr>
+                        `;
+                    });
+
+                    html += `
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+
+                html += `</div>`;
+            });
+
+            // Add catalog info if available
+            if (catalogData) {
+                const catalogControl = findControlInCatalog(controlId);
+                if (catalogControl) {
+                    html += `
+                        <div class="catalog-info">
+                            <div class="catalog-label">📚 K-RMF Catalog 정보</div>
+                            <div class="detail-content">
+                                <strong>통제항목 제목:</strong> ${catalogControl.title || '-'}<br/>
+                                ${catalogControl.statement ? `<strong>명세:</strong> ${catalogControl.statement}<br/>` : ''}
+                                ${catalogControl.discussion ? `<strong>설명:</strong> ${catalogControl.discussion}<br/>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            html += `</div>`;
+
+            detailDiv.innerHTML = html;
+            detailDiv.classList.add('active');
+            detailDiv.dataset.currentControl = controlId;
+        }
+
+        function findControlInCatalog(controlId) {
+            if (!catalogData || !catalogData.catalog || !catalogData.catalog.groups) {
+                return null;
+            }
+
+            for (const group of catalogData.catalog.groups) {
+                const control = findControlRecursive(group.controls, controlId);
+                if (control) {
+                    return {
+                        title: control.title,
+                        statement: control.parts?.find(p => p.name === 'statement')?.prose || '',
+                        discussion: control.parts?.find(p => p.name === 'discussion')?.prose || ''
+                    };
+                }
+            }
+            return null;
+        }
+
+        function findControlRecursive(controls, controlId) {
+            if (!controls) return null;
+
+            for (const control of controls) {
+                if (control.id === controlId) {
+                    return control;
+                }
+                if (control.controls) {
+                    const found = findControlRecursive(control.controls, controlId);
+                    if (found) return found;
+                }
+            }
+            return null;
+        }
+    </script>
+</body>
+</html>

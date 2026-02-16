@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI를 활용한 OSCAL 기반의 K-RMF CaC 구현 실험 보고</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            border-bottom: 3px solid #00d4ff;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            margin-bottom: 0.5rem;
+        }
+
+        .cac-explanation {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 3px solid #00d4ff;
+            padding: 0.5rem 1rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #a0d4ff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #00d4ff;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            color: #00ff88;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .oscal-definition {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 6px;
+            border-left: 4px solid #00d4ff;
+            margin-bottom: 1.5rem;
+        }
+
+        .oscal-definition p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .oscal-definition p:last-child {
+            margin-bottom: 0;
+        }
+
+        .viewers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .viewer-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 255, 136, 0.05) 100%);
+            border: 1px solid #00d4ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .viewer-card:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 255, 136, 0.1) 100%);
+            border-color: #00ff88;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 212, 255, 0.2);
+        }
+
+        .viewer-card .layer-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.6rem;
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            border-radius: 3px;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .viewer-card h3 {
+            color: #00ff88;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .viewer-card p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .viewer-card .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #00ff88);
+            color: #0a0e27;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .viewer-card .button:hover {
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .doc-card {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid #00d4ff;
+            padding: 1rem;
+            border-radius: 6px;
+        }
+
+        .doc-card .title {
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 0.3rem;
+        }
+
+        .doc-card .desc {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid #333;
+            padding: 2rem;
+            text-align: center;
+            color: #808080;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🔐 AI를 활용한 OSCAL 기반의 K-RMF CaC 구현 실험 보고</h1>
+            <p class="subtitle">SPiDER ExD Security Assessment & Compliance as Code Implementation</p>
+            <div class="cac-explanation">
+                <strong>CaC (Compliance as Code)</strong>: 준수 정책, 평가 기준, 개선 사항을 기계가 읽을 수 있는 JSON/HTML 형식으로 코드화하여 자동화된 검증과 추적을 가능하게 하는 접근 방식
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- OSCAL 개념 -->
+        <section>
+            <h2>🔐 OSCAL이란 무엇인가? (Open Security Controls Assessment Language)</h2>
+
+            <div class="oscal-definition">
+                <p>
+                    <strong>OSCAL</strong>은 미국 NIST(국립표준기술연구소)가 개발한 <strong>국제 표준</strong>으로, 보안 평가와 준수 활동을 <strong>자동화 가능한 형식</strong>으로 기록하는 언어입니다.
+                </p>
+                <p>
+                    전통적인 보안 평가는 PDF 보고서로 끝났지만, OSCAL은 평가 데이터를 <strong>기계가 읽을 수 있는 JSON 형식</strong>으로 기록하여, 지속적인 모니터링, 자동 검증, 추적 관리가 가능합니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- Viewers and Navigation -->
+        <section>
+            <h2>📚 상호작용형 문서 뷰어 (Interactive Document Viewers)</h2>
+            <p style="margin-bottom: 1.5rem; color: #b0b0b0;">각 OSCAL 계층의 문서를 검증하고 상세 정보를 확인하세요.</p>
+
+            <div class="viewers-grid">
+                <div class="viewer-card">
+                    <div class="layer-badge">Layer 1 | Control</div>
+                    <h3>📋 OSCAL Catalog Viewer</h3>
+                    <p>764개의 K-RMF 통제 정의를 NIST 공식 OSCAL Viewer에서 검색하고 상세 정보를 확인합니다.</p>
+                    <a href="https://viewer.oscal.io" class="button" target="_blank">열기</a>
+                </div>
+
+                <div class="viewer-card">
+                    <div class="layer-badge">Layer 2 | Implementation</div>
+                    <h3>🔧 Component Definition Viewer</h3>
+                    <p>SPiDER ExD의 29개 구현된 통제와 시스템 기능의 매핑을 확인합니다.</p>
+                    <a href="Viewers_and_Dashboards/OSCAL_Component_Definition_Viewer.html" class="button" target="_blank">열기</a>
+                </div>
+
+                <div class="viewer-card">
+                    <div class="layer-badge">Layer 2 | Implementation</div>
+                    <h3>📊 Profile Viewer</h3>
+                    <p>K-RMF Ready Profile의 445개 선택된 통제를 확인합니다.</p>
+                    <a href="Viewers_and_Dashboards/OSCAL_Profile_Viewer.html" class="button" target="_blank">열기</a>
+                </div>
+
+                <div class="viewer-card">
+                    <div class="layer-badge">Layer 2 | Implementation</div>
+                    <h3>🛡️ SSP Viewer</h3>
+                    <p>시스템 보안 계획을 확인합니다.</p>
+                    <a href="Viewers_and_Dashboards/OSCAL_SSP_Viewer.html" class="button" target="_blank">열기</a>
+                </div>
+
+                <div class="viewer-card">
+                    <div class="layer-badge">Layer 2 | Implementation</div>
+                    <h3>📋 Assessment Plan Viewer</h3>
+                    <p>평가 계획을 확인합니다.</p>
+                    <a href="Viewers_and_Dashboards/OSCAL_Assessment_Plan_Viewer.html" class="button" target="_blank">열기</a>
+                </div>
+
+                <div class="viewer-card">
+                    <div class="layer-badge">Layer 3 | Assessment</div>
+                    <h3>📋 K-CCI Framework Viewer</h3>
+                    <p>K-CCI 평가 기준을 도메인별로 검색 및 확인합니다.</p>
+                    <a href="Viewers_and_Dashboards/K-CCI_Framework_Viewer.html" class="button" target="_blank">열기</a>
+                </div>
+
+                <div class="viewer-card">
+                    <div class="layer-badge">Layer 3 & 4 | Assessment & Authorization</div>
+                    <h3>📈 실험결과 Dashboard</h3>
+                    <p>Spider ExD의 K-RMF OSCAL 적용 실험 결과</p>
+                    <a href="Viewers_and_Dashboards/K-RMF_Control_Center_Dashboard.html" class="button" target="_blank">열기</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documentation Links -->
+        <section>
+            <h2>📚 참고 문서 (Reference Documents)</h2>
+            <p style="margin-bottom: 1.5rem; color: #b0b0b0;">본 프로젝트에서 참고한 국제 표준, 국내 표준 및 제품 소개 자료</p>
+
+            <div class="doc-grid">
+                <div class="doc-card" onclick="window.open('Reference_Documents/SPiDER_ExD_Introduction.html', '_blank')" style="cursor: pointer; border-color: #2ed573;">
+                    <div class="title" style="color: #2ed573;">🕷️ SPiDER ExD 제품 소개 (웹)</div>
+                    <div class="desc">XDR 기반 차세대 SIEM 플랫폼 - 핵심 기능, 아키텍처, K-RMF 준수 현황</div>
+                </div>
+
+                <div class="doc-card" onclick="window.open('Reference_Documents/SPiDERExD(KR).pdf', '_blank')" style="cursor: pointer; border-color: #2ed573;">
+                    <div class="title" style="color: #2ed573;">🕷️ SPiDER ExD 제품 소개 (PDF)</div>
+                    <div class="desc">SPiDER ExD 공식 제품 소개서 - 이글루코퍼레이션</div>
+                </div>
+
+                <div class="doc-card" onclick="window.open('https://pages.nist.gov/OSCAL/', '_blank')" style="cursor: pointer;">
+                    <div class="title">OSCAL v1.1.2</div>
+                    <div class="desc">미국 NIST의 Open Security Controls Assessment Language 국제 표준</div>
+                </div>
+
+                <div class="doc-card" onclick="window.open('Reference_Documents/보안통제항목 목록서(대외 공개용)(수정).pdf', '_blank')" style="cursor: pointer;">
+                    <div class="title">K-RMF 보안통제항목</div>
+                    <div class="desc">Korea Risk Management Framework - 한국 표준 기반 통제 프레임워크 목록서</div>
+                </div>
+
+                <div class="doc-card" onclick="window.open('Reference_Documents/주요정보통신기반시설_기술적_취약점_분석_평가_방법_상세가이드.pdf', '_blank')" style="cursor: pointer;">
+                    <div class="title">KISA 기술적 평가 가이드</div>
+                    <div class="desc">한국인터넷진흥원 상세가이드 - K-CCI 144개 항목 기반</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>SPiDER ExD Security Assessment & Compliance as Code Implementation</strong></p>
+            <p>OSCAL 4계층 완전 구현 | K-RMF 기반 국내표준 준수 | Compliance as Code 달성</p>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">Generated with OSCAL K-RMF Skill | Version 1.0 | 2026-02</p>
+        </div>
+    </footer>
+</body>
+</html>

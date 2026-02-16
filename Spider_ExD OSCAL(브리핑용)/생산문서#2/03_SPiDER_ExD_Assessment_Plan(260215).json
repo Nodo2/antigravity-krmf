@@ -1,0 +1,1420 @@
+{
+  "assessment-plan": {
+    "uuid": "d8f5e2c7-1a3b-4c5d-9e7f-2b4a8c6d9f1e",
+    "metadata": {
+      "title": "SPiDER ExD 시스템 평가 계획서 (Assessment Plan)",
+      "last-modified": "2026-02-15T10:00:00+09:00",
+      "version": "1.0.0",
+      "oscal-version": "1.1.2",
+      "published": "2026-02-15T10:00:00+09:00",
+      "remarks": "K-RMF Ready 확인 제도 기준선 준수 평가를 위한 평가 계획. KISA 주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드 기반.",
+      "roles": [
+        {
+          "id": "assessment-lead",
+          "title": "평가 책임자",
+          "description": "평가 전체를 총괄하고 최종 평가 결과를 승인하는 역할"
+        },
+        {
+          "id": "assessor",
+          "title": "평가 담당자",
+          "description": "실제 평가 활동을 수행하고 증적을 수집하는 역할"
+        },
+        {
+          "id": "technical-assessor",
+          "title": "기술 평가자",
+          "description": "기술적 점검 및 취약점 분석을 수행하는 역할"
+        },
+        {
+          "id": "system-representative",
+          "title": "시스템 담당자",
+          "description": "평가 대상 시스템의 정보를 제공하고 평가에 협조하는 역할"
+        },
+        {
+          "id": "information-provider",
+          "title": "정보 제공자",
+          "description": "시스템 관련 문서와 정보를 제공하는 역할"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "b2c3d4e5-f6a7-5b6c-9d8e-2f3a4b5c6d7e",
+          "type": "person",
+          "name": "김보안",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "보안평가팀장 (Team Lead)"
+            },
+            {
+              "name": "role",
+              "value": "Assessment Lead"
+            },
+            {
+              "name": "department",
+              "value": "보안평가팀 (Security Assessment Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "SEC-ASSESS"
+            },
+            {
+              "name": "division",
+              "value": "보안컨설팅사업부"
+            },
+            {
+              "name": "email",
+              "value": "bosec.kim@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-2-3452-8201"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CISSP, CEH, CISM"
+            }
+          ]
+        },
+        {
+          "uuid": "c3d4e5f6-a7b8-6c7d-0e9f-3a4b5c6d7e8f",
+          "type": "person",
+          "name": "이평가",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "수석 보안평가 전문가 (Senior Security Assessor)"
+            },
+            {
+              "name": "role",
+              "value": "Lead Assessor"
+            },
+            {
+              "name": "department",
+              "value": "보안평가팀 (Security Assessment Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "SEC-ASSESS"
+            },
+            {
+              "name": "division",
+              "value": "보안컨설팅사업부"
+            },
+            {
+              "name": "email",
+              "value": "pyeongga.lee@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-2345-6789"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CISSP, CEH, GIAC"
+            }
+          ]
+        },
+        {
+          "uuid": "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b",
+          "type": "person",
+          "name": "최개발",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "SPiDER ExD 개발팀장 (Development Director)"
+            },
+            {
+              "name": "role",
+              "value": "Development Owner"
+            },
+            {
+              "name": "department",
+              "value": "제품개발팀 (Product Development Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "PRD-DEV"
+            },
+            {
+              "name": "division",
+              "value": "보안솔루션사업부"
+            },
+            {
+              "name": "email",
+              "value": "dev.choi@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-1234-5678"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "OIDP, SCJP"
+            }
+          ]
+        },
+        {
+          "uuid": "f6a7b8c9-d0e1-9f0a-1b2c-6d7e8f9a0b1c",
+          "type": "person",
+          "name": "박기술",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "기술 평가 전문가 (Technical Assessment Specialist)"
+            },
+            {
+              "name": "role",
+              "value": "Technical Assessor"
+            },
+            {
+              "name": "department",
+              "value": "제품개발팀 (Product Development Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "PRD-DEV"
+            },
+            {
+              "name": "division",
+              "value": "보안솔루션사업부"
+            },
+            {
+              "name": "email",
+              "value": "gisul.park@igloosec.com"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-3456-7890"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "OSCP, GPEN"
+            }
+          ]
+        },
+        {
+          "uuid": "a7b8c9d0-e1f2-0a1b-2c3d-7e8f9a0b1c2d",
+          "type": "person",
+          "name": "장운영",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "운영팀장 (Operations Manager)"
+            },
+            {
+              "name": "role",
+              "value": "Operations Manager"
+            },
+            {
+              "name": "department",
+              "value": "운영팀 (Operations Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "OPS"
+            },
+            {
+              "name": "division",
+              "value": "운영사업부"
+            },
+            {
+              "name": "email",
+              "value": "jang.ops@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-4567-8901"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "ITIL, PMP"
+            }
+          ]
+        },
+        {
+          "uuid": "b8c9d0e1-f2a3-1b2c-3d4e-8f9a0b1c2d3e",
+          "type": "person",
+          "name": "윤지원",
+          "props": [
+            {
+              "name": "job-title",
+              "value": "시니어 기술지원 엔지니어 (Senior Technical Support Engineer)"
+            },
+            {
+              "name": "role",
+              "value": "Technical Support"
+            },
+            {
+              "name": "department",
+              "value": "기술지원팀 (Technical Support Team)"
+            },
+            {
+              "name": "dept-id",
+              "value": "TECH-SUP"
+            },
+            {
+              "name": "division",
+              "value": "기술지원사업부"
+            },
+            {
+              "name": "email",
+              "value": "yoon.support@igloo.co.kr"
+            },
+            {
+              "name": "phone",
+              "value": "+82-10-5678-9012"
+            },
+            {
+              "name": "organization",
+              "value": "이글루코퍼레이션 (Igloosec Corp.)"
+            },
+            {
+              "name": "credentials",
+              "value": "CCNA, CCNP"
+            }
+          ]
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "assessment-lead",
+          "party-uuids": [
+            "b2c3d4e5-f6a7-5b6c-9d8e-2f3a4b5c6d7e"
+          ]
+        },
+        {
+          "role-id": "assessor",
+          "party-uuids": [
+            "c3d4e5f6-a7b8-6c7d-8e9f-3a4b5c6d7e8f"
+          ]
+        },
+        {
+          "role-id": "technical-assessor",
+          "party-uuids": [
+            "d4e5f6a7-b8c9-7d8e-9f0a-4b5c6d7e8f9a"
+          ]
+        },
+        {
+          "role-id": "system-representative",
+          "party-uuids": [
+            "e5f6a7b8-c9d0-8e9f-0a1b-5c6d7e8f9a0b"
+          ]
+        }
+      ]
+    },
+    "import-ssp": {
+      "href": "#ssp-reference",
+      "remarks": "보안관제센터 시스템 보안 계획서 (SSP)를 기반으로 평가 수행"
+    },
+    "local-definitions": {
+      "objectives-and-methods": [
+        {
+          "control-id": "ac-1",
+          "description": "접근통제 정책 및 절차의 문서화 및 이행 여부 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "INTERVIEW"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "SPiDER ExD의 RBAC 정책 문서가 존재하고, 실제 구현과 일치하는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2",
+          "description": "계정 관리 정책 및 절차의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "INTERVIEW"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "계정 생성, 권한 부여, 비활성화 프로세스가 정책에 따라 운영되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "ac-3",
+          "description": "접근 통제 메커니즘의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "역할별로 허용된 기능에만 접근 가능하고, 권한 없는 접근이 차단되는지 테스트"
+            }
+          ]
+        },
+        {
+          "control-id": "at-2",
+          "description": "보안 교육 프로그램의 존재 및 실효성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "INTERVIEW"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "SPiDER ExD 운영자 대상 교육 자료 및 교육 이력 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "au-1",
+          "description": "감사 및 책임 추적성 정책의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "로그 수집 범위, 보존 기간, 검토 절차가 정책에 명시되고 이행되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "au-2",
+          "description": "감사 가능 이벤트 정의의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "SPiDER ExD가 수집하는 이벤트 유형이 보안 요구사항을 충족하는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "au-3",
+          "description": "감사 기록 내용의 충분성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "로그에 이벤트 유형, 발생 시각, 출처, 결과 등 필수 정보가 포함되어 있는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "au-6",
+          "description": "감사 기록 검토 및 분석 프로세스의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "INTERVIEW"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "AI 기반 이벤트 분석 기능이 실제 위협을 효과적으로 탐지하는지 검증"
+            }
+          ]
+        },
+        {
+          "control-id": "au-6.1",
+          "description": "자동화된 감사 분석 메커니즘의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "SOAR 연계가 정상 작동하고 자동 대응이 효과적으로 수행되는지 테스트"
+            }
+          ]
+        },
+        {
+          "control-id": "au-7",
+          "description": "감사 기록 축소 및 보고 기능의 유용성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "대시보드와 리포팅 기능이 보안 운영에 실질적으로 도움이 되는지 평가"
+            }
+          ]
+        },
+        {
+          "control-id": "au-9",
+          "description": "감사 정보 보호 메커니즘의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "로그 데이터의 무단 접근, 수정, 삭제가 방지되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "au-11",
+          "description": "감사 기록 보존 정책의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "레플리카 기능이 정상 작동하고 법적 요구사항을 충족하는 기간 동안 로그가 보존되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "cm-2",
+          "description": "기준 형상 관리의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "INTERVIEW"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "SPiDER ExD의 설정 및 정책이 버전 관리되고 있는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "cm-3",
+          "description": "형상 변경 통제 프로세스의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "INTERVIEW"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "변경 승인 절차가 문서화되어 있고 실제로 준수되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "cp-9",
+          "description": "백업 정책 및 절차의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "데이터 레플리카 기능이 정상 작동하고 복구 가능한지 테스트"
+            }
+          ]
+        },
+        {
+          "control-id": "cp-10",
+          "description": "시스템 복구 절차의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "노드 장애 시 자동 복구가 정상적으로 수행되는지 테스트"
+            }
+          ]
+        },
+        {
+          "control-id": "ia-2",
+          "description": "사용자 인증 메커니즘의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "인증 메커니즘이 정상 작동하고, SSO/MFA 연동이 적절히 구성되어 있는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "ia-3",
+          "description": "장치 인증 메커니즘의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "비인가 장치의 접근이 탐지되고 차단되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "ia-5",
+          "description": "인증자 관리 정책의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "패스워드 정책(복잡도, 유효기간 등)이 시행되고, 암호화하여 저장되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "ir-4",
+          "description": "사고 대응 절차의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "INTERVIEW"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "머신러닝 기반 위협 탐지와 MITRE ATT&CK 프레임워크 활용이 효과적인지 평가"
+            }
+          ]
+        },
+        {
+          "control-id": "ir-4.1",
+          "description": "자동화된 사고 처리의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "SOAR 연계 자동 대응이 정상 작동하는지 테스트"
+            }
+          ]
+        },
+        {
+          "control-id": "ir-5",
+          "description": "사고 모니터링 기능의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "상관분석 및 연관 관계 분석이 실제 사고 추적에 효과적인지 평가"
+            }
+          ]
+        },
+        {
+          "control-id": "ma-2",
+          "description": "유지보수 절차의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "INTERVIEW"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "패치 및 업데이트 절차가 문서화되어 있고, 유지보수 활동이 로그에 기록되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7",
+          "description": "경계 보호 메커니즘의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "네트워크 경계에서의 위협 탐지가 효과적으로 수행되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "sc-8",
+          "description": "전송 데이터 보호의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "TLS 1.2 이상이 적용되어 있고, 안전하지 않은 프로토콜이 차단되는지 테스트"
+            }
+          ]
+        },
+        {
+          "control-id": "sc-13",
+          "description": "암호화 메커니즘의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "AES-256 등 검증된 암호화 알고리즘이 사용되고 있는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "si-4",
+          "description": "시스템 모니터링 기능의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "24x7 실시간 모니터링이 중단 없이 수행되는지 확인"
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.2",
+          "description": "실시간 자동 탐지의 효과성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "AI 기반 위협 인텔리전스가 실제 위협을 적시에 탐지하는지 테스트"
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.5",
+          "description": "경보 생성 메커니즘의 적절성 평가",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "parts": [
+            {
+              "name": "assessment-objective",
+              "prose": "위협 탐지 시 적절한 경보가 생성되고 담당자에게 통지되는지 테스트"
+            }
+          ]
+        }
+      ],
+      "activities": [
+        {
+          "uuid": "activity-001-documentation-review",
+          "title": "문서 검토 활동",
+          "description": "SPiDER ExD 관련 정책, 절차, 운영 문서 검토",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "step-001-01",
+              "title": "보안 정책 문서 수집",
+              "description": "접근통제, 감사, 암호화, 백업 등 관련 보안 정책 문서 수집"
+            },
+            {
+              "uuid": "step-001-02",
+              "title": "운영 절차 문서 검토",
+              "description": "시스템 운영 매뉴얼, 관리자 가이드, 유지보수 절차 검토"
+            },
+            {
+              "uuid": "step-001-03",
+              "title": "형상 관리 문서 확인",
+              "description": "설정 파일, 변경 이력, 버전 관리 기록 확인"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-1"
+                  },
+                  {
+                    "control-id": "au-1"
+                  },
+                  {
+                    "control-id": "cm-2"
+                  },
+                  {
+                    "control-id": "cm-3"
+                  },
+                  {
+                    "control-id": "ma-2"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "assessor"
+            }
+          ]
+        },
+        {
+          "uuid": "activity-002-interview",
+          "title": "인터뷰 활동",
+          "description": "시스템 담당자 및 운영자 인터뷰",
+          "props": [
+            {
+              "name": "method",
+              "value": "INTERVIEW"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "step-002-01",
+              "title": "시스템 관리자 인터뷰",
+              "description": "SPiDER ExD 설정, 운영, 유지보수 절차에 대한 인터뷰"
+            },
+            {
+              "uuid": "step-002-02",
+              "title": "보안 분석가 인터뷰",
+              "description": "실제 보안 이벤트 분석 및 대응 프로세스에 대한 인터뷰"
+            },
+            {
+              "uuid": "step-002-03",
+              "title": "개발팀 인터뷰",
+              "description": "시스템 아키텍처, 보안 기능 구현 내역 확인"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-1"
+                  },
+                  {
+                    "control-id": "ac-2"
+                  },
+                  {
+                    "control-id": "at-2"
+                  },
+                  {
+                    "control-id": "au-6"
+                  },
+                  {
+                    "control-id": "cm-2"
+                  },
+                  {
+                    "control-id": "cm-3"
+                  },
+                  {
+                    "control-id": "ir-4"
+                  },
+                  {
+                    "control-id": "ma-2"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "assessor"
+            }
+          ]
+        },
+        {
+          "uuid": "activity-003-technical-test",
+          "title": "기술적 테스트 활동",
+          "description": "KISA 가이드 기반 기술적 취약점 점검",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "step-003-01",
+              "title": "Web 애플리케이션 보안 점검",
+              "description": "KISA 가이드 Web(앱) 섹션 기반: 세션 관리, 입력값 검증, SQL 인젝션, XSS, CSRF 등 웹 취약점 점검"
+            },
+            {
+              "uuid": "step-003-02",
+              "title": "서버 보안 점검",
+              "description": "KISA 가이드 Unix/Linux 서버 섹션 기반: 계정 관리, 파일 권한, 서비스 관리, 패치 수준, 로그 관리 점검"
+            },
+            {
+              "uuid": "step-003-03",
+              "title": "데이터베이스 보안 점검",
+              "description": "KISA 가이드 DBMS 섹션 기반: 계정 관리, 접근제어, 암호화, 감사 로그, 패치 수준 점검"
+            },
+            {
+              "uuid": "step-003-04",
+              "title": "클라우드 환경 보안 점검",
+              "description": "KISA 가이드 클라우드 섹션 기반: IAM 설정, 네트워크 보안그룹, 데이터 암호화, 로깅/모니터링 점검"
+            },
+            {
+              "uuid": "step-003-05",
+              "title": "암호화 및 통신 보안 점검",
+              "description": "전송 구간 암호화(TLS), 저장 데이터 암호화(AES-256), 키 관리 절차 점검"
+            },
+            {
+              "uuid": "step-003-06",
+              "title": "접근제어 테스트",
+              "description": "RBAC 정책 테스트, 권한 분리 확인, 비인가 접근 차단 테스트"
+            },
+            {
+              "uuid": "step-003-07",
+              "title": "로그 및 감사 기능 테스트",
+              "description": "로그 수집 범위, 무결성 보호, 보존 기간, 검색 기능 테스트"
+            },
+            {
+              "uuid": "step-003-08",
+              "title": "위협 탐지 기능 테스트",
+              "description": "AI/ML 기반 이상행위 탐지, 상관분석, 경보 생성 테스트"
+            },
+            {
+              "uuid": "step-003-09",
+              "title": "백업 및 복구 테스트",
+              "description": "데이터 레플리카 기능, 노드 장애 시 자동 복구 테스트"
+            },
+            {
+              "uuid": "step-003-10",
+              "title": "SOAR 연동 테스트",
+              "description": "자동화된 대응 워크플로우 테스트"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-2"
+                  },
+                  {
+                    "control-id": "ac-3"
+                  },
+                  {
+                    "control-id": "au-2"
+                  },
+                  {
+                    "control-id": "au-3"
+                  },
+                  {
+                    "control-id": "au-6"
+                  },
+                  {
+                    "control-id": "au-6.1"
+                  },
+                  {
+                    "control-id": "au-7"
+                  },
+                  {
+                    "control-id": "au-9"
+                  },
+                  {
+                    "control-id": "au-11"
+                  },
+                  {
+                    "control-id": "cp-9"
+                  },
+                  {
+                    "control-id": "cp-10"
+                  },
+                  {
+                    "control-id": "ia-2"
+                  },
+                  {
+                    "control-id": "ia-3"
+                  },
+                  {
+                    "control-id": "ia-5"
+                  },
+                  {
+                    "control-id": "ir-4"
+                  },
+                  {
+                    "control-id": "ir-4.1"
+                  },
+                  {
+                    "control-id": "ir-5"
+                  },
+                  {
+                    "control-id": "sc-7"
+                  },
+                  {
+                    "control-id": "sc-8"
+                  },
+                  {
+                    "control-id": "sc-13"
+                  },
+                  {
+                    "control-id": "si-4"
+                  },
+                  {
+                    "control-id": "si-4.2"
+                  },
+                  {
+                    "control-id": "si-4.5"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "technical-assessor"
+            }
+          ]
+        }
+      ],
+      "remarks": "평가 활동은 KISA 주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드의 Web(앱), Unix/Linux 서버, DBMS, 클라우드 섹션을 기반으로 설계되었습니다."
+    },
+    "terms-and-conditions": {
+      "parts": [
+        {
+          "id": "terms-001",
+          "name": "assessment-methodology",
+          "title": "평가 방법론",
+          "prose": "본 평가는 K-RMF Ready 확인 제도의 기준선 준수 여부를 확인하기 위해 수행됩니다. 평가 방법은 OSCAL에서 정의한 EXAMINE(검토), INTERVIEW(면담), TEST(시험) 세 가지 방법을 조합하여 사용합니다."
+        },
+        {
+          "id": "terms-002",
+          "name": "kisa-guideline",
+          "title": "KISA 가이드 준용",
+          "prose": "기술적 점검은 KISA의 '주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드'를 기준으로 수행합니다. 특히 Web(앱), Unix/Linux 서버, DBMS, 클라우드 섹션의 점검 항목을 SPiDER ExD의 특성에 맞게 적용합니다."
+        },
+        {
+          "id": "terms-003",
+          "name": "assessment-scope",
+          "title": "평가 범위",
+          "prose": "평가 범위는 SPiDER ExD 플랫폼 자체의 보안 기능 및 설정을 포함합니다. SPiDER ExD가 수집·분석하는 외부 시스템의 보안 수준은 평가 범위에 포함되지 않습니다."
+        },
+        {
+          "id": "terms-004",
+          "name": "assessment-period",
+          "title": "평가 기간",
+          "prose": "평가 기간은 2026년 3월 1일부터 2026년 3월 31일까지 총 4주간이며, 필요 시 평가 책임자와 시스템 담당자 간 협의를 통해 조정할 수 있습니다."
+        },
+        {
+          "id": "terms-005",
+          "name": "evidence-collection",
+          "title": "증적 수집",
+          "prose": "평가 과정에서 수집되는 모든 증적(문서, 스크린샷, 테스트 결과 등)은 평가 종료 후 6개월간 보관하며, 보안을 위해 암호화하여 저장합니다."
+        },
+        {
+          "id": "terms-006",
+          "name": "confidentiality",
+          "title": "기밀성 유지",
+          "prose": "평가팀은 평가 과정에서 알게 된 모든 정보에 대해 기밀을 유지하며, 평가 결과는 승인된 인원에게만 공개됩니다."
+        },
+        {
+          "id": "terms-007",
+          "name": "coordination",
+          "title": "협조 사항",
+          "prose": "시스템 담당자는 평가팀에게 필요한 문서, 접근 권한, 테스트 환경을 제공해야 하며, 평가 활동이 운영 시스템에 영향을 주지 않도록 테스트 환경을 별도로 구성하는 것을 권장합니다."
+        }
+      ]
+    },
+    "reviewed-controls": {
+      "description": "K-RMF Ready 프로파일에 정의된 29개 보안통제항목을 평가합니다.",
+      "control-selections": [
+        {
+          "description": "SPiDER ExD가 구현하고 있는 모든 통제항목",
+          "include-controls": [
+            {
+              "control-id": "ac-1"
+            },
+            {
+              "control-id": "ac-2"
+            },
+            {
+              "control-id": "ac-3"
+            },
+            {
+              "control-id": "at-2"
+            },
+            {
+              "control-id": "au-1"
+            },
+            {
+              "control-id": "au-2"
+            },
+            {
+              "control-id": "au-3"
+            },
+            {
+              "control-id": "au-6"
+            },
+            {
+              "control-id": "au-6.1"
+            },
+            {
+              "control-id": "au-7"
+            },
+            {
+              "control-id": "au-9"
+            },
+            {
+              "control-id": "au-11"
+            },
+            {
+              "control-id": "cm-2"
+            },
+            {
+              "control-id": "cm-3"
+            },
+            {
+              "control-id": "cp-9"
+            },
+            {
+              "control-id": "cp-10"
+            },
+            {
+              "control-id": "ia-2"
+            },
+            {
+              "control-id": "ia-3"
+            },
+            {
+              "control-id": "ia-5"
+            },
+            {
+              "control-id": "ir-4"
+            },
+            {
+              "control-id": "ir-4.1"
+            },
+            {
+              "control-id": "ir-5"
+            },
+            {
+              "control-id": "ma-2"
+            },
+            {
+              "control-id": "sc-7"
+            },
+            {
+              "control-id": "sc-8"
+            },
+            {
+              "control-id": "sc-13"
+            },
+            {
+              "control-id": "si-4"
+            },
+            {
+              "control-id": "si-4.2"
+            },
+            {
+              "control-id": "si-4.5"
+            }
+          ]
+        }
+      ]
+    },
+    "assessment-subjects": [
+      {
+        "type": "component",
+        "description": "평가 대상 컴포넌트",
+        "include-subjects": [
+          {
+            "subject-uuid": "spider-exd-component-uuid",
+            "type": "component",
+            "description": "SPiDER ExD 플랫폼"
+          }
+        ]
+      }
+    ],
+    "assessment-assets": {
+      "assessment-platforms": [
+        {
+          "uuid": "platform-001",
+          "title": "평가 도구",
+          "props": [
+            {
+              "name": "scanner",
+              "value": "Nessus Professional"
+            },
+            {
+              "name": "scanner",
+              "value": "Burp Suite Professional"
+            },
+            {
+              "name": "tool",
+              "value": "OWASP ZAP"
+            },
+            {
+              "name": "tool",
+              "value": "sqlmap"
+            },
+            {
+              "name": "tool",
+              "value": "nmap"
+            },
+            {
+              "name": "tool",
+              "value": "Metasploit Framework"
+            }
+          ],
+          "remarks": "취약점 점검 및 침투 테스트를 위한 도구"
+        }
+      ]
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "ssp-reference",
+          "title": "보안관제센터 시스템 보안 계획서 (SSP)",
+          "rlinks": [
+            {
+              "href": "./Security_Operations_Center_SSP.json",
+              "media-type": "application/oscal.ssp+json"
+            }
+          ]
+        },
+        {
+          "uuid": "krmf-catalog-ref",
+          "title": "K-RMF 보안통제항목 Catalog",
+          "rlinks": [
+            {
+              "href": "./OSCAL_K-RMF_Catalog_v1(260214).json",
+              "media-type": "application/oscal.catalog+json"
+            }
+          ]
+        },
+        {
+          "uuid": "krmf-profile-ref",
+          "title": "K-RMF Ready 확인 제도 기준선 프로파일",
+          "rlinks": [
+            {
+              "href": "./OSCAL_K-RMF_Ready_Profile_Final_v1(260214).json",
+              "media-type": "application/oscal.profile+json"
+            }
+          ]
+        },
+        {
+          "uuid": "component-def-ref",
+          "title": "SPiDER ExD Component Definition",
+          "rlinks": [
+            {
+              "href": "./SPiDER_ExD_Component_Definition.json",
+              "media-type": "application/oscal.component+json"
+            }
+          ]
+        },
+        {
+          "uuid": "kisa-guideline-ref",
+          "title": "KISA 주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드",
+          "citation": {
+            "text": "한국인터넷진흥원 (KISA), 주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드"
+          },
+          "rlinks": [
+            {
+              "href": "./주요정보통신기반시설_기술적_취약점_분석_평가_방법_상세가이드.pdf",
+              "media-type": "application/pdf"
+            }
+          ],
+          "remarks": "본 평가 계획의 기술적 점검 방법은 본 가이드의 Web(앱), Unix/Linux 서버, DBMS, 클라우드 섹션을 기반으로 작성되었습니다."
+        }
+      ]
+    }
+  }
+}
